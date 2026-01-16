@@ -1,0 +1,94 @@
+<template>
+    
+    <div style="background-color: #ffffff;">
+        <div style="height: 50px;padding-top: 30px;text-align: center;">
+            <lightning-button-group >
+                <template if:true={isPreviousShow}>
+                    <lightning-button label="Previous" onclick={previousPage}></lightning-button>
+                </template>
+                <lightning-button variant="brand" label={displayPageNo} ></lightning-button>
+                <lightning-button label="Next" onclick={nextPage}></lightning-button>
+                
+            </lightning-button-group>
+            
+        </div>
+        <c-spinner></c-spinner>
+        <template for:each={dupAccounts} for:item="accBlockContainer" for:index="Ind">
+            <div key={accBlockContainer}>
+                
+                <hr>
+                <fieldset class="slds-form-element">
+                    <h2 class="heading-1">{accBlockContainer.Name}</h2>
+                    <div class="slds-form-element__control owners-container">
+                        <b>
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col slds-size_2-of-12">
+                                    Action
+                                </div>
+                                <div class="slds-col slds-size_4-of-12 owner-cell">
+                                    Owner Name
+                                </div>
+                                <div class="slds-col slds-size_2-of-12 owner-cell">
+                                    # of Units Owned
+                                </div>
+                                <div class="slds-col slds-size_2-of-12 owner-cell">
+                                    # of Properties Owned
+                                </div>
+                                <div class="slds-col slds-size_2-of-12 owner-cell">
+                                    Address
+                                </div>
+                            </div>
+                        </b>
+                        
+                        <template for:each={accBlockContainer} for:item="accBlock" for:index="accBlockInd">
+
+                            <div key={accBlock} class="single-owner-container">
+                                <div class="slds-grid slds-gutters">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning-radio-group name={accBlockContainer.Name} variant="label-hidden" label="Merge"
+                                            options={accBlock.MergBox} value="" type="button" style="display: inline-block;" data-ind={accBlock.Ind} onclick={handleParentClick} data-recordid={accBlock.Id}></lightning-radio-group>
+                                        <!-- Neutral variant (default) -->
+                                        <template if:false={accBlock.isParentSelected}>
+                                            <lightning-button label="Copy" title="Select Child record" variant={accBlock.variant} data-ind={accBlock.Ind} onclick={handleChildClick} class="slds-m-left_x-small"></lightning-button>
+                                        </template>
+                                        
+
+                                        
+                                    </div>
+                                    <div class="slds-col slds-size_4-of-12 owner-cell">
+                                        <a href={accBlock.ownerURL} target="_blank">{accBlock.Name}</a> 
+                                    </div>
+                                    <div class="slds-col slds-size_2-of-12 owner-cell">
+                                        {accBlock.Title_of_Units_Owned__c}
+                                    </div>
+                                    <div class="slds-col slds-size_2-of-12 owner-cell">
+                                        {accBlock.Title_of_Properties_Owned__c}
+                                    </div>
+                                    <div class="slds-col slds-size_2-of-12 owner-cell">
+                                        {accBlock.BillingStreet}, {accBlock.BillingCity}, {accBlock.BillingState}
+                                    </div>
+                                </div>
+                                
+
+                            </div>
+                        </template>
+                        <lightning-button label="Merge" title="Merge" variant="brand" data-ind={Ind} onclick={handleMergeClick} class="slds-m-left_x-small"></lightning-button>
+
+                    </div>
+                </fieldset>
+            </div>
+        </template>
+        <div style="height: 100px;padding-top: 30px;text-align: center;">
+            <lightning-button-group >
+                <template if:true={isPreviousShow}>
+                    <lightning-button label="Previous" onclick={previousPage}></lightning-button>
+                </template>
+                <lightning-button variant="brand" label={displayPageNo} ></lightning-button>
+                <lightning-button label="Next" onclick={nextPage}></lightning-button>
+                
+            </lightning-button-group>
+            
+        </div>
+        
+    </div>
+</template>

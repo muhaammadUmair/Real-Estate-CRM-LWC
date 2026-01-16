@@ -1,0 +1,76 @@
+<template>
+    <lightning-card title="Pipeline Property" icon-name="standard:contact">
+        <template if:false={showForm}>
+            <lightning-button-icon icon-name="utility:add" onclick={handleClick} variant="brand"
+                alternative-text="Add Record" class="slds-m-left_xx-small slds-p-right_x-small slds-float_right"
+                style="float: right;margin-top: -30px; margin-left: 5px; margin-right: 5px;" title="Add Email">
+            </lightning-button-icon><br />
+        </template>
+        <template if:true={showForm}>
+            <lightning-button label="Back" variant="brand" title="Non-primary action" onclick={handleClick}
+                class="slds-m-left_x-small slds-p-right_x-small slds-float_right"
+                style="float: right;margin-top: -30px; margin-left: 5px; margin-right: 5px;">
+            </lightning-button><br />
+        </template>
+
+       <template if:true={showForm}>
+        <lightning-record-edit-form object-api-name="Pipeline_Property__c" onsuccess={handleSuccess}>
+            <lightning-messages>
+            </lightning-messages>
+            <lightning-input-field field-name="Name" disabled></lightning-input-field>
+            <lightning-input-field field-name="Property__c"></lightning-input-field>
+            <lightning-input-field field-name="Opportunity__c"></lightning-input-field>
+            <lightning-input-field field-name="Owner__c"></lightning-input-field>
+            <lightning-input-field field-name="Estimated_Value__c"></lightning-input-field>
+            <lightning-button variant="brand" label="Submit" type="submit"></lightning-button>
+        </lightning-record-edit-form>
+        </template>
+        <template if:false={showForm}>
+                <div class="boarder">
+                    <template for:each={ownersList} for:item="acLISst" for:index="accInd">                                
+                                <div class="slds-grid" key={acLISst}>
+                                    <div class="slds-col">
+                                    <span>{acLISst.Id}</span>
+                                    </div>
+                                    <div class="slds-col">
+                                        {acLISst.Name}
+                                    </div>
+                                    <div class="slds-col">
+                                    <span>{acLISst.Property__r.Name}</span>
+                                    </div>
+                                    <div class="slds-col">
+                                    <span>{acLISst.AccountId}</span>
+                                    </div>
+                                </div>
+                    </template> <br/>
+                  
+                    <lightning-record-view-form
+                                record-id={recordId}
+                                object-api-name="Pipeline_Property__c">
+                            <div class="slds-grid">
+                                <div class="slds-col">
+                                    <lightning-output-field field-name="Property__c">
+                                    </lightning-output-field>
+                                </div>
+                                <div class="slds-col">
+                                    <lightning-output-field field-name="Estimated_Value__c">
+                                    </lightning-output-field>
+                                </div>
+                            </div>
+    </lightning-record-view-form> 
+    <lightning-button-icon icon-name="utility:add" variant="brand"
+    alternative-text="Add Record" title="Add Email">
+    </lightning-button-icon>           
+            </div>
+        </template> 
+        <ul>
+            <template iterator:it={ownersList}>
+              <li key={it.value.Id}>
+                <div if:true={it.first} class="list-first"></div>
+                {it.value.id}
+                <div if:true={it.last} class="list-last"></div>
+              </li>
+            </template>
+          </ul>          
+    </lightning-card>    
+</template>

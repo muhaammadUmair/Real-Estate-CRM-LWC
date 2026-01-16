@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Property Income &amp; Expense</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Properties Income &amp; Expenses</value>
+    </caseValues>
+    <layouts>
+        <layout>Property Income &amp; Expense Layout</layout>
+        <sections>
+            <label></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <label></label>
+        <name>First_Meeting</name>
+    </recordTypes>
+    <recordTypes>
+        <label></label>
+        <name>Proposal</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

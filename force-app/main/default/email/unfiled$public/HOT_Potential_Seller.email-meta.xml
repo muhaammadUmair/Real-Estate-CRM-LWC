@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>HOT Potential Seller</name>
+    <style>none</style>
+    <subject>Phone Call Follow-Up</subject>
+    <textOnly>(Date)
+
+
+
+
+(Address Name)
+(Address)
+(City, State ZIP)
+
+
+
+Dear (Mailing Name),
+
+
+It was a pleasure speaking with you the other day. I wanted to take the opportunity to introduce myself and my team more formally with this letter.
+
+My team, The Bogie Group of Marcus and Millichap, has closed over $1.45 Billion of investment real estate, and over $225MM in 2020 alone. We focus on the sale and exchange of apartment buildings, and I specialize in this market. As part of the nation’s largest investment real estate brokerage firm, we provide access to the industry’s largest inventory of exclusively listed properties, as well as the largest inventory of net leased properties.
+
+My team’s unique structure ensures you receive optimal service across the board from financial analysis to marketing, transaction management and personal service.
+
+I can confidently assure you that we are the best team to help you accomplish your investment goals. This typically begins with the preparation of a Market and Positioning Analysis, which would analyze your property’s performance and current market value and demonstrate how we would present your property to optimize terms and conditions specifically for you.
+
+We are more than happy to assist in any way we can. I will follow up with you in a few days.
+
+Feel free to reach out anytime. My contact information is below.
+
+
+Sincerely,
+
+
+
+
+{Signature}  {Signature}
+{First Name} {Last Name}  {First Name} {Last Name}
+{BIG Title}  {BIG Title}
+{MM Email}  {MM Email}
+Direct: {Office Phone} Cell: {Cell Phone}  Direct: {Office Phone} Cell: {Cell Phone}
+{License}  {License}</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

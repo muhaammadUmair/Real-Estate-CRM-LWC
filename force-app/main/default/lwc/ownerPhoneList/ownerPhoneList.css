@@ -1,0 +1,4 @@
+.slds-radio_button [type=radio]:checked+.slds-radio_button__label{
+
+    background-color: #f58025;
+}

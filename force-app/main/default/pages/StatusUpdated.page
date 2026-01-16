@@ -1,0 +1,6 @@
+<apex:page controller="StatusUpdate">
+    
+    <h1>Congratulations</h1>
+    
+    <p>Your request has been Approved</p>
+</apex:page>

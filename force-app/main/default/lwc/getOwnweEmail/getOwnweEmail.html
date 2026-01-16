@@ -1,0 +1,104 @@
+<template>
+    <div class={isFixClass}>
+        <c-spinner></c-spinner>
+        <lightning-card title="Email" icon-name="custom:custom11">
+            <template if:false={showForm}>
+                <lightning-button-icon icon-name="utility:add" onclick={handleClick} variant="brand"
+                    alternative-text="Add Email" class="slds-m-left_xx-small slds-p-right_x-small slds-float_right"
+                    style="float: right;margin-top: -30px; margin-left: 5px; margin-right: 5px;" title="Add Email">
+                </lightning-button-icon>
+                <template if:false={isFix}>
+                    <lightning-button-icon type="button" onclick={clickFix} variant="brand"
+                        icon-name="utility:open" class="slds-m-top_small"
+                        style="float: right;margin-top: -30px;margin-left: 5px;margin-right: 5px;"
+                        alternative-text="Detach" title="Detach"></lightning-button-icon>
+                </template>
+<template if:true={isFix}>
+                    <lightning-button-icon type="button" onclick={clickUnfix} variant="brand"
+                        icon-name="utility:pop_in" class="slds-m-top_small"
+                        style="float: right;margin-top: -30px;margin-left: 5px;margin-right: 5px;"
+                        alternative-text="Attach" title="Attach"></lightning-button-icon>
+                </template>
+</template>
+<template if:true={showForm}>
+                <lightning-button label="Back" variant="brand" title="Non-primary action" onclick={handleClick}
+                    class="slds-m-left_x-small slds-p-right_x-small slds-float_right"
+                    style="float: right;margin-top: -30px; margin-left: 5px; margin-right: 5px;"></lightning-button>
+                    <template if:false={isFix}>
+                        <lightning-button-icon type="button" onclick={clickFix} variant="brand"
+                            icon-name="utility:open" class="slds-m-top_small"
+                            style="float: right;margin-top: -30px;margin-left: 5px;margin-right: 5px;"
+                            alternative-text="Detach" title="Detach"></lightning-button-icon>
+                    </template>
+<template if:true={isFix}>
+                        <lightning-button-icon type="button" onclick={clickUnfix} variant="brand"
+                            icon-name="utility:pop_in" class="slds-m-top_small"
+                            style="float: right;margin-top: -30px;margin-left: 5px;margin-right: 5px;"
+                            alternative-text="Attach" title="Attach"></lightning-button-icon>
+                    </template>
+</template>
+
+
+<template if:true={showForm}>
+    
+    
+                <lightning-record-edit-form object-api-name="Owner_Email__c" onsuccess={handleSuccess}>
+                    <lightning-messages></lightning-messages>
+                    <div class="slds-m-around_medium">
+    
+                        <lightning-input-field field-name='Name' variant="label-stacked"></lightning-input-field>
+                        <lightning-input-field field-name='Email__c' variant="label-stacked"></lightning-input-field>
+                        <lightning-input-field field-name='IsPrimary__c' variant="label-stacked"></lightning-input-field>
+                        <lightning-input-field field-name='Notes__c' variant="label-stacked"></lightning-input-field>
+                        <lightning-input-field field-name='Origin__c' value={origin} variant="label-stacked"
+                        style="display: none;"></lightning-input-field>
+                        <lightning-input-field field-name='Owner__c' variant="label-stacked" value={ownerid}></lightning-input-field>
+                        <lightning-input-field field-name='ISPublic__c' variant="label-stacked"></lightning-input-field>
+                        <lightning-input-field field-name='Email_Type__c' variant="label-stacked"></lightning-input-field>
+                        <div class="slds-m-top_medium">
+                            <lightning-button variant="brand" type="submit" name="save" label="Submit">
+                            </lightning-button>
+                        </div>
+                    </div>
+                </lightning-record-edit-form>
+    
+            </template>
+<template if:false={showForm}>
+                <div style="height: auto;padding: 0px 20px">
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_2-of-12">
+                            <span>First Name</span>
+                        </div>
+                        <div class="slds-col slds-size_2-of-12">
+                            <span>Last Name</span>
+                        </div>
+                        <div class="slds-col slds-size_3-of-12">
+                            <span>Email</span>
+                        </div>
+                        <div class="slds-col slds-size_5-of-12">
+                            <span>Notes</span>
+                        </div>
+                    </div>
+                    <template for:each={ownerEmails} for:item="email" for:index="Ind">
+                        <div key={email} class="slds-grid slds-gutters">
+                            <div class="slds-col slds-size_2-of-12 test-over">
+                                <span title={email.firstName}>{email.firstName}</span>
+                            </div>
+                            <div class="slds-col slds-size_2-of-12 test-over">
+                                <span title={email.lastName}>{email.lastName}</span>
+                            </div>
+                            <div class="slds-col slds-size_3-of-12 overflowEmail">
+                                <span title={email.Email__c}>{email.Email__c}</span>
+                            </div>
+                            <div class="slds-col slds-size_5-of-12 overflowNotes">
+                                <span title={email.Notes__c}> {email.Notes__c}</span>
+                            </div>
+                        </div>
+                    </template>
+
+</div>
+</template>
+</lightning-card>
+</div>
+
+</template>

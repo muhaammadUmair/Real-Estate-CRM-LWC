@@ -1,0 +1,96 @@
+.THIS .slds-item {
+    border: 1px solid #d8dde6;
+    border-radius: 0.25rem;
+    background-clip: padding-box;
+    padding: 0.45rem;
+    margin: 0.25rem;
+}
+
+.THIS .stageContainer {
+    /*   width:320px; */
+    float: left;
+    border: 2px solid #d8dde6;
+    margin: 0.05rem;
+    border-radius: .25rem;
+    background-color: white;
+}
+
+.THIS .slds-page-header__title {
+    padding: 0rem 0.5rem;
+    background: white;
+}
+
+.THIS .dropZone {
+    min-height: 25rem;
+}
+
+.THIS .slds-modal__container-pipeline {
+    width: 80% !important;
+    max-width: 80% !important;
+}
+
+.THIS .map-containter .slds-coordinates {
+    height: 300px !important;
+}
+.THIS .content-container{
+    display: none !important;
+}
+.THIS .slds-carousel__content{
+    display: none !important;
+}
+.THIS .slds-modal__container {
+    margin: 0px auto;
+    width: 100% !important;
+    max-width: 100rem !important;
+    min-width: 20rem;
+}
+
+.THIS .buttonMarign{
+    margin-left: 32%;
+}
+.THIS .buttonMarignn{
+    margin-left: 44%;
+}
+.THIS .imgCls{
+    width:114px;
+    height:113px;
+}
+
+
+.THIS  .slds-is-current-blue {
+    background-color: #2C87BF !important;
+}
+
+.THIS  .slds-is-current-yellow {
+    background-color: #F2BF27 !important;
+}
+
+.THIS .slds-is-active-blue {
+    background: #2C87BF !important;
+}
+
+.THIS .slds-is-active-yellow {
+    background: #F2BF27 !important;
+}
+
+.THIS  .slds-is-current-orange {
+    background-color: #f57f25 !important;
+}
+.THIS .slds-is-active-orange  {
+    background: #f57f25!important;
+}
+.THIS .slds-is-active  {
+    background: #f57f25!important;
+}
+.THIS .slds-is-red  {
+    color: red!important;
+}
+.THIS .slds-is-yellow  {
+    color:  #c3cf41!important;
+}
+.THIS .slds-is-blue  {
+    color: #0300e5!important;
+}
+.THIS .slds-is-green  {
+    color: #1ebf1c!important;
+}

@@ -1,0 +1,39 @@
+.btnMargin {
+    margin-top: -30px;
+}
+
+.overflowName {
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 90px
+}
+
+.overflowEmail {
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 110px
+}
+
+.overflowNotes {
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 220px
+}
+
+overflowNotes:Hover {
+    overflow: visible
+}
+
+overflowEmail:Hover {
+    overflow: visible
+}
+
+overflowName:Hover {
+    overflow: visible
+}

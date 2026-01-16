@@ -1,0 +1,54 @@
+<template>
+    <!--<template if:true={isResceduleShow}>-->
+        <lightning-card title="Reschedule Proposal" reschedule-proposal={compoId} icon-name="standard:contact">
+            <template if:true={isFix}>
+                <lightning-button-icon type="button" slot="actions" onclick={clickUnfix} variant="brand"
+                    icon-name="utility:pop_in" class="slds-m-top_small"
+                    style="float: right;margin-top: 0px;margin-left: 5px;"
+                    alternative-text="Attach" title="Attach">
+                </lightning-button-icon>
+            </template>
+            <div class="slds-grid slds-gutters slds-m-left_x-small slds-p-top_large slds-p-horizontal_small">
+                <div class="">
+                    <lightning-button label="Date and Time" onclick={handleRescheduleProposal}></lightning-button>
+                </div>
+                <div class="slds-m-left_small">
+                    <lightning-button label="Cancel Proposal" onclick={handleCancel}></lightning-button>
+                </div>
+                <!--<div class="slds-m-left_small">
+                    <lightning-button label="Put on Hold" onclick={handleCancel}></lightning-button>
+                </div>
+                <div class="slds-m-left_small">
+                    <lightning-button label="Convert to Listing" onclick={handleCancel}></lightning-button>
+                </div>-->
+            </div>
+        </lightning-card>
+    <!--</template>-->
+    <template if:true={isRescheduleProposal}>
+        <div class="slds-m-top_small">
+            <c-first-meeting-detail onclosemodal={handleClosePopup}></c-first-meeting-detail>
+        </div>
+    </template>
+    <template if:true={isCancel}>
+        <lightning-card>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_small"
+                aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h1 class="slds-modal__title slds-hyphenate">Do you want to cancel?</h1>
+                    </header>
+                    <footer class="slds-modal__footer" style="text-align: center;">
+                        <div style="padding-top: 20px;">
+                            <lightning-button class="slds-m-top_small" style="margin-right: 15px;" variant="brand"
+                                type="submit" label="Yes" onclick={handleCancelledProposal}>
+                            </lightning-button>
+                            <button class="slds-button slds-button_neutral" onclick={handleClosePopup}>No</button>
+                        </div>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </lightning-card>
+    </template>
+    <c-register-event name="cancelMeeting" namespace="astro" class="first-event" timeout=1000 pagereference="true"></c-register-event>
+</template>

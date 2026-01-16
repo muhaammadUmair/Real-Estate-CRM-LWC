@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+
+<div style="font-family:Calibri ; font-size:11px; line-height: 1.25">
+<br/><br/><br/>
+<p style="text-align:right">(Date)</p>
+<p>
+<br/><br/><br/>
+(Address Name)<br/>
+(Address)<br/>
+(City, State ZIP)
+<br/><br/><br/><br/>
+Dear (Mailing Name),<br/><br/></p>
+
+<p>
+It was a pleasure speaking with you the other day. I wanted to take the opportunity to more formally
+introduce myself and our group.
+
+<br/><br/>My team, The Bogie Group of Marcus and Millichap, has closed over $1.45 Billion of investment real estate
+across more than 645 transactions, and over $225MM in 2020 alone. We focus on the sale and
+exchange of apartment buildings, and I specialize in this market. Our extensive track record and
+unparalleled resources give us a unique perspective of the market along with unmatched experience
+and local area expertise.<br/><br/>
+As part of Marcus and Millichap, the nation’s largest investment real estate brokerage firm with over
+2,000 agents across the U.S. and Canada, we provide access to the industry’s largest inventory of
+exclusively listed properties, the largest inventory of net leased properties, proprietary technology that
+connects our agents and matches investors to investment opportunities, and cutting-edge research for
+both national and local markets across all property types.<br/><br/>
+My team and I are more than happy to assist in any way we can. The first steps are to better understand
+your investment goals and to perform an analysis of your property and the market.<br/><br/>
+We will look closely at recent comparable sales, market rents from peak performing comparable
+buildings, and analyze your property’s income and expenses.<br/><br/>
+As part of the analysis, you will automatically receive a Quarterly Statement that includes updates on
+new sales in the immediate area. This may be helpful for you to keep up-to-date with the market.<br/><br/>
+To get started on the analysis, or if you have any questions, please feel free to contact me at {Cell Phone} or {MM Email}. We look forward to the opportunity to be of assistance.
+
+ 
+<br/><br/><br/>
+
+Sincerely,</p>
+
+<br/><br/><br/>
+<div style="width:100%">
+<table style="width:100%; vertical-align:top;margin-left:-3px;">
+
+	<tr>
+    	<td style="width:50%">{Signature}</td>
+        <td style="width:50%">{Signature}</td>
+	</tr>
+    <tr>
+	<td>{First Name} {Last Name}</td>
+    <td>{First Name} {Last Name}</td>
+</tr>
+    <tr>
+    	<td>{BIG Title}</td>
+        <td>{BIG Title}</td>
+	</tr>
+    <tr>
+    	<td>{MM Email}</td>
+        <td>{MM Email}</td>
+	</tr>
+    <tr>
+    	<td>Direct: {Office Phone} Cell: {Cell Phone}</td>
+        <td>Direct: {Office Phone} Cell: {Cell Phone}</td>
+	</tr>
+    <tr>
+    	<td>{License}</td>
+        <td>{License}</td>
+	</tr>
+</table>
+
+</div>
+</div>
+</body>
+</html>

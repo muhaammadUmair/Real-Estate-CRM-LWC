@@ -1,0 +1,308 @@
+<!--<aura:component controller="PipelineReportController" implements="flexipage:availableForAllPageTypes,force:hasRecordId,force:hasSObjectName,forceCommunity:availableForAllPageTypes" access="global">-->
+<aura:component controller="PipelineReportController" implements="flexipage:availableForAllPageTypes,force:hasSObjectName,forceCommunity:availableForAllPageTypes" access="global">
+
+    <aura:handler name="init" value="{! this }" action="{! c.init  }" />
+    <!--<aura:attribute name="selectedRecord" type="Object" />-->
+    <aura:attribute name="selectedRecord" type="Id" />
+    <aura:attribute name="recordList" type="Object" />
+
+    <aura:attribute name="step" access="global" type="String" default="PipelineReport" />
+    <aura:attribute name="attemptedcalls" type="string" access="global" default="0" />
+    <aura:attribute name="loggedcalls" type="string" access="global" default="0" />
+    <aura:attribute name="meaningfuldiscussion" type="string" access="global" default="0" />
+    <aura:attribute name="lettersent" type="string" access="global" default="0" />
+    <aura:attribute name="firstmeetingcompelete" type="string" access="global" default="0" />
+    <aura:attribute name="firstmeetingscheduled" type="string" access="global" default="0" />
+    <aura:attribute name="proposalpresented" type="string" access="global" default="0" />
+    <aura:attribute name="proposalscheduled" type="string" access="global" default="0" />
+    <aura:attribute name="activelisting" type="string" access="global" default="0" />
+    <aura:attribute name="inescrow" type="string" access="global" default="0" />
+    <aura:attribute name="noncontingent" type="string" access="global" default="0" />
+    <aura:attribute name="dollarsperdial" type="string" access="global" default="0" />
+    <aura:attribute name="projectedincome" type="string" access="global" default="0" />
+
+
+
+    <aura:attribute name="attemptedcallsgoal" type="string" access="global" default="0" />
+    <aura:attribute name="loggedcallsgoal" type="string" access="global" default="0" />
+    <aura:attribute name="letterssentgoal" type="string" access="global" default="0" />
+    <aura:attribute name="callsmeaningfuldiscussiongoal" type="string" access="global" default="0" />
+    <aura:attribute name="callsmeaningfuldiscussionhistorical" type="string" access="global" default="0" />
+    <aura:attribute name="meaningfuldiscussionproposalgoal" type="string" access="global" default="0" />
+    <aura:attribute name="meaningfuldiscussionproposalhistorical" type="string" access="global" default="0" />
+    <aura:attribute name="proposalslistinggoal" type="string" access="global" default="0" />
+    <aura:attribute name="proposalslistinghistorical" type="string" access="global" default="0" />
+    <aura:attribute name="listingsescrowgoal" type="string" access="global" default="0" />
+    <aura:attribute name="listingsescrowhistorical" type="string" access="global" default="0" />
+    <aura:attribute name="escrowclosinggoal" type="string" access="global" default="0" />
+    <aura:attribute name="escrowclosinggoalhistorical" type="string" access="global" default="0" />
+    <aura:attribute name="avgnetfeeclosinggoal" type="string" access="global" default="0" />
+    <aura:attribute name="avgnetfeeclosinghistorical" type="string" access="global" default="0" />
+    <aura:attribute name="dollarsperdialgoal" type="string" access="global" default="0" />
+    <aura:attribute name="totaldialsgoal" type="string" access="global" default="0" />
+    <aura:attribute name="ytdincome" type="string" access="global" default="0" />
+
+    <aura:attribute name="expected_income" type="string" access="global" default="0" />
+    <aura:attribute name="frequeny" type="string" access="global" default='Daily' />
+    <aura:attribute name="today" type="boolean" access="global" />
+    <aura:attribute name="week" type="boolean" access="global" />
+    <aura:attribute name="month" type="boolean" access="global" />
+    <aura:attribute name="year" type="boolean" access="global" />
+    <aura:attribute name="actualFee" type="Integer" access="global" />
+    <aura:attribute name="dollarPerDialgoal" type="Integer" access="global" />
+    <aura:attribute name="checkButton" type="String" access="global" default='Daily' />
+
+
+    <aura:if isTrue="{!v.step == 'PipelineReport'}">
+        <div class="slds-grid slds-gutters" style="background-color: white; padding:20px;">
+            <h1 style="padding-top: 6px;">Pipeline Summary</h1>
+            <aura:if isTrue="{!v.checkButton == 'Daily'}">
+                <div style="padding-left: 10px;">
+                    <lightning:button variant="brand" label="TODAY" title="Daily" />
+                </div>
+                <aura:set attribute="else">
+                    <div style="padding-left: 10px;">
+                        <lightning:button variant="base" label="TODAY" title="Daily" onclick="{! c.handleClickToday }" />
+                    </div>
+                </aura:set>
+            </aura:if>
+
+            <div style="padding-top: 7px;padding-left: 5px;">|</div>
+
+            <aura:if isTrue="{!v.checkButton == 'WEEK'}">
+                <div style="padding-left: 5px;">
+                    <lightning:button variant="brand" label="WEEK" title="Weekly" />
+                </div>
+                <aura:set attribute="else">
+                    <div style="padding-left: 5px;">
+                        <lightning:button variant="base" label="WEEK" title="Weekly" onclick="{! c.handleClickWeek}" />
+                    </div>
+                </aura:set>
+            </aura:if>
+
+            <div style="padding-top: 7px;padding-left: 5px;">|</div>
+
+            <aura:if isTrue="{!v.checkButton == 'MONTH'}">
+                <div style="padding-left: 5px;">
+                    <lightning:button variant="brand" label="MONTH" title="Monthly" />
+                </div>
+                <aura:set attribute="else">
+                    <div style="padding-left: 5px;">
+                        <lightning:button variant="base" label="MONTH" title="Monthly" onclick="{! c.handleClickMonth }" />
+                    </div>
+                </aura:set>
+            </aura:if>
+
+            <div style="padding-top: 7px;padding-left: 5px;">|</div>
+
+            <aura:if isTrue="{!v.checkButton == 'YEAR'}">
+                <div style="padding-left: 5px;">
+                    <lightning:button variant="brand" label="YEAR" title="Yearly" />
+                </div>
+                <aura:set attribute="else">
+                    <div style="padding-left: 5px;">
+                        <lightning:button variant="base" label="YEAR" title="Yearly" onclick="{! c.handleClickYear }" />
+                    </div>
+                </aura:set>
+            </aura:if>
+
+
+
+            <div class="slds-m-top_xx-small  slds-size_9-of-12">
+                <lightning:buttonIcon class="slds-float_right" iconName="utility:settings" variant="bare" onclick="{! c.handleClick }" alternativeText="Settings" title="Settings" />
+            </div>
+        </div>
+        <!--lightning:recordViewForm recordId="{!v.selectedRecord.Id}" objectApiName="Pipeline_Report__c">-->
+        <lightning:recordViewForm recordId="{!v.selectedRecord}" objectApiName="Pipeline_Report__c">
+            <div class="slds-grid slds-m-bottom_small">
+                <div class="slds-col slds-size_12-of-12">
+                    <div class="slds-grid slds-gutters" style="background-color: white; padding:20px;">
+                        <div class="slds-col slds-size_4-of-12">
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col slds-size_2-of-12">
+                                    <img src="{!$Resource.AttemptCall}" />
+                                </div>
+                                <div class="slds-col slds-size_10-of-12" style='display:inline;padding-left: 10px;'>
+                                    Attempted Calls
+                                    <br></br>
+                                    <b><lightning:outputField variant="label-hidden" class="formElementInline" fieldName="Attempted_Calls__c" /></b> /
+                                    <lightning:outputField variant="label-hidden" class="formElementInline" fieldName="Attempted_Calls_Goal__c" />
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-gutters" style="padding-top: 15px;">
+                                <div class="slds-col slds-size_2-of-12">
+                                    <img src="{!$Resource.LoggedCalls}" />
+                                </div>
+                                <div class="slds-col slds-size_10-of-12" style='display:inline;padding-left: 10px;'>
+                                    Logged Calls
+                                    <br></br>
+                                    <b><lightning:outputField variant="label-hidden" class="formElementInline" fieldName="Logged_Calls__c" /></b> /
+                                    <lightning:outputField variant="label-hidden" class="formElementInline" fieldName="Logged_Calls_Goal__c" />
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-gutters" style="padding-top: 15px;">
+                                <div class="slds-col slds-size_2-of-12">
+                                    <img src="{!$Resource.MeaningfulDiscussion }" />
+                                </div>
+                                <div class="slds-col slds-size_10-of-12" style='display:inline;padding-left: 10px;'>
+                                    Meaningful Discussion
+                                    <br></br>
+                                    <b><lightning:outputField variant="label-hidden" class="formElementInline" fieldName="Meaningful_Discussion__c" /></b> /
+                                    <lightning:outputField variant="label-hidden" class="formElementInline" fieldName="CallsMeaningfulDiscussionSummaryND__c" />
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-gutters" style="padding-top: 15px;">
+                                <div class="slds-col slds-size_2-of-12">
+                                    <img src="{!$Resource.LetterSent}" />
+                                </div>
+                                <div class="slds-col slds-size_10-of-12" style='display:inline;padding-left: 10px;'>
+                                    Letters Sent
+                                    <br></br>
+                                    <b><lightning:outputField variant="label-hidden" class="formElementInline" fieldName="Letters_Sent__c" /></b> /
+                                    <lightning:outputField variant="label-hidden" class="formElementInline" fieldName="Letters_Sent_Goal__c" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_4-of-12">
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col slds-size_2-of-12">
+                                    <img src="{!$Resource.MeetingScheduled}" />
+                                </div>
+                                <div class="slds-col slds-size_10-of-12" style='display:inline;padding-left: 10px;'>
+                                    First Meetings Scheduled
+                                    <br></br>
+                                    <b><lightning:outputField variant="label-hidden" class="formElementInline" fieldName="First_Meetings_Scheduled__c" /></b>
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-gutters" style="padding-top: 15px;">
+                                <div class="slds-col slds-size_2-of-12">
+                                    <img src="{!$Resource.firstMeeting}" />
+                                </div>
+                                <div class="slds-col slds-size_10-of-12" style='display:inline;padding-left: 10px;'>
+                                    First Meetings Complete
+                                    <br></br>
+                                    <b><lightning:outputField variant="label-hidden" class="formElementInline" fieldName="First_Meetings_Complete__c" /></b> /
+                                    <lightning:outputField variant="label-hidden" class="formElementInline" fieldName="MeaningfulDiscussionProposalSummaryND__c" />
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-gutters" style="padding-top: 15px;">
+                                <div class="slds-col slds-size_2-of-12">
+                                    <img src="{!$Resource.ScheduleProposal}" />
+                                </div>
+                                <div class="slds-col slds-size_10-of-12" style='display:inline;padding-left: 10px;'>
+                                    Proposals Scheduled
+                                    <br></br>
+                                    <b><lightning:outputField variant="label-hidden" class="formElementInline" fieldName="Proposals_Scheduled__c" /></b>
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-gutters" style="padding-top: 15px;">
+                                <div class="slds-col slds-size_2-of-12">
+                                    <img src="{!$Resource.ProposalPresented }" />
+                                </div>
+                                <div class="slds-col slds-size_10-of-12" style='display:inline;padding-left: 10px;'>
+                                    Proposals Complete
+                                    <br></br>
+                                    <b><lightning:outputField variant="label-hidden" class="formElementInline" fieldName="Proposals_Presented__c" /></b> /
+                                    <lightning:outputField variant="label-hidden" class="formElementInline" fieldName="FirstMeetingsProposalSummary__c" />
+
+                                </div>
+                            </div>
+                        </div>
+                        <!--<div class="slds-col slds-size_3-of-12">
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col slds-size_2-of-12">
+                                    <img src="{!$Resource.ActiveList }" />
+                                </div>
+                                <div class="slds-col slds-size_10-of-12" style='display:inline;padding-left: 10px;'>
+                                    Active Listings
+                                    <br></br>
+                                    <lightning:outputField variant="label-hidden" class="formElementInline" fieldName="Active_Listings__c" />
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-gutters" style="padding-top: 40px;">
+                                <div class="slds-col slds-size_2-of-12">
+                                    <img src="{!$Resource.InEscrow }" />
+                                </div>
+                                <div class="slds-col slds-size_10-of-12" style='display:inline;padding-left: 10px;'>
+                                    In Escrow
+                                    <br></br>
+                                    <lightning:outputField variant="label-hidden" class="formElementInline" fieldName="In_Escrow__c" />
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-gutters" style="padding-top: 35px;">
+                                <div class="slds-col slds-size_2-of-12">
+                                    <img src="{!$Resource.NonContingent }" />
+                                </div>
+                                <div class="slds-col slds-size_10-of-12" style='display:inline;padding-left: 10px;'>
+                                    Non-Contingent
+                                    <br></br>
+                                    <lightning:outputField variant="label-hidden" class="formElementInline" fieldName="Non_Contingent__c" />
+                                </div>
+                            </div>
+                        </div>-->
+                        <div class="slds-col slds-size_4-of-12">
+
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col slds-size_2-of-12">
+                                    <img src="{!$Resource.PhoneCalls}" />
+                                </div>
+                                <div class="slds-col slds-size_10-of-12" style='display:inline;padding-left: 10px;'>
+                                    Total Dials
+                                    <br></br>
+                                    <b><lightning:outputField variant="label-hidden" class="formElementInline" fieldName="Total_Dials__c" /></b> /
+                                    <lightning:outputField variant="label-hidden" class="formElementInline" fieldName="Total_Dials_Per_Selected__c" />
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-gutters" style="padding-top: 15px;">
+                                <div class="slds-col slds-size_2-of-12">
+                                    <img src="{!$Resource.DollarDial}" />
+                                </div>
+                                <div class="slds-col slds-size_10-of-12" style='display:inline;padding-left: 10px;'>
+                                    Dollars per Dial
+                                    <br></br>
+                                    <b><lightning:outputField variant="label-hidden" class="formElementInline" fieldName="Dollars_per_Dial__c" /></b>
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-gutters" style="padding-top: 15px;">
+                                <div class="slds-col slds-size_2-of-12">
+                                    <img src="{!$Resource.ProjectedIncome }" />
+                                </div>
+                                <div class="slds-col slds-size_10-of-12" style='display:inline;padding-left: 10px;'>
+                                    Years Projected Income
+                                    <br></br>
+                                    <b><lightning:outputField variant="label-hidden" class="formElementInline" fieldName="Years_Projected_Income__c" /></b>
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-gutters" style="padding-top: 15px;">
+                                <div class="slds-col slds-size_2-of-12">
+                                    <img src="{!$Resource.ProjectedIncome }" />
+                                </div>
+                                <div class="slds-col slds-size_10-of-12" style='display:inline;padding-left: 10px;'>
+                                    Periods Projected Income
+                                    <br></br>
+                                    <b><lightning:outputField variant="label-hidden" class="formElementInline" fieldName="Projected_Income__c" /></b>
+                                </div>
+                            </div>
+                            <!--<div class="slds-grid slds-gutters" style="padding-top: 35px;">
+                                <div class="slds-col slds-size_2-of-12">
+                                    <img src="{!$Resource.YTDIncome}" />
+                                </div>
+                                <div class="slds-col slds-size_10-of-12" style='display:inline;padding-left: 10px;'>
+                                    YTD Income
+                                    <br></br>
+                                    <lightning:outputField variant="label-hidden" class="formElementInline" fieldName="YTD_Income__c" />
+                                </div>
+                            </div>-->
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </lightning:recordViewForm>
+    </aura:if>
+    <aura:if isTrue="{!v.step == 'PipelineGoal'}">
+        <c:PipelineGoal goalstep="{!v.step}" attemptedcallsgoal="{!v.attemptedcallsgoal}" loggedcallsgoal="{!v.loggedcallsgoal}" letterssentgoal="{!v.letterssentgoal}" callsmeaningfuldiscussiongoal="{!v.callsmeaningfuldiscussiongoal}" meaningfuldiscussionproposalgoal="{!v.meaningfuldiscussionproposalgoal}"
+            dollarPerDialgoal="{!v.dollarPerDialgoal}" actualFee="{!v.actualFee}" proposalslistinggoal="{!v.proposalslistinggoal}" listingsescrowgoal="{!v.listingsescrowgoal}" escrowclosinggoal="{!v.escrowclosinggoal}" avgnetfeeclosinggoal="{!v.avgnetfeeclosinggoal}">
+        </c:PipelineGoal>
+    </aura:if>
+</aura:component>

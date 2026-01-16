@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <flexiPageRegions>
+        <componentInstances>
+            <componentName>proposalSideBar</componentName>
+        </componentInstances>
+        <componentInstances>
+            <componentName>ownerDetails</componentName>
+        </componentInstances>
+        <componentInstances>
+            <componentName>logACall</componentName>
+        </componentInstances>
+        <componentInstances>
+            <componentName>manageProposalCoAgents</componentName>
+        </componentInstances>
+        <componentInstances>
+            <componentName>updateProposalSidebar</componentName>
+        </componentInstances>
+        <componentInstances>
+            <componentName>proposalHostorySidebar</componentName>
+        </componentInstances>
+        <componentInstances>
+            <componentName>propertyPhotoSideBar</componentName>
+        </componentInstances>
+        <name>main</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <masterLabel>Proposal Sidebar</masterLabel>
+    <template>
+        <name>flexipage:defaultAppHomeTemplate</name>
+    </template>
+    <type>AppPage</type>
+</FlexiPage>

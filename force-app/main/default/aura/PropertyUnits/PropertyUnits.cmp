@@ -1,0 +1,113 @@
+<aura:component controller="PropertyController" implements="forceCommunity:availableForAllPageTypes">
+    <aura:attribute name="unitStep" access="global" type="String" />
+    <aura:attribute name="selectedProperty" access="global" type="String" />
+    <aura:attribute name="propertyRecord" type="Object" access="global" />
+    <aura:attribute name="numberUnit" type="Integer" />
+    <aura:attribute name="unitList" type="List" />
+    <aura:attribute name="isLoaded" type="Boolean" />
+    <aura:handler name="init" value="{! this }" action="{! c.init  }" />
+    <aura:attribute name="deleteUnit" type="List" access="global" />
+    
+    <aura:attribute name="showUnits" type="Boolean" default="false" />
+    <div style="background-color: white;padding: 20px;">
+
+        <aura:iteration items="{!v.propertyRecord.unitList}" var="item" indexVar="index">
+            <lightning:recordEditForm objectApiName="Propety_Units__c">
+                <div class="slds-col slds-size_10-of-12">
+                    <lightning:inputField disabled="true" style="display: none;" variant="label-stacked" fieldName="Property__c" value="{!v.selectedProperty}" />
+                </div>
+
+                <lightning:messages />
+                <div class="slds-grid">
+                    <div class="slds-col slds-size_1-of-12">
+
+                        <lightning:inputField required="true" variant="label-stacked" fieldName="Property_Unit__c" value="{!item.numberUnity}" />
+                    </div>
+                    <div class="slds-col slds-size_2-of-12">
+                        <lightning:inputField required="true" variant="label-stacked" fieldName="Unit_Type__c" value="{!item.type_U}" />
+                    </div>
+
+                    <aura:if isTrue="{!item.type_U == 'Other'}">
+                        <div class="slds-col slds-size_1-of-12">
+                            <lightning:inputField required="true" variant="label-stacked" fieldName="Other_Unit__c" value="{!item.othertype}" />
+                        </div>
+                    </aura:if>
+
+                    <div class="slds-col slds-size_1-of-12">
+                        <lightning:inputField required="true" variant="label-stacked" fieldName="Current_Rent__c" value="{!item.currentRent}" />
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-12">
+                        <lightning:inputField required="true" variant="label-stacked" fieldName="Market_Rent__c" value="{!item.marketRent}" />
+
+                    </div>
+
+                    <aura:if isTrue="{!item.isShowFields}">
+                        <div class="slds-col slds-size_1-of-12">
+                            <lightning:inputField variant="label-stacked" fieldName="Square_Footage__c" value="{!item.squareFootage}" />
+                        </div>
+                        <div class="slds-col slds-size_1-of-12">
+                            <lightning:inputField variant="label-stacked" fieldName="Status__c" value="{!item.status}" />
+                        </div>
+                        <div class="slds-col slds-size_1-of-12">
+                            <lightning:inputField variant="label-stacked" fieldName="Condition__c" value="{!item.condition}" />
+                        </div>
+                        <div class="slds-col slds-size_2-of-12">
+                            <lightning:inputField variant="label-stacked" fieldName="Move_In_Date__c" value="{!item.moveInDate}" />
+
+                        </div>
+                        <div class="slds-col slds-size_2-of-12" style="padding-top: 21px;">
+                            <aura:if isTrue="{!index == 0}">
+                                <button class="slds-button slds-button_outline-brand" type="button" data-ind="{!index}" onclick="{!c.showHideFieldsClick}">Hide</button>
+                            </aura:if>
+                            
+                            <aura:if isTrue="{!index > 0}">
+                                <button class="slds-button slds-button_brand" name="update" type="button" onclick="{!c.removePropertyUnitClick}" data-ind="{!index}">
+                                    X
+                                </button>
+                            </aura:if>
+
+                        </div>
+                        <aura:set attribute="else">
+                            <div class="slds-col slds-size_2-of-12" style="padding-top: 21px;">
+                                <aura:if isTrue="{!index == 0}">
+                                    <button class="slds-button slds-button_outline-brand" type="button" data-ind="{!index}" onclick="{!c.showHideFieldsClick}">Show</button>
+                                </aura:if>
+                                <aura:if isTrue="{!index > 0}">
+                                    <button class="slds-button slds-button_brand" name="update" type="button" onclick="{!c.removePropertyUnitClick}" data-ind="{!index}">
+                                        X
+                                    </button>
+                                </aura:if>
+
+                            </div>
+
+                        </aura:set>
+                    </aura:if>
+                    <div class="slds-col slds-size_5-of-12">
+                        <div style="margin-top: 10px;;">
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </lightning:recordEditForm>
+
+        </aura:iteration>
+
+        <div class="slds-col slds-size_5-of-12">
+            <div>
+                <button class="slds-button slds-button_brand" name="update" type="button" onclick="{!c.addPropertyUnitClick}">
+                    Add
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+
+
+</aura:component>

@@ -1,0 +1,8 @@
+.slds-modal__container{
+    max-width: 40rem !important;
+    width:40% !important;
+}
+
+.btn-convert-to-listing {
+    padding: 0 5%;
+}

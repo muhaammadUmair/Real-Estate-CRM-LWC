@@ -1,0 +1,514 @@
+<apex:page controller="LogACallRemoteController" lightningStyleSheets="true">
+    <apex:includeLightning />
+    <apex:slds />
+    <!-- Add static resources to page's <head> -->
+    <apex:stylesheet value="{!
+          URLFOR($Resource.codebase,'codebase/dhtmlxscheduler_material.css')}" />
+    <apex:includeScript value="{!
+         URLFOR($Resource.codebase,'codebase/dhtmlxscheduler.js')}" />
+    <style type="text/css">
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .dhx_cal_event div.dhx_footer,
+        .dhx_cal_event.past_event div.dhx_footer,
+        .dhx_cal_event.event_english div.dhx_footer,
+        .dhx_cal_event.event_math div.dhx_footer,
+        .dhx_cal_event.event_science div.dhx_footer {
+            background-color: transparent !important;
+        }
+
+        .dhx_cal_event .dhx_body {
+            -webkit-transition: opacity 0.1s;
+            transition: opacity 0.1s;
+            opacity: 0.7;
+        }
+
+        .dhx_cal_event .dhx_title {
+            line-height: 12px;
+        }
+
+        .dhx_cal_event_line:hover,
+        .dhx_cal_event:hover .dhx_body,
+        .dhx_cal_event.selected .dhx_body,
+        .dhx_cal_event.dhx_cal_select_menu .dhx_body {
+            opacity: 1;
+        }
+
+        .dhx_cal_event.event_NotCompleted div,
+        .dhx_cal_event_line.event_NotCompleted {
+            background-color: #FF5722 !important;
+            border-color: #732d16 !important;
+        }
+        .dhx_cal_event.event_Meeting div,
+        .dhx_cal_event_line.event_Meeting {
+            background-color: #0288d1 !important;
+            border-color: #0288d1 !important;
+        }
+        .dhx_cal_event.dhx_cal_editor.event_Completed {
+            background-color: #FF5722 !important;
+        }
+
+        .dhx_cal_event_clear.event_NotCompleted {
+            color: #FF5722 !important;
+        }
+
+        .dhx_cal_event.event_Completed div,
+        .dhx_cal_event_line.event_Completed {
+            background-color: #0FC4A7 !important;
+            border-color: #698490 !important;
+        }
+
+        .dhx_cal_event.dhx_cal_editor.event_Completed {
+            background-color: #0FC4A7 !important;
+        }
+
+        .dhx_cal_event_clear.event_Completed {
+            color: #0FC4A7 !important;
+        }
+
+        .dhx_cal_event.event_english div,
+        .dhx_cal_event_line.event_english {
+            background-color: #684f8c !important;
+            border-color: #9575CD !important;
+        }
+
+        .dhx_cal_event.dhx_cal_editor.event_english {
+            background-color: #684f8c !important;
+        }
+
+        .dhx_cal_event_clear.event_english {
+            color: #B82594 !important;
+        }
+
+        .button {
+            text-color: white;
+            cursor: pointer;
+        }
+        .dhx_cal_tab{
+            color: #FF5722 ;
+            border: #FF5722 !important;
+        }
+        .dhx_cal_tab.active, .dhx_cal_tab.active:hover{
+            background-color: #FF5722 !important;
+            border: #FF5722 !important;
+            color: #ffffff !important;
+        }
+        .dhx_cal_today_button,.dhx_cal_next_button,.dhx_cal_prev_button{
+            color: #FF5722 ;
+        }
+        
+    </style>
+
+    <script type="text/javascript" >
+
+        window.addEventListener("DOMContentLoaded",
+            function () {
+
+                init();
+            });
+        function init() {
+
+            scheduler.config.time_step = 30;
+            scheduler.config.multi_day = true;
+            scheduler.locale.labels.section_subject = "Subject";
+            scheduler.config.first_hour = 6;
+            scheduler.config.limit_time_select = true;
+            scheduler.config.details_on_dblclick = true;
+            scheduler.config.details_on_create = true;
+
+            scheduler.templates.event_class = function (start, end, event) {
+                var css = "";
+                if (event.Completed == true) // if event has subject property then special class should be assigned
+                    {
+                        css += "event_Completed " + event.type;//logid;
+                    } else if (event.Completed == null){
+                        css += "event_Meeting " + event.type;//logid;
+                    } else {
+                        css += "event_NotCompleted " + event.type;//logid;
+                    }
+            
+                /*if (event.type == 'logacall') // if event has subject property then special class should be assigned
+                {
+                    if (event.Completed == true) // if event has subject property then special class should be assigned
+                    {
+                        css += "event_Completed " + event.type;//logid;
+                    } else {
+                        css += "event_NotCompleted " + event.type;//logid;
+                    }
+                } else {
+                    css += "event_NotCompleted " + event.type;
+                }*/
+
+                return css; // default return
+
+                /*
+                    Note that it is possible to create more complex checks
+                    events with the same properties could have different CSS classes depending on the current view:
+
+                    var mode = scheduler.getState().mode;
+                    if(mode == "day"){
+                        // custom logic here
+                    }
+                    else {
+                        // custom logic here
+                    }
+                */
+            };
+
+            var subject = [
+                { key: 'logacall', label: 'Log A Call' },
+                /*{ key: 'english', label: 'English' },
+                { key: 'math', label: 'Math' },
+                { key: 'science', label: 'Science' }*/
+            ];
+
+            /*scheduler.config.lightbox.sections=[
+                {name:"description", height:43, map_to:"text", type:"textarea" , focus:true},
+                {name:"subject", height:20, type:"select", options: subject, map_to:"subject" },
+                {name:"time", height:72, type:"time", map_to:"auto" }
+            ];*/
+                var filters = {
+                    logacall: true,
+                    event: true,
+                    
+                };
+            var filter_inputs = document.getElementById("filters_wrapper").getElementsByTagName("input");
+                for (var i = 0; i < filter_inputs.length; i++) {
+                    var filter_input = filter_inputs[i];
+    
+                    // set initial input value based on filters settings
+                    filter_input.checked = filters[filter_input.name];
+    
+                    // attach event handler to update filters object and refresh view (so filters will be applied)
+                    filter_input.onchange = function() {
+                        filters[this.name] = !!this.checked;
+                        scheduler.updateView();
+                        updIcon(this);
+                    }
+                }
+    
+                // here we are using single function for all filters but we can have different logic for each view
+                scheduler.filter_month = scheduler.filter_day = scheduler.filter_week = function(id, event) {
+                    // display event only if its type is set to true in filters obj
+                    // or it was not defined yet - for newly created event
+                    if (filters[event.type] || event.type == scheduler.undefined) {
+                        return true;
+                    }
+    
+                    // default, do not display event
+                    return false;
+                };
+    
+            var types = [{
+                key: "logacall",
+                label: "Logacall"
+            }, {
+                key: "event",
+                label: "Event"
+            }];
+            function updIcon(el) {
+                el.parentElement.classList.toggle("checked_label");
+    
+                var iconEl = el.parentElement.querySelector("i"),
+                    checked = "check_box",
+                    unchecked = "check_box_outline_blank",
+                    className = "icon_color";
+    
+                iconEl.textContent = iconEl.textContent == checked ? unchecked : checked;
+                iconEl.classList.toggle(className);
+            }
+            var accListTemp = '{!LogACallList}';
+            var accList = JSON.parse(accListTemp);
+
+            scheduler.init('scheduler_here', new Date(), "month");
+            console.log(accList);
+
+            scheduler.parse(accList);
+            /*for(var i = 0 ; i <= accList.length ; i++){  
+                 if(accList[i].Owner == null || accList[i].Owner == ''){
+                     scheduler.parse([
+                        { start_date:accList[i].created_date__c,end_date:accList[i].created_date_1__c ,text:accList[i].event_Text}
+                    ]);
+                 } 
+             scheduler.parse([
+                
+                { start_date:accList[i].created_date__c,end_date:accList[i].created_date_1__c ,text:accList[i].Owner__r.Name}
+            ]);
+            }*/
+
+
+        }
+        
+
+        var html = function (id) { return document.getElementById(id); }; //just a helper
+        var isComplete = 'false';
+        var logId;
+        var update = false;
+        var OwnerId;
+        var PropertyId;
+        var newClick = false;
+        scheduler.showLightbox = function (id) {
+            var ev = scheduler.getEvent(id);
+            scheduler.startLightbox(id, html("my_form"));
+
+            //html("description").focus();
+            html("modal-heading").innerHTML = '<a href="/homepage/s/account/'+ev.Owner+'/" target="_blank">' +ev.text + '</a>';
+            html("model-comment").innerHTML = ev.comment;
+            html("phone-text").innerHTML = ev.primary_phone;
+            html("phone-text").innerHTML = ev.primary_phone;
+            html("outcome").innerHTML = ev.outcome;
+            //html("isSpanish").checked = ev.spanish_speaker;
+            //html("isCompleted").checked = ev.Completed;
+            if (update == true) {
+                if (isComplete == 'true') {
+                    var elem = document.getElementById("myButton");
+                    elem.textContent = "Mark as Uncompleted";
+                    document.getElementById("myButton").style.backgroundColor = "#04844B";
+                }
+                else {
+                    var elem = document.getElementById("myButton");
+                    elem.textContent = "Mark as Completed";
+                    document.getElementById("myButton").style.backgroundColor = "#f58025";
+                }
+            }
+            else {
+                if (ev.Completed == true) {
+                    isComplete = 'true';
+                    var elem = document.getElementById("myButton");
+                    elem.textContent = "Mark as Uncompleted";
+                    document.getElementById("myButton").style.backgroundColor = "#04844B";
+                }
+                else {
+                    var elem = document.getElementById("myButton");
+                    elem.textContent = "Mark as Completed";
+                    isComplete = 'false';
+                    document.getElementById("myButton").style.backgroundColor = "#f58025";
+                }
+            }
+
+            logId = ev.logid;
+            OwnerId = ev.Owner;
+            PropertyId = ev.Property;
+            html("event-date").innerHTML = (ev.start_date.getMonth() + 1 ) + '-' + ev.start_date.getDate() + '-' + ev.start_date.getFullYear();
+
+
+        };
+
+        function save_form() {
+            var ev = scheduler.getEvent(scheduler.getState().lightbox_id);
+            ev.text = html("description").value;
+            ev.custom1 = html("custom1").value;
+            ev.custom2 = html("custom2").value;
+
+            scheduler.endLightbox(true, html("my_form"));
+        }
+        function close_form() {
+           if(newClick == true){
+           init();
+           console.log(newClick);
+               Visualforce.remoting.Manager.invokeAction(
+                        '{!$RemoteAction.LogACallRemoteController.LogACallList}',
+                        function (result, event) {
+                            var s = result.split("&quot;");
+                            //var accList = JSON.parse(s.join("\""));
+                            
+                            var accListTemp = result;
+                            //var accList = JSON.parse(accListTemp);
+                           
+                            var accList = JSON.parse(accListTemp.replace(/(&quot\;)/g,"\""));
+                            console.log(accList);
+                            //scheduler.init('scheduler_here', new Date(), "month");
+                            
+                            scheduler.clearAll();
+                            scheduler.parse(accList);
+                                    
+                        }
+                    );
+           }
+            scheduler.endLightbox(false, html("my_form"));
+            var x = document.getElementById("LogACallButton");
+            x.style.display = "block";
+            var y = document.getElementById("LogACallWrapper");
+            y.innerHTML = "";
+        }
+
+        function completed() {
+            if (isComplete == 'true') {
+            var elem = document.getElementById("myButton");
+            elem.textContent = "Mark as Completed";
+                document.getElementById("myButton").style.backgroundColor = "#f58025";
+                Visualforce.remoting.Manager.invokeAction(
+                    '{!$RemoteAction.LogACallRemoteController.updateLogACall}',
+                    logId, isComplete,
+                    function (result, event) {
+                        update = true;
+                        var ele = document.getElementsByClassName(logId)[0];//.style.backgroundColor = "#f58025"; 
+                        ele.classList.remove("event_Completed");
+                        ele.classList.add("event_NotCompleted");
+                
+                    }
+                );
+
+                isComplete = 'false';
+            } else {
+                var elem = document.getElementById("myButton");
+                elem.textContent = "Mark as Uncomplete";
+                document.getElementById("myButton").style.backgroundColor = "#04844B";
+                Visualforce.remoting.Manager.invokeAction(
+                    '{!$RemoteAction.LogACallRemoteController.updateLogACall}',
+                    logId, isComplete,
+                    function (result, event) {
+                        update = true;
+                        var ele = document.getElementsByClassName(logId)[0];//.style.backgroundColor = "#f58025"; 
+                        ele.classList.add("event_Completed");
+                        ele.classList.remove("event_NotCompleted");
+                
+                    }
+                );
+
+                isComplete = 'true';
+            }
+        }
+
+        function delete_event() {
+            var event_id = scheduler.getState().lightbox_id;
+            scheduler.endLightbox(false, html("my_form"));
+            scheduler.deleteEvent(event_id);
+        }
+
+        function open_logacall() {
+        var x = document.getElementById("LogACallButton");
+        x.style.display = "none";
+        var y = document.getElementById("LogACallWrapper");
+        y.style.display = "block";
+            
+            $Lightning.use("c:logACallDependency", function () {
+                $Lightning.createComponent("c:logacallform", {
+                ownerIdVF : OwnerId,
+                propertyIdVF : PropertyId
+                },
+                    "LogACallWrapper",
+                    function (cmp) {
+                        newClick = true;
+                        console.log("LWC component was created");
+                        console.log(OwnerId);
+                        console.log(PropertyId);
+
+                    }
+                );
+            });
+        }
+
+    </script>
+
+    <body onload="init();">
+        <div class="sch_control">
+            <div class="filters_wrapper" id="filters_wrapper" style="text-align: center;">
+                <span>Display:</span>
+    
+                <label class="checked_label" id="scale1">
+                <input type="checkbox" class="sch_radio" name="logacall" value="1" checked ="true"/>
+               Log A Call
+            </label>
+    
+                <label class="checked_label" id="scale1">
+                <input type="checkbox" class="sch_radio" name="event" value="1" checked="true"/>
+                 Meeting
+            </label>
+            </div>
+        </div>
+        <div id="scheduler_here" class="dhx_cal_container" style='width:100%; height:100%;'>
+            <div class="dhx_cal_navline">
+                <div class="dhx_cal_prev_button">&nbsp;</div>
+                <div class="dhx_cal_next_button">&nbsp;</div>
+                <div class="dhx_cal_today_button"></div>
+                <div class="dhx_cal_date"></div>
+                <div class="dhx_cal_tab" name="day_tab" style="right:204px;"></div>
+                <div class="dhx_cal_tab" name="week_tab" style="right:140px;"></div>
+                <div class="dhx_cal_tab" name="month_tab" style="right:76px;"></div>
+            </div>
+            <div class="dhx_cal_header">
+            </div>
+            <div class="dhx_cal_data">
+            </div>
+        </div>
+        <div class="slds-scope">
+            <div id="my_form" aria-hidden="true" style="display:none;">
+                <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1"
+                    class="slds-modal slds-fade-in-open">
+                    <div class="slds-modal__container">
+                        <header class="slds-modal__header">
+                            <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close">
+                                <span class="slds-assistive-text">Close</span>
+                            </button>
+                            <h2 id="modal-heading" name="modal-heading" class="slds-modal__title slds-hyphenate">Modal Header</h2>
+
+                        </header>
+                        <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                            <p>
+                                <div class="slds-grid slds-gutters">
+                                    <div class="slds-col slds-size_6-of-12">
+                                        <span>Subject:
+                                            <b><span id="outcome" name="outcome"></span></b>
+                                        </span>
+                                    </div>
+                                    <div class="slds-col slds-size_6-of-12">
+                                        <span>Follow up Date </span>
+                                        <b>
+                                            <span id="event-date" name="event-date"></span>
+                                        </b>
+                                    </div>
+
+                                </div>
+                                <div class="slds-grid slds-gutters slds-m-top_medium">
+                                    <div class="slds-col slds-size_6-of-12">
+                                        <p>Primary Phone
+                                            <b>
+                                                <span id="phone-text" name="phone-text"></span>
+                                            </b>
+                                        </p>
+                                    </div>
+                                    <div class="slds-col slds-size_6-of-12">
+                                    </div>
+                                    
+                                    
+
+                                </div>
+                                <div class="slds-grid slds-gutters slds-m-top_medium">
+                                    <div class="slds-col slds-size_6-of-12">
+                                        <button id="myButton" class="slds-button slds-button_neutral" style="color:white" onClick="completed()">Completed</button>
+                                    </div>
+                                    <div class="slds-col slds-size_6-of-12">
+                                        
+                                            <button id="LogACallButton" class="slds-button slds-button_neutral" onClick="open_logacall()">New</button>
+                                        
+
+                                    </div>
+
+                                </div>
+                                <div id="LogACallWrapper"  class="slds-m-top_medium">
+                                </div>
+
+
+                            </p>
+                            <p id="model-comment" name="model-comment" style="padding-top: 20px">
+                            </p>
+                        </div>
+                        <footer class="slds-modal__footer">
+                            <button class="slds-button slds-button_brand" onclick="close_form()">Close</button>
+                        </footer>
+                    </div>
+                </section>
+
+            </div>
+
+        </div>
+    </body>
+
+</apex:page>

@@ -1,0 +1,37 @@
+.test-over {
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 16.7%;
+}
+
+.overflowEmail {
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 25%;
+}
+
+.overflowNotes {
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 41%;
+}
+
+.fix-to-left {
+    position: fixed;
+    left: 15px;
+    bottom: 0px;
+    z-index: 99999;
+    padding: 15px;
+    background: #eaeaea;
+    border-radius: 5px;
+    border: 1px solid #cccccc;
+    max-height: 600px;
+    overflow-y: scroll;
+    width: 500px
+}

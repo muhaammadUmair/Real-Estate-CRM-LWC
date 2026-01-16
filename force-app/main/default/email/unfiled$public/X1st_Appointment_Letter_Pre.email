@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+
+<div style="font-family:Calibri ; font-size:11px; line-height: 1.25">
+
+<br/><br/><br/>
+<p style="text-align:right">(Date)</p>
+<p>
+<br/><br/><br/>
+(Address Name)<br/>
+(Address)<br/>
+(City, State ZIP)
+<br/><br/><br/><br/>
+Dear (Mailing Name),<br/><br/></p>
+
+<p>
+It was a pleasure speaking with you today.<br/><br/>
+
+We’re looking forward our meeting scheduled on {!Meeting_Event__c.Start_Date__c} at (meeting time) to learn more about your property and investment goals.<br/><br/>
+
+If you have any questions, or if I can be of any assistance in the meantime, I am always
+available via email or my numbers below.<br/><br/>
+
+<br/>
+
+Sincerely,</p>
+
+<br/><br/><br/>
+<div style="width:100%">
+<table style="width:100%; vertical-align:top;margin-left:-3px">
+	<tr>
+    	<td style="width:50%">{Signature}</td>
+        <td style="width:50%">{Signature}</td>
+	</tr>
+<tr>
+    	<td>{First Name} {Last Name}</td>
+        <td>{First Name} {Last Name}</td>
+	</tr>
+    <tr>
+    	<td>{BIG Title}</td>
+        <td>{BIG Title}</td>
+	</tr>
+    <tr>
+    	<td>{MM Email}</td>
+        <td>{MM Email}</td>
+	</tr>
+    <tr>
+    	<td>Direct: {Office Phone} Cell: {Cell Phone}</td>
+        <td>Direct: {Office Phone} Cell: {Cell Phone}</td>
+	</tr>
+    <tr>
+    	<td>{License}</td>
+        <td>{License}</td>
+	</tr>
+</table>
+
+</div>
+</div>
+</body>
+</html>

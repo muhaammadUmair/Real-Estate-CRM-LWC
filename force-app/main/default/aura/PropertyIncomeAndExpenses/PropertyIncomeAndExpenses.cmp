@@ -1,0 +1,89 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,forceCommunity:availableForAllPageTypes" access="global">
+    <article class="slds-card">
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure">
+                    <span class="slds-icon_container slds-icon-standard-account" title="Property Income and Expenses">
+         
+           
+   
+          <span class="slds-assistive-text">Property Income and Expenses</span>
+                    </span>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">
+                        <a href="javascript:void(0);" class="slds-card__header-link slds-truncate" title="Accounts">
+                            <span>Financial Input | Rental roll | Property Address 1</span>
+                        </a>
+                    </h2>
+                </div>
+            </header>
+        </div>
+        <div class="slds-card__body slds-card__body_inner">
+            <lightning:recordEditForm objectApiName="Propety_Units__c">
+                <lightning:messages />
+                <div class="slds-grid slds-gutters">
+                    <div class="slds-col slds-size_1-of-12">
+                        <span> <lightning:inputfield required="true"  variant = "Unit Number"  field-name="Property_Unit__c">
+                         </lightning:inputfield>
+                </span>
+                    </div>
+
+                    <div class="slds-col slds-size_2-of-12">
+                        <span>
+                      <lightning:inputfield required="true" variant = "Unit Type" field-name="Unit_Type__c">
+                    </lightning:inputfield>
+                </span>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-12">
+                        <span>
+                        <lightning:inputfield required="true"  variant = "Current Rent"  field-name="Current_Rent__c">
+                        </lightning:inputfield>
+                  </span>
+                    </div>
+                    <div class="slds-col slds-size_1-of-12">
+                        <span>
+                        <lightning:inputfield variant = "Square Footage"  field-name="Square_Footage__c">
+                        </lightning:inputfield>
+                  </span>
+                    </div>
+
+                    <div class="slds-col slds-size_2-of-12">
+                        <span>                                
+                        <lightning:inputfield variant = "Status" field-name="Status__c">
+                        </lightning:inputfield>
+                  </span>
+                    </div>
+                    <div class="slds-col slds-size_1-of-12">
+                        <span>
+                        <lightning:inputfield variant = "Condition" field-name="Condition__c">
+                        </lightning:inputfield>
+                  </span>
+                    </div>
+                    <div class="slds-col slds-size_2-of-12">
+                        <span>
+                        <lightning:inputfield variant = "Move In Date" field-name="Move_In_Date__c">
+                        </lightning:inputfield>
+                  </span>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-12">
+                        <span>
+                        <lightning:inputfield required="true"  variant = "Market Rent" field-name="Market_Rent__c">
+                        </lightning:inputfield>
+                  </span>
+                    </div>
+                    <div class="slds-col slds-size_1-of-12">
+                        <span>
+                        <lightning:inputfield variant = "Property" field-name="Property__c">
+                        </lightning:inputfield>
+                  </span>
+                    </div>
+
+                </div>
+            </lightning:recordEditForm>
+        </div>
+        <footer class="slds-card__footer"></footer>
+    </article>
+</aura:component>

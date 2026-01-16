@@ -1,0 +1,457 @@
+<template>
+    <lightning-record-edit-form record-id={recordId} object-api-name="Account" onsuccess={handleSuccess}> 
+        <lightning-output-field style="display: none;" field-name="Phone_1_Status__c" value={value1}>
+        </lightning-output-field>
+        <lightning-output-field style="display: none;" field-name="Phone_2_Status__c" value={value2}>
+        </lightning-output-field>
+        <lightning-output-field style="display: none;" field-name="Phone_3_Status__c" value={value3}>
+        </lightning-output-field>
+        <lightning-output-field style="display: none;" field-name="Phone_4_Status__c" value={value4}>
+        </lightning-output-field>
+        <lightning-output-field style="display: none;" field-name="Phone_5_Status__c" value={value5}>
+        </lightning-output-field>
+        <lightning-output-field style="display: none;" field-name="Phone_6_Status__c" value={value6}>
+        </lightning-output-field>
+        <lightning-output-field style="display: none;" field-name="Phone_7_Status__c" value={value7}>
+        </lightning-output-field>
+        <lightning-output-field style="display: none;" field-name="Phone_8_Status__c" value={value8}>
+        </lightning-output-field>
+        <lightning-output-field style="display: none;" field-name="Phone_9_Status__c" value={value9}>
+        </lightning-output-field>
+        <lightning-output-field style="display: none;" field-name="Phone_10_Status__c" value={value10}>
+        </lightning-output-field>      
+        <lightning-output-field style="display: none;" field-name="Primary_Phone__c" value={primaryphone}>
+        </lightning-output-field> 
+        <lightning-output-field style="display: none;"  field-name="IsPrimary__c" value={Isprimary}>
+        </lightning-output-field> 
+            
+    <div class="slds-panel__header slds-panel__header_custom">
+        <div  id="container">
+            <div  id="right" style="text-align: right;">
+                <lightning-button
+                    class="slds-m-top_small"
+                    variant="brand"
+                    type="submit"
+                    name="update"
+                    label="Update" style="margin-right:5px">
+                </lightning-button>
+                <lightning-button
+                    class="slds-m-top_small"
+                    type="button"
+                    onclick={markStatusResearched}
+                    variant="brand"
+                    name="reseached"
+                    label="Mark Researched" style="margin-right:5px">
+                </lightning-button>
+            </div>
+        </div>    
+            
+    </div>
+        
+    <div>
+        <table class="slds-table slds-table_cell-buffer">
+            <thead class="slds-assistive-text">
+                <tr class="slds-line-height_reset">
+                    <th data-label="label" scope="row">
+                        <div class="slds-truncate"><lightning-formatted-text value="Phone" ></lightning-formatted-text>
+                        </div>                        
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Phone">
+                            Phone
+                        </div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Status">
+                            Status
+                        </div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Action">
+                            Action
+                        </div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="slds-hint-parent">
+                    <th data-label="label" scope="row">
+                        <div class="slds-truncate"><lightning-formatted-text value="Phone 1" ></lightning-formatted-text>
+                        </div>                        
+                    </th>
+                    <th data-label="Phone" scope="row">
+                        <div class="slds-truncate" title="Phone">
+                            <lightning-output-field field-name="Phone"  variant="label-hidden" value={phone1}>
+                            </lightning-output-field>
+                        </div>
+                    </th>
+                    <!--<td data-label="Status">
+                        <div class="slds-truncate" title="Status">
+                            <lightning-radio-group name="radioGroup1" label=' ' options={options1} value={value1}
+                                type="button" variant="label-inline" onchange={handleChangestatus1} ></lightning-radio-group>
+                                
+                        </div>
+                    </td>
+                    <td data-label="Action" >
+                        <div class="slds-truncate" title="Action">
+                            <template if:true={ShowPimary1}>
+                                <lightning-radio-group name="radioGroup" label=" " options={Primaryoptions1} value={primaryphone}
+                                type="radio" variant="label-inline" onchange={handleChangeprimaryphone}></lightning-radio-group>
+                            </template>
+<template if:false={ShowPimary1} style="text-align: center;">
+                                <div style="text-align: center;">
+                                    <lightning-helptext 
+                                            icon-name="utility:info"
+                                            content="Bad / Unknow phone cannot be primary.">
+
+                                        </lightning-helptext>
+                                    
+                                </div>
+                            </template>
+</div>
+</td>-->
+</tr>
+<tr class="slds-hint-parent">
+    <th data-label="label" scope="row">
+        <div class="slds-truncate">
+            <lightning-formatted-text value="Phone 2"></lightning-formatted-text>
+        </div>
+    </th>
+    <th data-label="Phone" scope="row">
+        <div class="slds-truncate" title="Phone">
+            <lightning-output-field field-name="Title_Phone2__c" variant="label-hidden" value={phone2}>
+            </lightning-output-field>
+        </div>
+    </th>
+    <!--<td data-label="Status">
+                        <div class="slds-truncate" title="Status">
+                            <lightning-radio-group name="radioGroup2" label=" " options={options2} value={value2}
+                                type="button"  variant="label-inline" onchange={handleChangestatus2}></lightning-radio-group>
+                        </div>
+                    </td>
+                    <td data-label="Action">
+                        <div class="slds-truncate" title="Action">
+                            <template if:true={ShowPimary2}>
+                                <lightning-radio-group name="radioGroup" label=" " options={Primaryoptions2} value={primaryphone}
+                                    type="radio" variant="label-inline" onchange={handleChangeprimaryphone}></lightning-radio-group>
+                            </template>
+                            <template if:false={ShowPimary2} style="text-align: center;">
+                                <div style="text-align: center;">
+                                    <lightning-helptext 
+                                            icon-name="utility:info"
+                                            content="Bad / Unknow phone cannot be primary.">
+
+                                        </lightning-helptext>
+                                    
+                                </div>
+                            </template>
+                        </div>                        
+                    </td>-->
+</tr>
+<tr class="slds-hint-parent">
+    <th data-label="label" scope="row">
+        <div class="slds-truncate">
+            <lightning-formatted-text value="Phone 3"></lightning-formatted-text>
+        </div>
+    </th>
+
+    <th data-label="Phone" scope="row">
+        <div class="slds-truncate" title="Phone">
+            <lightning-output-field field-name="Title_Phone3__c" variant="label-hidden" value={phone3}>
+            </lightning-output-field>
+        </div>
+    </th>
+    <!--<td data-label="Status">
+                        <div class="slds-truncate" title="Status">
+                            <lightning-radio-group name="radioGroup3" label=" " options={options3} value={value3}
+                                type="button"  variant="label-inline" onchange={handleChangestatus3}></lightning-radio-group>
+                        </div>
+                    </td>
+                    <td data-label="Action">
+                        <div class="slds-truncate" title="Action">
+                            <template if:true={ShowPimary3}>
+                                <lightning-radio-group name="radioGroup" label=" " options={Primaryoptions3} value={primaryphone}
+                                    type="radio" variant="label-inline" onchange={handleChangeprimaryphone}></lightning-radio-group>
+                            </template>  
+                            <template if:false={ShowPimary3} style="text-align: center;">
+                                <div style="text-align: center;">
+                                    <lightning-helptext 
+                                            icon-name="utility:info"
+                                            content="Bad / Unknow phone cannot be primary.">
+
+                                        </lightning-helptext>
+                                    
+                                </div>
+                            </template>  
+                        </div>
+                    </td>-->
+</tr>
+<tr class="slds-hint-parent">
+    <th data-label="label" scope="row">
+        <div class="slds-truncate">
+            <lightning-formatted-text value="Phone 4"></lightning-formatted-text>
+        </div>
+    </th>
+    <th data-label="Phone" scope="row">
+        <div class="slds-truncate" title="Phone">
+            <lightning-output-field field-name="Title_Phone4__c" variant="label-hidden" value={phone4}>
+            </lightning-output-field>
+        </div>
+    </th>
+    <!--<td data-label="Status">
+                        <div class="slds-truncate" title="Status">
+                            <lightning-radio-group name="radioGroup4" label=" " options={options4} value={value4}
+                                type="button"  variant="label-inline" onchange={handleChangestatus4}></lightning-radio-group>
+                        </div>
+                    </td>
+                    <td data-label="Action">
+                        <div class="slds-truncate" title="Action">
+                            <template if:true={ShowPimary4}>    
+                                <lightning-radio-group name="radioGroup" label=" " options={Primaryoptions4} value={primaryphone}
+                                    type="radio" variant="label-inline" onchange={handleChangeprimaryphone} ></lightning-radio-group>
+                            </template> 
+                            <template if:false={ShowPimary4} style="text-align: center;">
+                                <div style="text-align: center;">
+                                    <lightning-helptext 
+                                            icon-name="utility:info"
+                                            content="Bad / Unknow phone cannot be primary.">
+
+                                        </lightning-helptext>
+                                    
+                                </div>
+                            </template>       
+                        </div>
+                    </td> -->
+</tr>
+<tr class="slds-hint-parent">
+    <th data-label="label" scope="row">
+        <div class="slds-truncate">
+            <lightning-formatted-text value="Phone 5"></lightning-formatted-text>
+        </div>
+    </th>
+    <th data-label="Phone" scope="row">
+        <div class="slds-truncate" title="Phone">
+            <lightning-output-field field-name="Phone5__c" variant="label-hidden" value={phone5}>
+            </lightning-output-field>
+        </div>
+    </th>
+    <!--<td data-label="Status">
+                        <div class="slds-truncate" title="Status">
+                            <lightning-radio-group name="radioGroup5" label=" " options={options5} value={value5}
+                                type="button"  variant="label-inline" onchange={handleChangestatus5}></lightning-radio-group>
+                        </div>
+                    </td>
+                    <td data-label="Action">
+                        <div class="slds-truncate" title="Action">
+                            <template if:true={ShowPimary5}>
+                                <lightning-radio-group name="radioGroup" label=" " options={Primaryoptions5} value={primaryphone}
+                                    type="radio" variant="label-inline" onchange={handleChangeprimaryphone}></lightning-radio-group>
+                            </template>
+                            <template if:false={ShowPimary5} style="text-align: center;">
+                                <div style="text-align: center;">
+                                    <lightning-helptext 
+                                            icon-name="utility:info"
+                                            content="Bad / Unknow phone cannot be primary.">
+
+                                        </lightning-helptext>
+                                    
+                                </div>
+                            </template>
+                        </div>
+                    </td> -->
+</tr>
+<tr class="slds-hint-parent">
+    <th data-label="label" scope="row">
+        <div class="slds-truncate">
+            <lightning-formatted-text value="Phone 6"></lightning-formatted-text>
+        </div>
+    </th>
+    <th data-label="Phone" scope="row">
+        <div class="slds-truncate" title="Phone">
+            <lightning-output-field field-name="Phone6__c" variant="label-hidden" value={phone6}>
+            </lightning-output-field>
+        </div>
+    </th>
+    <!--<td data-label="Status">
+                        <div class="slds-truncate" title="Status">
+                            <lightning-radio-group name="radioGroup6" label=" " options={options6} value={value6}
+                                type="button"  variant="label-inline" onchange={handleChangestatus6}></lightning-radio-group>
+                        </div>
+                    </td>
+                    <td data-label="Action">
+                        <div class="slds-truncate" title="Action">
+                            <template if:true={ShowPimary6}>  
+                                <lightning-radio-group name="radioGroup" label=" " options={Primaryoptions6} value={primaryphone}
+                                    type="radio" variant="label-inline" onchange={handleChangeprimaryphone}></lightning-radio-group>
+                            </template>
+                            <template if:false={ShowPimary6} >
+                                <div style="text-align: center;">
+                                    <lightning-helptext 
+                                            icon-name="utility:info"
+                                            content="Bad / Unknow phone cannot be primary.">
+
+                                        </lightning-helptext>
+                                    
+                                </div>
+                            </template>
+                        </div>
+                    </td> -->
+</tr>
+<tr class="slds-hint-parent">
+    <th data-label="label" scope="row">
+        <div class="slds-truncate">
+            <lightning-formatted-text value="Phone 7"></lightning-formatted-text>
+        </div>
+    </th>
+
+    <th data-label="Phone" scope="row">
+        <div class="slds-truncate" title="Phone">
+            <lightning-output-field field-name="Phone7__c" variant="label-hidden" value={phone7}>
+            </lightning-output-field>
+        </div>
+    </th>
+    <!--<td data-label="Status">
+                        <div class="slds-truncate" title="Status">
+                            <lightning-radio-group name="radioGroup7" label=" " options={options7} value={value7}
+                                type="button"  variant="label-inline" onchange={handleChangestatus7}></lightning-radio-group>
+                        </div>
+                    </td>
+                    <td data-label="Action">
+                        <div class="slds-truncate" title="Action">
+                            <template if:true={ShowPimary7} style="text-align: center;">
+                                <lightning-radio-group name="radioGroup" label=" " options={Primaryoptions7} value={primaryphone}
+                                type="radio" variant="label-inline" onchange={handleChangeprimaryphone}></lightning-radio-group>
+                            </template>
+                            <template if:false={ShowPimary7}>
+                                <div style="text-align: center;">
+                                    <lightning-helptext 
+                                            icon-name="utility:info"
+                                            content="Bad / Unknow phone cannot be primary.">
+
+                                        </lightning-helptext>
+                                    
+                                </div>
+                            </template>
+                        </div>
+                    </td>-->
+</tr>
+<tr class="slds-hint-parent">
+    <th data-label="label" scope="row">
+        <div class="slds-truncate">
+            <lightning-formatted-text value="Phone 8"></lightning-formatted-text>
+        </div>
+    </th>
+
+    <th data-label="Phone" scope="row">
+        <div class="slds-truncate" title="Phone">
+            <lightning-output-field field-name="Phone8__c" variant="label-hidden" value={phone8}>
+            </lightning-output-field>
+        </div>
+    </th>
+    <!--<td data-label="Status">
+                        <div class="slds-truncate" title="Status">
+                            <lightning-radio-group name="radioGroup8" label=" " options={options8} value={value8}
+                                type="button"  variant="label-inline" onchange={handleChangestatus8}></lightning-radio-group>
+                        </div>
+                    </td>
+                    <td data-label="Action">
+                        <div class="slds-truncate" title="Action">
+                            <template if:true={ShowPimary8}>
+                            <lightning-radio-group name="radioGroup" label=" " options={Primaryoptions8} value={primaryphone}
+                                type="radio" variant="label-inline" onchange={handleChangeprimaryphone}></lightning-radio-group>
+                            </template>
+                            <template if:false={ShowPimary8} style="text-align: center;">
+                                <div style="text-align: center;">
+                                    <lightning-helptext 
+                                            icon-name="utility:info"
+                                            content="Bad / Unknow phone cannot be primary.">
+
+                                        </lightning-helptext>
+                                    
+                                </div>
+                            </template>
+                        </div>    
+                    </td>-->
+</tr>
+<tr class="slds-hint-parent">
+    <th data-label="label" scope="row">
+        <div class="slds-truncate">
+            <lightning-formatted-text value="Phone 9"></lightning-formatted-text>
+        </div>
+    </th>
+
+    <th data-label="Phone" scope="row">
+        <div class="slds-truncate" title="Phone">
+            <lightning-output-field field-name="Phone9__c" variant="label-hidden" value={phone9}>
+            </lightning-output-field>
+        </div>
+    </th>
+    <!--<td data-label="Status">
+                        <div class="slds-truncate" title="Status">
+                            <lightning-radio-group name="radioGroup9" label=" " options={options9} value={value9}
+                                type="button"  variant="label-inline" onchange={handleChangestatus9}></lightning-radio-group>
+                        </div>
+                    </td>
+                    <td data-label="Action">
+                        <div class="slds-truncate" title="Action">
+                            <template if:true={ShowPimary9}>
+                                <lightning-radio-group name="radioGroup" label=" " options={Primaryoptions9} value={primaryphone}
+                                    type="radio" variant="label-inline" onchange={handleChangeprimaryphone}></lightning-radio-group>
+                            </template>
+                            <template if:false={ShowPimary9} style="text-align: center;">
+                                <div style="text-align: center;">
+                                    <lightning-helptext 
+                                            icon-name="utility:info"
+                                            content="Bad / Unknow phone cannot be primary.">
+
+                                        </lightning-helptext>
+                                    
+                                </div>
+                            </template>
+                        </div>    
+                    </td>-->
+</tr>
+<tr class="slds-hint-parent">
+    <th data-label="label" scope="row">
+        <div class="slds-truncate">
+            <lightning-formatted-text value="Phone 10"></lightning-formatted-text>
+        </div>
+    </th>
+
+    <th data-label="Phone" scope="row">
+        <div class="slds-truncate" title="Phone">
+            <lightning-output-field field-name="Phone10__c" variant="label-hidden" value={phone10}>
+            </lightning-output-field>
+        </div>
+    </th>
+    <!--<td data-label="Status">
+                        <div class="slds-truncate" title="Status">
+                            <lightning-radio-group name="radioGroup10" label=" " options={options10} value={value10}
+                                type="button"  variant="label-inline" onchange={handleChangestatus10}></lightning-radio-group>
+                        </div>
+                    </td>
+                    <td data-label="Action">
+                        <div class="slds-truncate" title="Action">
+                            <template if:true={ShowPimary10}>
+                                <lightning-radio-group name="radioGroup" label=" " options={Primaryoptions10} value={primaryphone}
+                                    type="radio" variant="label-inline" onchange={handleChangeprimaryphone}></lightning-radio-group>
+                            </template>
+                            <template if:false={ShowPimary10} style="text-align: center;">
+                                <div style="text-align: center;">
+                                    <lightning-helptext 
+                                            icon-name="utility:info"
+                                            content="Bad / Unknow phone cannot be primary.">
+
+                                        </lightning-helptext>
+                                    
+                                </div>
+                            </template>
+                        </div>
+                    </td>-->
+</tr>
+</tbody>
+</table>
+</div>
+
+</lightning-record-edit-form>
+</template>

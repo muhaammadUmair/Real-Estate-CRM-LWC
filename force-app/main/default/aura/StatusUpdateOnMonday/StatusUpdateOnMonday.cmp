@@ -1,0 +1,12 @@
+<aura:component controller="StatusUpdate" implements="flexipage:availableForAllPageTypes,force:hasRecordId,force:hasSObjectName,forceCommunity:availableForAllPageTypes" access="global">
+    <aura:handler name="init" value="{! this }" action="{! c.init  }" />
+    <aura:attribute name="text" type="string" access="global" default="Status Update" />
+    <aura:attribute name="step" type="string" access="global" default="Status Update" />
+    <aura:if isTrue="{!v.step == 'draganddrop'}">
+        <h1>{! v.text }</h1>
+    </aura:if>
+    <aura:if isTrue="{!v.step == 'Status Update'}">
+        <h1>test</h1>
+    </aura:if>
+
+</aura:component>

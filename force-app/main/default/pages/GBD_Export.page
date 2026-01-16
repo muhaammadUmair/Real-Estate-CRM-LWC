@@ -1,0 +1,23 @@
+<apex:page readOnly="true" controller="contactquery" contentType="application/vnd.ms-excel#SalesForceExport.xls" cache="true">
+    <apex:pageBlock title="Export Results" >
+    <apex:repeat value="{!propertyList1}" var="con">
+            <apex:pageBlockTable value="{!con}" var="contact">
+                <apex:column value="{!contact.ID}"/>
+                <apex:column value="{!contact.Title_Owner__c}"/>
+                <apex:column value="{!contact.Title_Owner__r.Name}"/>
+                <apex:column value="{!contact.Title_Address_Number__c}"/>
+                <apex:column value="{!contact.Title_Street_Prefix__c}"/>
+                <apex:column value="{!contact.Title_Street__c}"/>
+                <apex:column value="{!contact.Title_Street__c}"/>
+                <apex:column value="{!contact.Title_City__c}"/>
+                <apex:column value="{!contact.Title_State__c}"/>
+                <apex:column value="{!contact.Title_Zip_Code__c}"/>
+                <apex:column value="{!contact.Title_Owner__r.BillingStreet}"/>
+                <apex:column value="{!contact.Title_Owner__r.BillingCity}"/>
+                <apex:column value="{!contact.Title_Owner__r.BillingState}"/>
+                <apex:column value="{!contact.Title_Owner__r.BillingPostalCode}"/>
+            </apex:pageBlockTable>
+    </apex:repeat>
+        
+    </apex:pageBlock>
+</apex:page>

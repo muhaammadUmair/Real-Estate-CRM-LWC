@@ -1,0 +1,26 @@
+<template>
+    <lightning-layout vertical-align="center" class="slds-m-horizontal_x-small">
+        <lightning-layout-item size="2">
+            <template if:false={isFirstPage}>
+                <!--<lightning-button-icon
+                    icon-name="utility:chevronleft"
+                    onclick={handlePrevious}
+                ></lightning-button-icon>-->
+                <lightning-button label="Previous" onclick={handlePrevious}></lightning-button>
+            </template>
+</lightning-layout-item>
+<lightning-layout-item size="8" class="nav-info">
+    {totalItemCount} items • page &nbsp;
+    <lightning-button variant="brand" label={currentPageNumber}></lightning-button> of {totalPages}
+</lightning-layout-item>
+<template if:false={isLastPage}>
+            <lightning-layout-item size="2" class="nav-next">
+                <!--<lightning-button-icon
+                    icon-name="utility:chevronright"
+                    onclick={handleNext}
+                ></lightning-button-icon>-->
+                <lightning-button label="Next" onclick={handleNext}></lightning-button>
+            </lightning-layout-item>
+        </template>
+</lightning-layout>
+</template>

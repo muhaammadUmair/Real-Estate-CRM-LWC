@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>false</active>
+    <allowRecall>true</allowRecall>
+    <allowedSubmitters>
+        <type>allInternalUsers</type>
+    </allowedSubmitters>
+    <allowedSubmitters>
+        <type>creator</type>
+    </allowedSubmitters>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <allowedSubmitters>
+        <submitter>mike.kenworthy@bigrea.com</submitter>
+        <type>user</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>Owner</field>
+        <field>Description</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>mike.kenworthy@bigrea.com</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <label>Step 1</label>
+        <name>Step_1</name>
+    </approvalStep>
+    <emailTemplate>unfiled$public/Email_to_Approver_Owners_Phone_marked_bad</emailTemplate>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <formula>AND(
+    Is_Contacted__c,
+    NOT(
+        OR(
+            AND ( 
+                !ISBLANK(Phone),  
+                OR (  
+                    ISBLANK(TEXT(Phone_1_Status__c)),
+                    ISPICKVAL( Phone_1_Status__c , &apos;&apos;), 
+                    ISPICKVAL( Phone_1_Status__c , &apos;Unknown&apos;), 
+                    ISPICKVAL( Phone_1_Status__c , &apos;Good&apos;)
+                ) 
+            ),
+            AND ( 
+                !ISBLANK(Phone10__c),  
+                OR (  
+                    ISBLANK(TEXT(Phone_10_Status__c)),
+                    ISPICKVAL( Phone_10_Status__c , &apos;&apos;), 
+                    ISPICKVAL( Phone_10_Status__c , &apos;Unknown&apos;), 
+                    ISPICKVAL( Phone_10_Status__c , &apos;Good&apos;)
+                ) 
+            ),
+            AND ( 
+                !ISBLANK(Title_Phone2__c),  
+                OR (  
+                    ISBLANK(TEXT(Phone_2_Status__c)),
+                    ISPICKVAL( Phone_2_Status__c , &apos;&apos;), 
+                    ISPICKVAL( Phone_2_Status__c , &apos;Unknown&apos;), 
+                    ISPICKVAL( Phone_2_Status__c , &apos;Good&apos;)
+                ) 
+            ),
+            AND ( 
+                !ISBLANK(Title_Phone3__c),  
+                OR (  
+                    ISBLANK(TEXT(Phone_3_Status__c)),
+                    ISPICKVAL( Phone_3_Status__c , &apos;&apos;), 
+                    ISPICKVAL( Phone_3_Status__c , &apos;Unknown&apos;), 
+                    ISPICKVAL( Phone_3_Status__c , &apos;Good&apos;)
+                ) 
+            ),
+            AND ( 
+                !ISBLANK(Title_Phone4__c),  
+                OR (  
+                    ISBLANK(TEXT(Phone_4_Status__c)),
+                    ISPICKVAL( Phone_4_Status__c , &apos;&apos;), 
+                    ISPICKVAL( Phone_4_Status__c , &apos;Unknown&apos;), 
+                    ISPICKVAL( Phone_4_Status__c , &apos;Good&apos;)
+                ) 
+            ),
+            AND ( 
+                !ISBLANK(Phone5__c),  
+                OR (  
+                    ISBLANK(TEXT(Phone_5_Status__c)),
+                    ISPICKVAL( Phone_5_Status__c , &apos;&apos;), 
+                    ISPICKVAL( Phone_5_Status__c , &apos;Unknown&apos;), 
+                    ISPICKVAL( Phone_5_Status__c , &apos;Good&apos;)
+                ) 
+            ),
+            AND ( 
+                !ISBLANK(Phone6__c),  
+                OR (  
+                    ISBLANK(TEXT(Phone_6_Status__c)),
+                    ISPICKVAL( Phone_6_Status__c , &apos;&apos;), 
+                    ISPICKVAL( Phone_6_Status__c , &apos;Unknown&apos;), 
+                    ISPICKVAL( Phone_6_Status__c , &apos;Good&apos;)
+                ) 
+            ),
+            AND ( 
+                !ISBLANK(Phone7__c),  
+                OR (  
+                    ISBLANK(TEXT(Phone_7_Status__c)),
+                    ISPICKVAL( Phone_7_Status__c , &apos;&apos;), 
+                    ISPICKVAL( Phone_7_Status__c , &apos;Unknown&apos;), 
+                    ISPICKVAL( Phone_7_Status__c , &apos;Good&apos;)
+                ) 
+            ),
+            AND ( 
+                !ISBLANK(Phone8__c),  
+                OR (
+                    ISBLANK(TEXT(Phone_8_Status__c)),  
+                    ISPICKVAL( Phone_8_Status__c , &apos;&apos;), 
+                    ISPICKVAL( Phone_8_Status__c , &apos;Unknown&apos;), 
+                    ISPICKVAL( Phone_8_Status__c , &apos;Good&apos;)
+                ) 
+            ),
+            AND ( 
+                !ISBLANK(Phone9__c),  
+                OR (  
+                    ISBLANK(TEXT(Phone_9_Status__c)),
+                    ISPICKVAL( Phone_9_Status__c , &apos;&apos;), 
+                    ISPICKVAL( Phone_9_Status__c , &apos;Unknown&apos;), 
+                    ISPICKVAL( Phone_9_Status__c , &apos;Good&apos;)
+                ) 
+            )
+        )
+
+    ) 
+)</formula>
+    </entryCriteria>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <label>If All Phones Mark Bad</label>
+    <recordEditability>AdminOnly</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

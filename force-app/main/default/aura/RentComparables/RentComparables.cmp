@@ -1,0 +1,161 @@
+<aura:component controller="PipelinePropertyController" implements="forceCommunity:availableForAllPageTypes,force:hasRecordId">
+    <aura:attribute name="rentStep" access="global" type="String" />
+    <aura:attribute name="selectedProperty" access="global" type="String" />
+    <aura:attribute name="indexx" type="Integer" />
+    <aura:attribute name="xindexx" type="Integer" />
+    <aura:attribute name="propertyRecord" type="Object" access="global" />
+    <aura:attribute name="numberUnit" type="Integer" />
+    <aura:attribute name="unitList" type="List" />
+    <aura:attribute name="isLoaded" type="Boolean" />
+    <aura:attribute name="rentStreet" access="global" type="String" default="" />
+    <aura:attribute name="rentCity" access="global" type="String" default="" />
+    <aura:attribute name="rentCountry" access="global" type="String" default="" />
+    <aura:attribute name="rentProvince" access="global" type="String" default="" />
+    <aura:attribute name="rentZip" access="global" type="String" default="" />
+    <aura:attribute name="filetype" type="List" default="['.png', '.jpg', '.jpeg','.jfif']" />
+    <aura:attribute name="multiple" type="Boolean" default="false" />
+    <aura:attribute name="disabled" type="Boolean" default="true" />
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="documentId" type="String" default="" />
+    <aura:attribute name="documentName" type="String" default="" />
+    <aura:attribute name="isModalOpen" type="Boolean" default="false" />
+    <aura:attribute name="attachFile" type="Boolean" default="true" />
+    <aura:attribute name="fileList" type="List" default="[]" />
+    <aura:attribute name="deleteRent" type="List" access="global" />
+    <aura:handler name="init" value="{! this }" action="{! c.init  }" />
+
+    <aura:attribute name="showUnits" type="Boolean" default="false" />
+    <div style="background-color: white;padding: 20px;">
+        <aura:iteration items="{!v.propertyRecord.rentList}" var="item" indexVar="index">
+            <lightning:recordEditForm objectApiName="Meeting_Rent_Comparable__c" recordId="{!item.recordId}" >
+                <div class="slds-col slds-size_10-of-12">
+                    <lightning:inputField disabled="true" style="display: none;" variant="label-hidden" fieldName="Property__c" value="{!v.selectedProperty}" />
+                </div>
+                <lightning:messages />
+                <div class="slds-grid">
+                    <div class="slds-col slds-size_1-of-12" style="padding-right:10px">
+                        <p style="padding-bottom:21px">*No.</p>
+                        <lightning:inputField required="true" variant="label-hidden" fieldName="Number__c" value="{!item.numberRent}" />
+                    </div>
+                    <!--<div class="slds-col slds-size_4-of-12" style="padding-right:10px">
+                        <lightning:inputAddress required='true' id="{!index +'-'+ v.indexx}" addressLabel="Address" streetLabel="Street" cityLabel="City" countryLabel="Country" provinceLabel="State" postalCodeLabel="Zip" street="{!item.street}" city="{!item.city}" country="{!item.country}"
+                            province="{!item.state}" postalCode="{!item.zip}" fieldLevelHelp="Help Text for inputAddress field" showAddressLookup='true' aura:id="address" onchange="{! c.meetingAddressChange}" />
+                    </div>-->
+                    <aura:if isTrue="{!item.type_Z != 'Other'}">
+                        <div class="slds-col slds-size_2-of-12" style="padding-right:10px">
+                            <p style="padding-bottom:21px">*Unit</p>
+                            <lightning:inputField required="true" variant="label-hidden" fieldName="Unit_Type__c" value="{!item.type_Z}" />
+                        </div>
+                    </aura:if>
+                    <aura:if isTrue="{!item.type_Z == 'Other'}">
+                        <div class="slds-col slds-size_1-of-12" style="padding-right:10px">
+                            <p style="padding-bottom:21px">*Unit</p>
+                            <lightning:inputField required="true" variant="label-hidden" fieldName="Unit_Type__c" value="{!item.type_Z}" />
+                        </div>
+                        <div class="slds-col slds-size_2-of-12" style="padding-right:10px">
+                            <p style="padding-bottom:21px">*Other Type</p>
+                            <lightning:inputField required="true" variant="label-hidden" fieldName="Other_Unit__c" value="{!item.othertype}" />
+                        </div>
+                    </aura:if>
+                    <div class="slds-col slds-size_1-of-12" style="padding-right:10px">
+                        <p style="padding-bottom:21px">*Rent</p>
+                        <lightning:inputField required="true" variant="label-hidden" fieldName="Rent__c" value="{!item.Rent}" />
+                    </div>
+                    <aura:if isTrue="{!item.source != 'Other'}">
+                        <div class="slds-col slds-size_2-of-12" style="padding-right:10px">
+                            <p style="padding-bottom:21px">*Source</p>
+                            <lightning:inputField required="true" variant="label-hidden" fieldName="Source__c" value="{!item.source}" />
+                        </div>
+                    </aura:if>
+                    <aura:if isTrue="{!item.source == 'Other'}">
+                        <div class="slds-col slds-size_1-of-12" style="padding-right:10px">
+                            <p style="padding-bottom:21px">*Source</p>
+                            <lightning:inputField required="true" variant="label-hidden" fieldName="Source__c" value="{!item.source}" />
+                        </div>
+                        <div class="slds-col slds-size_2-of-12" style="padding-right:10px">
+                            <p style="padding-bottom:21px">*Other Source</p>
+                            <lightning:inputField required="true" variant="label-hidden" fieldName="Other_Source__c" value="{!item.othersource}" />
+                        </div>
+                    </aura:if>
+                    <div class="slds-col slds-size_3-of-12" style="padding-top: 2.7%;padding-left: 2.7%;">
+                        <button class="slds-button slds-button_brand" name="update" type="button" onclick="{!c.uploadFile}" data-ind="{!index}">
+                            Upload File
+                        </button>
+                        
+                    </div>
+                    <div class="slds-var-m-around_xx-large">
+                        
+                        <aura:if isTrue="{!v.isModalOpen}">
+                            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                                aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                                <div class="slds-modal__container">
+                                    <header class="slds-modal__header">
+                                        <lightning:buttonIcon iconName="utility:close" onclick="{! c.closeModel }"
+                                            alternativeText="close" variant="bare-inverse" class="slds-modal__close" />
+                                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">
+                                            Upload File</h2>
+                                    </header>
+                                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                                            <div style="padding-right:10px">
+                                                <aura:if isTrue="{!v.attachFile}">
+                                                    <p>*Attach File</p>
+                                                    <lightning:fileUpload required="true" id="{!index}" name="fileUploader"  accept="{!v.filetype}" recordId="{!v.recordId}" onuploadfinished="{!c.handleUploadFinished}" multiple="false"/>
+                                                </aura:if>
+                                                
+                                            </div>
+                                            <div>
+                                                <aura:iteration items="{!v.fileList}" var="fileitem" indexVar="indexxx">
+                                                        <div style="padding-right:10px">
+                                                            {!fileitem}
+                                                            <button class="slds-button" style="padding-left: 2%;" name="update" type="button" onclick="{!c.removeUploadFile}" data-indx="{!indexxx}" data-ind="{!index}">
+                                                                X
+                                                            </button>
+                                                        </div>
+                                                    </aura:iteration>
+                                            </div>
+                                    </div>
+                                    <footer class="slds-modal__footer">
+                                        <lightning:button variant="neutral" label="Cancel" title="Cancel"
+                                            onclick="{! c.closeModel }" />
+                                    </footer>
+                                </div>
+                            </section>
+                            <div class="slds-backdrop slds-backdrop_open"></div>
+                        </aura:if>
+                    </div>
+                   
+                    <div class="slds-col slds-size_2-of-12" style="padding-top: 37px;">
+                        <aura:if isTrue="{!index > 2}">
+                            <button class="slds-button slds-button_brand" name="update" type="button" onclick="{!c.removePropertyRentClick}" data-ind="{!index}">
+                                    X
+                                </button>
+                        </aura:if>
+                    </div>
+                </div>
+                <br/>
+                <div class="slds-grid">
+                    <div class="slds-col slds-size_4-of-12" style="padding-right:10px">
+                        <lightning:inputAddress required='true' id="{!index +'-'+ v.indexx}" addressLabel="Address" streetLabel="Street" cityLabel="City" countryLabel="Country" provinceLabel="State" postalCodeLabel="Zip" street="{!item.street}" city="{!item.city}" country="{!item.country}"
+                            province="{!item.state}" postalCode="{!item.zip}" fieldLevelHelp="Help Text for inputAddress field" showAddressLookup='true' aura:id="address" onchange="{! c.meetingAddressChange}" />
+                    </div>
+                </div>
+                <div>
+                    <hr />
+                </div>
+            </lightning:recordEditForm>
+        </aura:iteration>
+
+        <div class="slds-col slds-size_5-of-12">
+            <div>
+                <button class="slds-button slds-button_brand" name="update" type="button" onclick="{!c.addPropertyRentClick}">
+                    Add
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+
+
+</aura:component>

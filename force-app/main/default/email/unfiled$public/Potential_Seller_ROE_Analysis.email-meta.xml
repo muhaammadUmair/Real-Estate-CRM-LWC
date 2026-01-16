@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Potential Seller - ROE Analysis</name>
+    <style>none</style>
+    <subject>Phone Call Follow-Up</subject>
+    <textOnly>(Date)
+
+
+
+
+(Address Name)
+(Address)
+(City, State ZIP)
+
+
+
+Dear (Mailing Name),
+
+
+It was a pleasure speaking with you the other day. I wanted to take the opportunity to more formally introduce myself and my team and share an example of a return on equity (ROE) analysis.
+
+My team, The Bogie Group of Marcus and Millichap, has closed over $1.45 Billion of investment real estate and over $225MM in 2020 alone. We focus on the sale and exchange of apartment buildings, and I specialize in this market. Our extensive track record and unparalleled resources give us a unique perspective of the market along with unmatched experience and local area expertise.
+
+As part of Marcus and Millichap, the nation’s largest investment real estate brokerage firm, we provide access to the industry’s largest inventory of exclusively listed properties, proprietary technology that connects our agents and matches investors to investment opportunities, and cutting-edge research for both national and local markets across all property types.
+
+One of the many services we provide is the preparation of a Return on Equity Analysis (ROE). ROE is the most accurate and complete figure used to determine how well an apartment building is performing. By completing a market analysis, we can determine the potential value of your property and compare your current real cash flow to this value. The attached sheet shows the ROE analysis of an apartment building we recently analyzed. We frequently find that if an investor has owned a building for more than three or four years, or if they have added significant value to the property, their equity has increased so substantially that it could be used more effectively elsewhere. In this case, our clients typically choose to 1031 exchange into another property, often increasing cash flow 1.5 – 2x. While this is not always the case, it is important to evaluate.
+
+I highly recommend this evaluation of your property’s performance. There is no cost or risk.
+
+If you have any questions, please feel free to contact me at {MM Email} or {Cell Phone}. My team and I look forward to assisting in any way we can.
+
+
+Sincerely,
+
+
+
+
+{Signature}  {Signature}
+{First Name} {Last Name}  {First Name} {Last Name}
+{BIG Title}  {BIG Title}
+{MM Email}  {MM Email}
+Direct: {Office Phone} Cell: {Cell Phone}  Direct: {Office Phone} Cell: {Cell Phone}
+{License}  {License}</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

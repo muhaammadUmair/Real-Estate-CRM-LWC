@@ -1,0 +1,217 @@
+<template>
+        <div class="slds-card slds-card_boundary">
+            <div class="c-container">
+                <lightning-layout>
+                    <lightning-layout-item padding="around-small">
+                        <lightning-icon icon-name="custom:custom102" alternative-text="Approved" title="Approved"></lightning-icon>
+                        <template if:true={isProposal}>
+                            <span class="slds-p-left_small"><b>Market Analysis Presentation | {startDate} @ {startTime} | <span class={colorClass}>{statusValue}</span></b></span>
+                        </template>
+                        <template if:false={isProposal}>
+                            <span class="slds-p-left_small"><b>First Meeting | {startDate} @ {startTime} | <span class={colorClass}>{statusValue}</span></b></span>
+                        </template>
+            </lightning-layout-item>
+            <template if:true={isProposal}>
+                <lightning-layout-item size="4" class="slds-align_absolute-center slds-text-heading_medium"> 
+                    <span style="color: rgb(226 140 42);"><b>#'s in Process</b></span>
+                </lightning-layout-item>
+            </template>
+                </lightning-layout>
+                <lightning-layout>
+                    <lightning-layout-item >
+                        <div class="slds slds-p-left_medium">
+                        
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-p-left_xx-small">
+                                    <span class="slds-avatar slds-avatar--circle">
+                                        <img src={directorSmallPhotoUrl} alt={directorName} title={directorName}>
+                                    </span>
+                                </div>
+                                <div class="slds-p-left_xx-small">
+                                    <span class="slds-avatar slds-avatar--circle">
+                                        <img src={CreatedBySmallPhotoUrl} alt={CreatedByName} title={CreatedByName}>
+                                    </span>
+                                </div> 
+                                <div class="slds-p-left_xx-small">
+                                    <img src={addIcon} alt='Agents' title='Agents' onclick={handleBadgeClick} style="width: 30%;">
+                                </div>
+                                
+                                
+                                <!--<lightning-button label={remainingCount} variant="base" onclick={handleBadgeClick}></lightning-button>
+                                --></div>
+                        
+                        </div>
+                        
+                    </lightning-layout-item>
+                </lightning-layout>
+                <lightning-layout>
+                    <lightning-layout-item padding="around-small">
+                        <div class="slds-grid slds-gutters">
+                            <div class="slds-p-left_x-small">
+                                <lightning-combobox name="Status" label="Status" value={statusValue} options={options}
+                                onchange={handleChangeStatus}></lightning-combobox>
+                            </div>
+                            <div class="slds-p-left_x-small" style="padding-top: 22px;">
+                                <lightning-button label="Reschedule" title="Reschedule" onclick={handleReschedule} class="slds-m-left_x-small"></lightning-button>
+                            </div> 
+                            <div class="slds-p-left_x-small" style="padding-top: 22px;">
+                                <lightning-button label="Update" title="Update" onclick={handleUpdateProposal} class="slds-m-left_x-small"></lightning-button>
+                            </div>
+                            <div class="slds-p-left_x-small" style="padding-top: 22px;">
+                                <lightning-button label="Cancel" title="Cancel" onclick={handleCancel} class="slds-m-left_x-small"></lightning-button>
+                            </div>
+                        </div>
+                    </lightning-layout-item>
+                </lightning-layout>
+                <lightning-layout>
+                    <lightning-layout-item padding="around-small">
+                        <div class="slds-grid slds-gutters">
+                            <div class="slds-p-left_x-small slds-size_3-of-4">
+                            {meetingNotes}
+                            </div>
+                        </div>
+                    </lightning-layout-item>
+                </lightning-layout>
+                <lightning-layout>
+                    <lightning-layout-item padding="around-small" size="12">
+                        <div class="slds-grid slds-gutters">
+                            <div class="slds-p-left_x-small slds-size_1-of-5 slds-text-align_center">
+                                Estimated Value <br><b>${estimatedValue}</b>
+                            </div>
+                            <template if:true={isProposal}>
+                                <div class=" slds-size_1-of-5 slds-text-align_center">
+                                    Proposed Value <br> <b>${proposedValue}</b>
+                                </div>
+                            </template>
+                            <div class=" slds-size_1-of-5 slds-text-align_center">
+                                Listing Probability  <br><b>{probabilty}</b>
+                            </div>
+                            <div class=" slds-size_1-of-5 slds-text-align_center">
+                                Estimated Comission <br> <b>${netFee}</b>
+                            </div>
+                            <div class=" slds-size_1-of-5 slds-text-align_center">
+                                Days In Proposal <br> <b>{daysInProposal}</b>
+                            </div>
+                        </div>
+                    </lightning-layout-item>
+                </lightning-layout>
+                
+            </div>
+        </div>
+        <template if:true={remainingTagShow}>
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container" style="max-width: 80%; width: 60%;">
+                    <header class="slds-modal__header">
+                        <button
+                            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close" onclick={closeModal}>
+                            <lightning-icon icon-name="utility:close" size="medium">
+                            </lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">
+                            CoAgents
+                        </h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <template for:each={coAgents} for:item="tag">
+                            <span class="slds-avatar slds-avatar--circle" key={ind}>
+                                <img src={tag.Agent__r.SmallPhotoUrl} alt={tag.Agent__r.Name} title={tag.Agent__r.Name}>
+                            </span>
+                        </template>
+                        <br/>
+                        <template if:false={showNewAgent}>
+                            <button class="slds-button slds-button_brand" style="margin-top: 1%;" onclick={handleAddMoreAgent}>
+                                Add Agent
+                            </button>
+                        </template>
+                        
+                        <template if:true={showNewAgent}>
+                            <template for:each={coAgent} for:item="item" for:index="index">
+                                <div key={ind}>
+                                    <lightning-record-edit-form object-api-name="Co_Agent__c" >
+                                    <lightning-messages>
+                                    </lightning-messages>
+                                    <div class="slds-grid">
+                                        <div class="slds-col slds-size_4-of-12">
+                                            <lightning-input-field  required='true' variant="label-stacked" field-name="Agent__c"  data-ind={index} id={index} onchange={handleChange}></lightning-input-field>
+                                            <lightning-input-field  variant="label-stacked" field-name="Meeting_Event__c"  style="display:none"></lightning-input-field>
+                                        </div>
+                                        <template if:true={item.cancel}>
+                                            <div class="slds-col slds-size_5-of-12">
+                                                <div style="margin-top: 10px;;">
+                                                    <button class="slds-button slds-button_brand slds-m-top_small" name="update" type="button" onclick={removePipelinePropertyClick} data-ind={index}>
+                                                        X
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </lightning-record-edit-form>
+                                </div>
+                                
+
+                            </template>
+                            <lightning-button class="slds-m-top_small" variant="brand" type="button" onclick={AddPipelinePropertyClick} name="Add More Co-Agent" label="Add More Co-Agent" ></lightning-button>  
+                            <lightning-button class="slds-m-top_small"  type="button" onclick={handleCancel} name="Cancel" label="Cancel" ></lightning-button>
+                            <lightning-button class="slds-m-top_small" variant="brand" type='button'  name="Save" label="Save" onclick={agentSaved}></lightning-button>  
+                        </template>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Close" variant="neutral" onclick={closeModal}>
+                        </lightning-button>&nbsp;&nbsp;&nbsp;&nbsp;
+                        <!--<lightning-button label="Save" variant="brand" onclick={saveMethod}></lightning-button>-->
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+        <template if:true={showCancelMeeting}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large"
+                aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+                <div class="slds-modal__container" style="width:1px">
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse "
+                            onclick={handleClosePopup} title="Close">
+                            <lightning-icon icon-name="utility:close" variant="inverse" size="small"
+                                alternative-text="Close" title="Close">
+                            </lightning-icon>
+                        </button>
+                        <h2 id="modal-heading-05" class="slds-modal__title slds-hyphenate">Cancel Meeting</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-6">
+                        <template if:false={showError}>
+                            <div class="slds-form-element" style="padding: 10px;text-align: center;">
+                                <label class="slds-form-element__label,slds-text-color_error"
+                                    for="text-input-id-1">
+                                    <template if:true={isProposal}>
+                                        <b class="slds-text-color_error">
+                                            Are you sure you want to cancel this Market Analysis? This prospect will be moved back to Meaningful Discussion.
+                                        </b>
+                                    </template>
+                                    <template if:false={isProposal}>
+                                        <b class="slds-text-color_error">
+                                            Are you sure you want to cancel this First Meetng? This prospect will be moved back to Meaningful Discussion.
+                                        </b>
+                                    </template>
+                                    </label>
+                            </div>
+    
+                        </template>
+                    </div>
+                    <footer class="slds-modal__footer" style="text-align: center;">
+                        <lightning-button class="slds-m-top_small" style="margin-right: 5px;" variant="brand"
+                            type="submit" label="Yes" onclick={handleCancelFMeeting}>
+                        </lightning-button>
+                        <button class="slds-button slds-button_neutral" onclick={handleClosePopup}>No</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+        <c-register-event name="updateProposal" namespace="astrooo" class="proposal-event" timeout=1000 pagereference="true"></c-register-event>
+        <c-register-event name="cancelMeeting" namespace="astro" class="first-event" timeout=1000 pagereference="true"></c-register-event>
+        <c-register-event name="changeStatus" namespace="astroo" class="statusChange-event" timeout=1000 pagereference="true"></c-register-event>
+    <c-spinner></c-spinner>
+</template>

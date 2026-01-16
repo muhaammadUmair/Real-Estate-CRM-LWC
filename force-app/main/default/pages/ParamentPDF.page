@@ -1,0 +1,48 @@
+<!--<apex:page controller="urlParameter" renderAs="pdf">
+    <form>
+        <apex:outputText escape="false" value="{!letter}"></apex:outputText> 
+    </form>
+</apex:page>-->
+<apex:page controller="urlParameter" showHeader="false" sidebar="false" standardStylesheets="false" renderAs="pdf" applyHtmlTag="false" applyBodyTag="false" >
+
+             <head>
+
+                    <style>
+
+                             @page {
+                                     
+                                    margin-left: 0.8in;
+
+                                    margin-right: 0.8in;
+
+                              }
+                              p{
+                                  margin-block-start: 0em;
+                                  margin-block-end: 0em;
+                                  margin:0em;
+                                  margin-left: 0em;
+                                  margin-right: 0em;
+                                  padding:0em;
+                                  padding-right:0em;
+                                  padding-left:0em;
+                                  font-family:Calibri ;font-size:11px;line-height: 1.25;
+                              }
+                              table{
+                                  font-family:Calibri ;font-size:11px;line-height: 1.25;
+                              }
+                     </style>
+
+             </head>
+<body>
+<table style="font-family:Calibri ;font-size:11px;line-height: 1.25;">
+<tr><td style="">
+    <form>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <apex:outputText escape="false" value="{!letter}"></apex:outputText> 
+        </meta>
+    </form>
+    
+</td></tr>
+</table>
+</body>  
+</apex:page>

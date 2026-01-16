@@ -1,0 +1,57 @@
+<template>
+    
+        <lightning-card title="Notes" icon-name="doctype:box_notes">
+            <lightning-button label="New" onclick={openNewNote} slot="actions">
+            </lightning-button>
+
+            <div class="slds-p-horizontal_small" style="height: auto;min-height: 200px;">
+
+                <lightning-datatable key-field="ID" data={notesList} columns={noteColumns}
+                    onrowaction={handleNoteRowAction} hide-checkbox-column="true">
+                </lightning-datatable>
+            </div>
+
+        </lightning-card>
+
+
+        <template if:true={newNoteForm}>
+            <lightning-record-edit-form object-api-name={noteObject} onsuccess={handleNoteCreated}>
+                <lightning-messages></lightning-messages>
+                <div class="slds-grid">
+                    <div class="slds-col slds-size_2-of-2">
+                        <lightning-input-field field-name="Name" variant="label-stacked">
+                        </lightning-input-field>
+                        <lightning-input-field field-name="Content__c" variant="label-stacked">
+                        </lightning-input-field>
+                        <lightning-input-field field-name="Property__c" value={propertyid} variant="label-stacked">
+                        </lightning-input-field>
+                        <lightning-input-field field-name="Property_Owner__c" value={ownerid} variant="label-stacked">
+                        </lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <!--More lightning-input-field components here -->
+                    </div>
+                </div>
+                <lightning-button type="submit" variant="brand" label="Add Note">
+                </lightning-button>
+                <lightning-button label="Back" variant="neutral" class="slds-m-top_medium" onclick={openmodal}>
+                </lightning-button>
+            </lightning-record-edit-form>
+
+        </template>
+        <template if:true={editNoteForm}>
+            <lightning-record-edit-form record-id={noteID} object-api-name="Note__c" onsuccess={handleNoteCreated}>
+                <lightning-input-field field-name="Name" variant="label-stacked">
+                </lightning-input-field>
+                <lightning-input-field field-name="Content__c" variant="label-stacked">
+                </lightning-input-field>
+                <lightning-button type="submit" variant="brand" label="Update record" class="slds-m-top_medium">
+                </lightning-button>
+                <lightning-button variant="neutral" label="Back" class="slds-m-top_medium" onclick={openmodal}>
+                </lightning-button>
+
+            </lightning-record-edit-form>
+        </template>
+
+        <c-spinner></c-spinner>
+</template>

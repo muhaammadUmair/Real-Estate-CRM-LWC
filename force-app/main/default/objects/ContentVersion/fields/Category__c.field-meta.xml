@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Category__c</fullName>
+    <externalId>false</externalId>
+    <label>Category</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Leases</fullName>
+                <default>false</default>
+                <label>Leases</label>
+            </value>
+            <value>
+                <fullName>Estopels</fullName>
+                <default>false</default>
+                <label>Estopels</label>
+            </value>
+            <value>
+                <fullName>Profit And Lost Statements</fullName>
+                <default>false</default>
+                <label>Profit And Lost Statements</label>
+            </value>
+            <value>
+                <fullName>Other Finacial Documents</fullName>
+                <default>false</default>
+                <label>Other Finacial Documents</label>
+            </value>
+            <value>
+                <fullName>Sched E/Tax Documents</fullName>
+                <default>false</default>
+                <label>Sched E/Tax Documents</label>
+            </value>
+            <value>
+                <fullName>Insurance</fullName>
+                <default>false</default>
+                <label>Insurance</label>
+            </value>
+            <value>
+                <fullName>Laundary</fullName>
+                <default>false</default>
+                <label>Laundary</label>
+            </value>
+            <value>
+                <fullName>Electric</fullName>
+                <default>false</default>
+                <label>Electric</label>
+            </value>
+            <value>
+                <fullName>Gas</fullName>
+                <default>false</default>
+                <label>Gas</label>
+            </value>
+            <value>
+                <fullName>Water</fullName>
+                <default>false</default>
+                <label>Water</label>
+            </value>
+            <value>
+                <fullName>Trash</fullName>
+                <default>false</default>
+                <label>Trash</label>
+            </value>
+            <value>
+                <fullName>RUBs</fullName>
+                <default>false</default>
+                <label>RUBs</label>
+            </value>
+            <value>
+                <fullName>Capital Expenditures</fullName>
+                <default>false</default>
+                <label>Capital Expenditures</label>
+            </value>
+            <value>
+                <fullName>Misc Receipts</fullName>
+                <default>false</default>
+                <label>Misc Receipts</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

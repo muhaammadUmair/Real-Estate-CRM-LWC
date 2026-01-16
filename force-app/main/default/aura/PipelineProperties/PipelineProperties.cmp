@@ -1,0 +1,72 @@
+<aura:component controller="PipelinePropertyController" implements="flexipage:availableForAllPageTypes,forceCommunity:availableForAllPageTypes" access="global">
+    <aura:attribute name="proID" type="Id" default="" access="global" />
+    <aura:attribute name="oId" type="Id" default="" access="global" />
+    <aura:attribute name="oppId" type="Id" default="" access="global" />
+    <aura:attribute name="prop" type="List" access="global" />
+    <aura:attribute name="properties" type="List" access="global" />
+    <aura:attribute name="deleteproperties" type="List" access="global" />
+    <aura:attribute name="propertiesDetail" type="List" access="global" />
+    <aura:attribute name="propertiesAddCheck" type="Boolean" />
+    <aura:attribute name="propertiesidsList" type="List" access="global" />
+    <!-- handlers-->
+    <aura:handler name="init" value="{! this }" action="{! c.init  }" />
+    <aura:iteration items="{!v.properties}" var="item" indexVar="index">
+
+        <aura:if isTrue="{!and(item.recordId != null, item.recordId != '')}">
+            <lightning:recordEditForm objectApiName="Pipeline_Property__c" recordId="{!item.recordId}">
+                <lightning:messages />
+                <div class="slds-grid" style="background-color: white;">
+                    <div class="slds-col slds-size_4-of-12">
+                        <lightning:inputField required='true' variant="label-stacked" fieldName="Property__c" aura:id="property" id="{!index}" onchange="{!c.handleChange}" />
+                    </div>
+                    <div class="slds-col slds-size_4-of-12">
+                        <lightning:inputField required='true' variant="label-stacked" fieldName="Estimated_Value__c" id="{!index}" onchange="{!c.handleEstimatedValue}" />
+                    </div>
+                    <div class="slds-col slds-size_4-of-12">
+                        <lightning:inputField required='true' variant="label-stacked" fieldName="Fee__c" id="{!index}" onchange="{!c.handleFeeValue}" />
+                    </div>
+                        <div style="margin-top: 10px;;">
+                            <aura:if isTrue="{!index > 0}">
+                                <button class="slds-button slds-button_brand slds-m-top_small" name="update" type="button" onclick="{!c.removePipelinePropertyClick}" data-ind="{!index}">
+                                    X
+                                </button>
+                            </aura:if>
+                        </div>
+                </div>
+
+
+            </lightning:recordEditForm>
+            <aura:set attribute="else">
+                <lightning:recordEditForm objectApiName="Pipeline_Property__c">
+                    <lightning:messages />
+                    <div class="slds-grid">
+                        <div class="slds-col slds-size_4-of-12">
+                            <lightning:inputField required='true' variant="label-stacked" fieldName="Property__c" value="{!item.pid}" id="{!index}" aura:id="property" data-ind="{!index}" onchange="{!c.handleChange}" />
+                        </div>
+                        <div class="slds-col slds-size_4-of-12">
+                            <lightning:inputField required='true' variant="label-stacked" fieldName="Estimated_Value__c" value="{!item.estimatedValue}" />
+                        </div>
+                        <div class="slds-col slds-size_4-of-12">
+                            <lightning:inputField required='true' variant="label-stacked" fieldName="Fee__c" value="{!item.feeValue}" />
+                        </div>
+                        <div class="">
+                            <div style="margin-top: 10px;;">
+                                <aura:if isTrue="{!index > 0}">
+                                    <button class="slds-button slds-button_brand slds-m-top_small" name="update" type="button" onclick="{!c.removePipelinePropertyClick}" data-ind="{!index}">
+                                    X
+                                </button>
+                                </aura:if>
+                            </div>
+                            <!--<lightning:button class="slds-m-top_small" variant="brand" onclick="{!c.removePipelinePropertyClick}" data-ind="{!index}" type="button" name="update" label="-" />-->
+                        </div>
+                    </div>
+
+
+                </lightning:recordEditForm>
+            </aura:set>
+
+        </aura:if>
+
+    </aura:iteration>
+    <lightning:button class="slds-m-top_small" variant="brand" type="button" onclick="{!c.AddPipelinePropertyClick}" name="Add" label="Add" />
+</aura:component>

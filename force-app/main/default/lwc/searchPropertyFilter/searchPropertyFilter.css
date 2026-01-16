@@ -1,0 +1,49 @@
+.slds-table tr th:first-child {
+    content: counter(none) !important;
+    display: none !important;
+    width: 0px !important;
+}
+
+.slds-table td:nth-child(1) {
+    display: none !important;
+}
+
+.slds-table th:nth-child(1) {
+    display: none !important;
+}
+
+.slds-float--right {
+    float: right;
+}
+
+.lgc-bg-inverse {
+    /*background-color: rgb(22, 50, 92);*/
+    background-color: #f58025;
+}
+
+.THIS.greenStar svg {
+    fill: red !important;
+}
+
+.slds-button_success,
+.slds-button--success {
+    background-color: #f58025 !important;
+}
+
+.slds-status {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.slds-text-color_success {
+    font-weight: bold !important;
+}
+
+.map-containter .slds-coordinates,
+.PropertyMap {
+    height: 300px !important;
+}
+
+.paddingTop5 {
+    padding-top: 5px !important;
+}

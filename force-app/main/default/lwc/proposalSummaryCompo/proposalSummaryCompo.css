@@ -1,0 +1,16 @@
+.THIS .right-align {
+    text-align: right;
+    padding-top: 16px;
+}
+.THIS .slds-is-red  {
+    color: red!important;
+}
+.THIS .slds-is-yellow  {
+    color:  #c3cf41!important;
+}
+.THIS .slds-is-blue  {
+    color: #0300e5!important;
+}
+.THIS .slds-is-green  {
+    color: #1ebf1c!important;
+}

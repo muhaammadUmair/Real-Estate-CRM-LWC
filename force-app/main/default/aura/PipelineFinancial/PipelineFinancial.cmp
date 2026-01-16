@@ -1,0 +1,142 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes">
+    <aura:attribute name="financialStep" access="global" type="String" />
+    <aura:attribute name="propertyRec" access="global" type="Object" />
+    <aura:handler name="init" value="{! this }" action="{! c.init  }" />
+    <aura:attribute name="deleteOtherIncome" type="List" access="global" />
+    <aura:attribute name="deleteOtherExpense" type="List" access="global" />
+    <div class="slds-grid">
+        <div class="slds-col slds-size_6-of-12" style="background-color: white;padding:20px;">
+            <h2>Other Income</h2>
+            <aura:iteration items="{!v.propertyRec.OtherIncome}" var="item" indexVar="index">
+                <lightning:recordEditForm objectApiName="Property_Other_Income__c">
+                    <lightning:messages />
+                    <div class="slds-grid">
+                        <div class="slds-col slds-size_5-of-12">
+                            <lightning:inputField required="false" variant="label-stacked" fieldName="Amount__c" value="{!item.amount}" />
+                        </div>
+                        <div class="slds-col slds-size_5-of-12">
+                            <lightning:inputField required="false" variant="label-stacked" fieldName="Category__c" value="{!item.category}" />
+                        </div>
+                        <aura:if isTrue="{!index > 0}">
+                            <div class="slds-col slds-size_2-of-12">
+                                <div style="margin-top: 8px;;">
+
+                                    <button class="slds-button slds-button_brand slds-m-top_small" name="update" type="button" onclick="{!c.removePropertyOtherIncomeClick}" data-ind="{!index}">
+                                        X
+                                    </button>
+
+                                </div>
+                                <!--<lightning:button class="slds-m-top_small" variant="brand" onclick="{!c.removePipelinePropertyClick}" data-ind="{!index}" type="button" name="update" label="-" />-->
+                            </div>
+
+                        </aura:if>
+
+                    </div>
+
+                </lightning:recordEditForm>
+            </aura:iteration>
+            <div class="slds-col slds-size_5-of-12">
+                <div style="">
+                    <button class="slds-button slds-button_brand" name="update" type="button" onclick="{!c.addPropertyOtherIncomeClick}">
+                        Add
+                    </button>
+
+                </div>
+                <!--<lightning:button class="slds-m-top_small" variant="brand" onclick="{!c.removePipelinePropertyClick}" data-ind="{!index}" type="button" name="update" label="-" />-->
+            </div>
+        </div>
+        <div class="slds-col slds-size_6-of-12" style="background-color: white;padding:20px;">
+            <h2>Time Details</h2>
+            <lightning:recordEditForm objectApiName="Property_Income_Expenses__c">
+                <lightning:messages />
+                <lightning:inputField required="false" variant="label-stacked" fieldName="Time_Period_for_All__c" value="{!v.propertyRec.TimePeriodforAll}" />
+                <lightning:inputField required="false" variant="label-stacked" fieldName="Income_Expenses_Notes__c" value="{!v.propertyRec.IncomeExpensesNotes}" />
+            </lightning:recordEditForm>
+
+        </div>
+    </div>
+    <div class="slds-grid">
+        <div class="slds-col slds-size_6-of-12" style="background-color: white;padding:20px;">
+            <h2>Expenses</h2>
+            <lightning:recordEditForm objectApiName="Property_Income_Expenses__c">
+                <lightning:messages />
+                <lightning:inputField required="false" variant="label-stacked" fieldName="Utilities__c" value="{!v.propertyRec.Utilities}" />
+                <div class="slds-grid">
+                    <div class="slds-col slds-size_4-of-12">
+                        <lightning:inputField required="false" variant="label-stacked" fieldName="Insurance__c" value="{!v.propertyRec.Insurance}" />
+                    </div>
+                    <div class="slds-col slds-size_4-of-12">
+                        <lightning:inputField required="false" variant="label-stacked" fieldName="Landscaping__c" value="{!v.propertyRec.Landscaping}" />
+                    </div>
+                    <div class="slds-col slds-size_4-of-12">
+                        <lightning:inputField required="false" variant="label-stacked" fieldName="Pest_Control__c" value="{!v.propertyRec.PestControl}" />
+                    </div>
+                </div>
+                <div class="slds-grid">
+                    <div class="slds-col slds-size_4-of-12">
+                        <lightning:inputField required="false" variant="label-stacked" fieldName="R_M__c" value="{!v.propertyRec.RM}" />
+                    </div>
+                    <div class="slds-col slds-size_4-of-12">
+                        <lightning:inputField required="false" variant="label-stacked" fieldName="On_Site_Mgmt__c" value="{!v.propertyRec.OnSiteMgmt}" />
+                    </div>
+                    <div class="slds-col slds-size_4-of-12">
+                        <lightning:inputField required="false" variant="label-stacked" fieldName="Off_Site_Mgmt__c" value="{!v.propertyRec.OffSiteMgmt}" />
+                    </div>
+                </div>
+            </lightning:recordEditForm>
+            <aura:iteration items="{!v.propertyRec.OtherExpense}" var="item" indexVar="index">
+                <lightning:recordEditForm objectApiName="Property_Expense__c">
+                    <lightning:messages />
+                    <div class="slds-grid">
+                        <div class="slds-col slds-size_5-of-12">
+                            <lightning:inputField required="false" variant="label-stacked" fieldName="Amount__c" value="{!item.amount}" />
+                        </div>
+                        <div class="slds-col slds-size_5-of-12">
+                            <lightning:inputField required="false" variant="label-stacked" fieldName="Category__c" value="{!item.category}" />
+                        </div>
+                        <aura:if isTrue="{!index > 0}">
+                            <div class="slds-col slds-size_2-of-12">
+                                <div style="margin-top: 9px;;">
+                                    <button class="slds-button slds-button_brand slds-m-top_small" name="update" type="button" onclick="{!c.removePropertyOtherExpenseClick}" data-ind="{!index}">
+                                        X
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </aura:if>
+
+                    </div>
+                </lightning:recordEditForm>
+            </aura:iteration>
+            <div class="slds-col slds-size_5-of-12">
+                <div style="">
+                    <button class="slds-button slds-button_brand" name="update" type="button" onclick="{!c.addPropertyOtherExpenseClick}">
+                        Add
+                    </button>
+
+                </div>
+                <!--<lightning:button class="slds-m-top_small" variant="brand" onclick="{!c.removePipelinePropertyClick}" data-ind="{!index}" type="button" name="update" label="-" />-->
+            </div>
+        </div>
+        <div class="slds-col slds-size_6-of-12" style="background-color: white;padding:20px;">
+            <h2>Return on Equity (Debt Current Income)</h2>
+            <lightning:recordEditForm objectApiName="Property_Income_Expenses__c">
+                <lightning:messages />
+                <div class="slds-grid">
+                    <div class="slds-col slds-size_6-of-12">
+                        <lightning:inputField required="false" variant="label-stacked" fieldName="Loan_Balance__c" value="{!v.propertyRec.LoanBalance}" />
+                    </div>
+                    <div class="slds-col slds-size_6-of-12">
+                        <lightning:inputField required="false" variant="label-stacked" fieldName="Yearly_payment__c" value="{!v.propertyRec.Yearlypayment}" />
+                    </div>
+                </div>
+                <div>
+                    <lightning:inputField required="false" variant="label-stacked" fieldName="Current_Taxes__c" value="{!v.propertyRec.CurrentTaxes}" />
+                </div>
+            </lightning:recordEditForm>
+        </div>
+
+    </div>
+</aura:component>

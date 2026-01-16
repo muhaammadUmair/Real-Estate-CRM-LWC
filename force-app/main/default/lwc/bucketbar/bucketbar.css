@@ -1,0 +1,119 @@
+.slds-path__nav .slds-is-active:before,
+.slds-path__nav .slds-is-active:after {
+    background: #f58025 !important;
+}
+
+.slds-path__nav .slds-is-current {
+    background-color: #f58025 !important;
+}
+
+
+/* Green */
+
+.slds-path__nav .slds-is-active-green:before,
+.slds-path__nav .slds-is-active-green:after {
+    background: #3DA62D !important;
+}
+
+.slds-path__nav .slds-is-current-green {
+    background-color: #3DA62D !important;
+}
+
+.slds-path__nav .slds-is-inactive-green:before,
+.slds-path__nav .slds-is-inactive-green:after {
+    background: #9ed296!important;
+}
+
+/*Black*/
+
+.slds-path__nav .slds-is-active-black:before,
+.slds-path__nav .slds-is-active-black:after {
+    background: #000000 !important;
+}
+
+.slds-path__nav .slds-is-current-black {
+    background-color: #000000 !important;
+}
+
+.slds-path__nav .slds-is-inactive-black:before,
+.slds-path__nav .slds-is-inactive-black:after {
+    background: #7a7a7a!important;
+}
+
+/* Blue */
+
+.slds-path__nav .slds-is-active-blue:before,
+.slds-path__nav .slds-is-active-blue:after {
+    background: #2C87BF !important;
+}
+
+.slds-path__nav .slds-is-current-blue {
+    background-color: #2C87BF !important;
+}
+
+.slds-path__nav .slds-is-inactive-blue:before,
+.slds-path__nav .slds-is-inactive-blue:after {
+    background: #95c3df !important;
+}
+
+
+/* Red */
+
+.slds-path__nav .slds-is-active-red:before,
+.slds-path__nav .slds-is-active-red:after {
+    background: #BF213E !important;
+}
+
+.slds-path__nav .slds-is-current-red {
+    background-color: #BF213E !important;
+}
+
+.slds-path__nav .slds-is-inactive-red:before,
+.slds-path__nav .slds-is-inactive-red:after {
+    background: #df909e !important;
+}
+
+
+/* Yellow */
+
+.slds-path__nav .slds-is-active-yellow:before,
+.slds-path__nav .slds-is-active-yellow:after {
+    background: #F2BF27 !important;
+}
+
+.slds-path__nav .slds-is-current-yellow {
+    background-color: #F2BF27 !important;
+}
+
+.slds-path__nav .slds-is-inactive-yellow:before,
+.slds-path__nav .slds-is-inactive-yellow:after {
+    background: #f8df93 !important;
+}
+
+.slds-path__nav .slds-is-current-green a,
+.slds-path__nav .slds-is-current-blue a,
+.slds-path__nav .slds-is-current-red a,
+.slds-path__nav .slds-is-current-yellow a,
+.slds-path__nav .slds-is-current-black a,
+.slds-path__nav .slds-is-current-orange a  {
+    color: #ffffff !important;
+}
+
+.slds-path__nav .slds-is-inactive-green a,
+.slds-path__nav .slds-is-inactive-blue a,
+.slds-path__nav .slds-is-inactive-red a,
+.slds-path__nav .slds-is-inactive-yellow a, 
+.slds-path__nav .slds-is-inactive-black a, 
+.slds-path__nav .slds-is-inactive-orange a  {
+    color: #ffffff !important;
+}
+
+
+.slds-path__nav .slds-is-active-orange:before,
+.slds-path__nav .slds-is-active-orange:after {
+    background: #f57f25 !important;
+}
+
+.slds-path__nav .slds-is-current-orange {
+    background-color: #f57f25 !important;
+}

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <externalId>false</externalId>
+    <label>Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Open</fullName>
+                <default>false</default>
+                <label>Open</label>
+            </value>
+            <value>
+                <fullName>Left Message</fullName>
+                <default>false</default>
+                <label>Left Message</label>
+            </value>
+            <value>
+                <fullName>Follow Up</fullName>
+                <default>false</default>
+                <label>Follow Up</label>
+            </value>
+            <value>
+                <fullName>Meaningful Discussion</fullName>
+                <default>false</default>
+                <label>Meaningful Discussion</label>
+            </value>
+            <value>
+                <fullName>Unreachable w/ Provided Info</fullName>
+                <default>false</default>
+                <label>Unreachable w/ Provided Info</label>
+            </value>
+            <value>
+                <fullName>RESEARCH</fullName>
+                <default>false</default>
+                <label>RESEARCH</label>
+            </value>
+            <value>
+                <fullName>RESEARCHED</fullName>
+                <default>false</default>
+                <label>RESEARCHED</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

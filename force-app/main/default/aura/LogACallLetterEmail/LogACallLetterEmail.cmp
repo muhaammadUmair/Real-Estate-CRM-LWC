@@ -1,0 +1,20 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction" controller="LogACallLetterEmail" access="global" >
+    <ltng:require styles="{!$Resource.popupCSS}" /> 
+    <aura:attribute name="recordId" type="String" />
+    <aura:handler name="init" value="{!this}" action="{!c.onInit}"/>
+    <aura:attribute name="result" type="String" />
+    <aura:attribute name="isLoaded" type="Boolean" default="false" />
+    <aura:attribute name="isSent" type="Boolean" default="false" />
+    <aura:attribute name="emailSend" type="Boolean" default="false" access="global"/>
+    <aura:attribute name="selected" type="Map[]" access="global"/>
+     <aura:handler name="change" value="{!v.emailSend}" action="{!c.emailSent}"/>
+
+    <div style="height: 1050px; max-height: 1050px;">
+    <aura:if isTrue="{! v.isSent}">
+        <c:NotifyModal  recordId="{! v.recordId}"
+                        selectedVendor="{! v.selected}"
+                        emailSend="{! v.emailSend}"/>
+
+    </aura:if>
+    </div>
+</aura:component>

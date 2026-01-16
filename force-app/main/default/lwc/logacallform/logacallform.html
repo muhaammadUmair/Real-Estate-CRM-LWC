@@ -1,0 +1,192 @@
+<template>
+    <div class={isFixClass}>
+        <template if:true={newLogaCall}>
+            <lightning-card title="Log A Call" icon-name="utility:log_a_call">
+                <div class="slds-p-horizontal_small">
+                    <lightning-record-edit-form object-api-name="Log_A_Call__c" onsubmit={handleSubmitLog}
+                        onsuccess={handleCallCreated1}>
+                        <lightning-messages>
+                        </lightning-messages>
+                        <lightning-button class="slds-m-top_small"
+                            style="float: right;margin-top: -30px;margin-left: 5px;margin-right: 5px;" variant="brand"
+                            type="submit" label="Save">
+                        </lightning-button>
+                        <template if:false={isFix}>
+                            <lightning-button-icon type="button" onclick={clickFix} variant="brand"
+                                icon-name="utility:open" class="slds-m-top_small"
+                                style="float: right;margin-top: -30px;margin-left: 5px;margin-right: 5px;"
+                                alternative-text="Detach" title="Detach"></lightning-button-icon>
+                        </template>
+                        <template if:true={isFix}>
+                            <lightning-button-icon type="button" onclick={clickUnfix} variant="brand" 
+                                icon-name="utility:pop_in" class="slds-m-top_small"
+                                style="float: right;margin-top: -30px;margin-left: 5px;margin-right: 5px;"
+                                alternative-text="Attach" title="Attach"></lightning-button-icon>
+                        </template>
+                        <lightning-input-field field-name="Outcome__c" value={outcome} onchange={loghandleChange}
+                            variant="label-stacked">
+                        </lightning-input-field>
+                        <lightning-input-field field-name="Comments__c" value={comment} variant="label-stacked"
+                            class="resetField">
+                        </lightning-input-field>
+                        <lightning-input-field field-name="Spanish_Speaker__c" value={spanishspeaker}
+                            variant="label-stacked" class="resetField">
+                        </lightning-input-field>
+                        <!--<div class="slds-grid slds-wrap">
+    <!-<div class="slds-col slds-size_1-of-2">
+        <lightning-radio-group name="radioGroup" label="D.I.S.C" options={pickListvalues} onchange={handlePLchange} value={PLvalues} type="radio">
+        </lightning-radio-group>
+    </div>
+    <div class="slds-col slds-size_1-of-2">
+        <lightning-input-field field-name="Spanish_Speaker__c" value={spanishspeaker} variant="label-stacked" class="resetField">
+        </lightning-input-field>
+    </div>
+</div>
+<<lightning-input-field field-name="DISC__c" value={PLvalues} variant="label-stacked" class="slds-hide">
+</lightning-input-field>-->
+
+                        <template if:true={areDetailsVisible}>
+                            <div>
+                                <lightning-input-field field-name="Follow_Up_Date__c" value={followupdate}
+                                    variant="label-stacked" class="resetField">
+                                </lightning-input-field>
+                            </div>
+                        </template>
+                        <!--<lightning-input-field field-name="Language__c" variant="label-stacked">
+                            </lightning-input-field>
+                            <lightning-input-field field-name="Spanish_Speaker__c" variant="label-stacked">
+                            </lightning-input-field>-->
+
+                        <!--<div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="Email__c" variant="label-stacked">
+                                </lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="Phone__c" variant="label-stacked">
+                                </lightning-input-field>
+                            </div>
+                            </div>-->
+                        <lightning-button class="slds-form-element slds-show" label={propertyFilterLabel}
+                            title="Non-primary action" onclick={handlePropertyFilters} variant="label-stacked">
+                        </lightning-button>
+                        <template if:false={Setps}>
+                            <div class="slds-text-title_bold">Potential Motivation to Sell:</div>
+                            <span>{potentialLabel}</span>
+                            <br />
+                            <div class="slds-text-title_bold">Looking for:</div>
+                            <span>{lookingLabel}</span>
+                            <br />
+                            <div class="slds-text-title_bold" style="margin-bottom: 10px;">Buyer Location:</div>
+                            <span>{buyerLabel}</span>
+                        </template>
+                        <template if:true={Setps}>
+                            <lightning-input-field name='Potential' field-name="Potential_Motivation_to_Sell__c"
+                                disable-reordering value={PotentialSelectedOptionsValue} variant="label-stacked"
+                                onchange={handleMultiSelectChange}>
+                            </lightning-input-field>
+                            <lightning-input-field name='Lookingfor' field-name="Looking_for__c" disable-reordering
+                                value={LookingSelectedOptionsValue} variant="label-stacked"
+                                onchange={handleMultiSelectChange}>
+                            </lightning-input-field>
+                            <lightning-input-field name='BuyerLocation' field-name="Buyer_Location__c"
+                                disable-reordering value={BuyerSelectedOptionsValue} variant="label-stacked"
+                                onchange={handleMultiSelectChange}>
+                            </lightning-input-field>
+                        </template>
+                        <!--<template if:true={SendVisible}>-->
+                        <template if:true={selectOwnerFirst}>
+                            <template if:false={isLetterSend}>
+                                <lightning-button onclick={sendChange} label="SEND LETTER" variant="brand">
+                                </lightning-button>
+                            </template>
+                            <template if:true={isLetterSend}>
+                                <lightning-button onclick={sendChange} label="HIDE LETTER" variant="brand">
+                                </lightning-button>
+                            </template>
+                            <!--<lightning-input-field field-name="Send__c" value={send} style='display:none' variant="label-stacked" class="resetField">
+                            </lightning-input-field>-->
+                        </template>
+                        <template if:false={selectOwnerFirst}>
+                            <div style="margin-top:20px">
+                                <div
+                                    class="slds-text-color_error slds-text-align_center slds-text-heading_large slds-text-title_bold">
+                                    Select Owner to send Letter</div>
+                            </div>
+                        </template>
+
+                        <!---</template>-->
+                        <template if:true={isLetterSend}>
+                                <lightning-input-field field-name="Send_Date__c" value={senddate} onchange={sendDateChange}
+                                    variant="label-stacked" >
+                                </lightning-input-field>
+                                <lightning-combobox name="progress" label="Letter Template"
+                                    placeholder="Select Letter Template" options={emailTemplateOption}
+                                    onchange={handleEmailOptionChange} value={lettertemplate} variant="label-stacked">
+                                </lightning-combobox>
+                                <lightning-input-field field-name="Letter_Body__c" value={emailBody}
+                                    onchange={handleLetterBody} variant="label-stacked">
+                                </lightning-input-field>
+                                <lightning-input-field field-name="letter_html__c" style="display: none;"
+                                    value={emailHTMLBody} variant="label-stacked">
+                                </lightning-input-field>
+                                <lightning-button onclick={emailPreview} label="Letter Preview" variant="brand">
+                                </lightning-button>
+                                <lightning-input-field field-name="Mailing_Name__c" value={ownerName}
+                                    onchange={handleMailingName} variant="label-stacked">
+                                </lightning-input-field>
+                                <lightning-input-field field-name="Mailing_First_Name__c" value={ownerFirstName}
+                                    onchange={handleMailingFirstName} variant="label-stacked">
+                                </lightning-input-field>
+                                <lightning-input-field field-name="Address__c" value={ownerAddress} onchange={handleAddress}
+                                    variant="label-stacked">
+                                </lightning-input-field>
+                                <lightning-input-field field-name="City__c" value={ownerCity} onchange={handleCity}
+                                    variant="label-stacked">
+                                </lightning-input-field>
+                                <lightning-input-field field-name="State__c" value={ownerState} onchange={handleState}
+                                    variant="label-stacked">
+                                </lightning-input-field>
+                                <lightning-input-field field-name="Zip__c" value={ownerZip} onchange={handleZip}
+                                    variant="label-stacked">
+                                </lightning-input-field>
+                                <lightning-input-field field-name="Add_Ons__c" variant="label-stacked">
+                                </lightning-input-field>
+                                <lightning-input-field field-name="Senior_Director__c" onchange={handleSeniorDirector}
+                                    variant="label-stacked">
+                                </lightning-input-field>
+                                
+                        </template>
+                        <lightning-input-field required=true field-name="Owner__c" value={ownerid}
+                            variant="label-stacked" onchange={handleOwnerChange}>
+                        </lightning-input-field>
+                        <lightning-input-field field-name="Property__c" value={propertyid} variant="label-stacked">
+                        </lightning-input-field>
+
+
+                        <lightning-button class="slds-m-top_small" style="margin-left: 5px;" variant="brand"
+                            type="submit" label="Save">
+
+                        </lightning-button>
+
+                    </lightning-record-edit-form>
+                </div>
+            </lightning-card>
+        </template>
+        <template if:false={newLogaCall}>
+            <div style="margin-top:20px">
+                <div
+                    class="slds-text-color_success slds-text-align_center slds-text-heading_large slds-text-title_bold">
+                    Log
+                    a Call has been Saved.</div>
+                <lightning-button class="slds-align_absolute-center" label="New" style="height:4rem" title="New"
+                    onclick={handleShowLogaCallForm} variant="brand">
+                </lightning-button>
+            </div>
+
+        </template>
+
+    </div>
+
+
+</template>

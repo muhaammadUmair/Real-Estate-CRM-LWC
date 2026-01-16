@@ -1,0 +1,16 @@
+<template>
+        <lightning-card title="Properties" icon-name="standard:home">
+            <!--<lightning-button label="New" onclick={openNewNote} slot="actions"></lightning-button>-->
+
+            <div class="slds-p-horizontal_small"
+                style="height: auto;min-height: 200px;">
+
+                <lightning-datatable key-field="ID" data={ownerProperties}
+                    columns={propertyColumns} onrowaction={handlePropertyRowAction}
+                    hide-checkbox-column="true">
+                </lightning-datatable>
+            </div>
+
+        </lightning-card>
+        <c-spinner></c-spinner>
+</template>

@@ -1,0 +1,7 @@
+.THIS .active {
+    font-weight: bolder;
+}
+
+.THIS .formElementInline {
+    display: inline-block;
+}

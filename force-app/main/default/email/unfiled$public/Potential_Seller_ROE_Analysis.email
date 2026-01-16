@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+
+<div style="font-family:Calibri ; font-size:11px; line-height: 1.25">
+<br/><br/><br/>
+<p style="text-align:right">(Date)</p>
+<p>
+<br/><br/><br/>
+(Address Name)<br/>
+(Address)<br/>
+(City, State ZIP)
+<br/><br/><br/><br/>
+Dear (Mailing Name),<br/><br/></p>
+
+<p>
+It was a pleasure speaking with you the other day. I wanted to take the opportunity to more formally
+introduce myself and my team and share an example of a return on equity (ROE) analysis.<br/><br/>
+My team, The Bogie Group of Marcus and Millichap, has closed over $1.45 Billion of investment real estate
+and over $225MM in 2020 alone. We focus on the sale and exchange of apartment buildings, and I
+specialize in this market. Our extensive track record and unparalleled resources give us a unique
+perspective of the market along with unmatched experience and local area expertise.<br/><br/>
+As part of Marcus and Millichap, the nation’s largest investment real estate brokerage firm, we provide
+access to the industry’s largest inventory of exclusively listed properties, proprietary technology that
+connects our agents and matches investors to investment opportunities, and cutting-edge research for
+both national and local markets across all property types.<br/><br/>
+One of the many services we provide is the preparation of a Return on Equity Analysis (ROE). ROE is the
+most accurate and complete figure used to determine how well an apartment building is performing. By
+completing a market analysis, we can determine the potential value of your property and compare your
+current real cash flow to this value. The attached sheet shows the ROE analysis of an apartment building
+we recently analyzed. We frequently find that if an investor has owned a building for more than three or
+four years, or if they have added significant value to the property, their equity has increased so
+substantially that it could be used more effectively elsewhere. In this case, our clients typically choose
+to 1031 exchange into another property, often increasing cash flow 1.5 – 2x. While this is not always the
+case, it is important to evaluate.<br/><br/>
+I highly recommend this evaluation of your property’s performance. There is no cost or risk.<br/><br/>
+If you have any questions, please feel free to contact me at {MM Email} or {Cell Phone}. My team and I
+look forward to assisting in any way we can.
+<br/><br/><br/>
+
+Sincerely,</p>
+
+<br/><br/><br/>
+<div style="width:100%">
+<table style="width:100%; vertical-align:top;margin-left:-3px;">
+
+	<tr>
+    	<td style="width:50%">{Signature}</td>
+        <td style="width:50%">{Signature}</td>
+	</tr>
+    <tr>
+	<td>{First Name} {Last Name}</td>
+    <td>{First Name} {Last Name}</td>
+</tr>
+    <tr>
+    	<td>{BIG Title}</td>
+        <td>{BIG Title}</td>
+	</tr>
+    <tr>
+    	<td>{MM Email}</td>
+        <td>{MM Email}</td>
+	</tr>
+    <tr>
+    	<td>Direct: {Office Phone} Cell: {Cell Phone}</td>
+        <td>Direct: {Office Phone} Cell: {Cell Phone}</td>
+	</tr>
+    <tr>
+    	<td>{License}</td>
+        <td>{License}</td>
+	</tr>
+</table>
+
+</div>
+               
+</div>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<template>
+    <div class={isFixClass}>
+        <lightning-card title="Phone" icon-name="standard:contact">
+            <div>
+                <template if:true={ownerLayout}>
+                    <lightning-combobox name="propertyId" options={returnOptions} variant="label-hidden"
+                        placeholder="Select Property" onchange={handleChange} style="margin-bottom: 10px;">
+                    </lightning-combobox>
+                    <template if:false={ownerPhones}>
+                        <div class="slds-panel__header slds-panel__header_custom">
+                            <div id="container">
+                                <div id="right" style="text-align: right;">
+        
+                                    <lightning-button class="slds-m-top_small" type="button" onclick={markStatusResearched}
+                                        variant="brand" name="reseached" label="Mark Researched" style="margin-right:5px">
+                                    </lightning-button>
+                                    <lightning-button-icon icon-name="action:new"
+                                        style="float: right;margin-left: 5px;margin-right: 12px;" alternative-text="Add Phone"
+                                        class="slds-m-left_xx-small" title="Add Phone" onclick={handleNewClick} variant="brand">
+                                    </lightning-button-icon>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+<template if:true={ownerPhones}>
+                        <div style="margin-top:20px">
+                            <div
+                                class="slds-text-color_error slds-text-align_center slds-text-heading_large slds-text-title_bold">
+                                Select Property First</div>
+                        </div>
+                    </template>
+<template if:true={showInsert}>
+                        <lightning-record-edit-form object-api-name="Owner_Phone__c" onsuccess={handleCallCreated1}>
+                            <lightning-messages>
+                            </lightning-messages>
+                            <lightning-button class="slds-m-top_small"
+                                style="float: right;margin-top: -30px;margin-left: 5px;margin-right: 5px;" variant="brand"
+                                type="submit" label="Save">
+                            </lightning-button>
+                            <lightning-input-field field-name="Phone__c" value={phone} onchange={handlePhoneChange}
+                                variant="label-stacked">
+                            </lightning-input-field>
+                            <lightning-input-field field-name="Phone_Status__c" value={phoneStatus} variant="label-stacked" >
+                            </lightning-input-field>
+                            <lightning-input-field field-name="Phone_Type__c" value={phoneType} variant="label-stacked" onchange={handleChangePhoneType}>
+                            </lightning-input-field>
+                            <lightning-input-field style="display: none;" field-name="IsPrimary__c" value={isPrimary}
+                                v0ariant="label-stacked">
+                            </lightning-input-field>
+                            <lightning-input-field field-name="ISPublic__c" value={isPublic} variant="label-stacked">
+                            </lightning-input-field>
+                            <lightning-input-field style="display: none;" field-name="Origin__c" value={origin}
+                                variant="label-stacked">
+                            </lightning-input-field>
+                            <lightning-input-field field-name="Owner__c" value={ownerid} variant="label-stacked">
+                            </lightning-input-field>
+                            <lightning-input-field style="display: none;" field-name="currentUpdatedProperty__c"
+                                value={propertyid} variant="label-stacked">
+                            </lightning-input-field>
+                            <lightning-input-field style="display: none;" field-name="Name" value={Name}
+                                variant="label-stacked">
+                            </lightning-input-field>
+                            <lightning-input-field style="display: none;" field-name="External_ID__c" value={externalID}
+                                variant="label-stacked">
+                            </lightning-input-field>
+                            <lightning-button class="slds-m-top_small" style="margin-left: 5px;" variant="brand" type="submit"
+                                label="Save">
+                            </lightning-button>
+                            <lightning-button class="slds-m-top_small" style="margin-left:10px;" variant="brand" label="Back"
+                                onclick={handleBackClick}>
+                            </lightning-button>
+                        </lightning-record-edit-form>
+                    </template>
+<div style="padding-top: 20px;">
+    <table class="slds-table slds-table_cell-buffer">
+        <thead class="slds-assistive-text">
+            <tr class="slds-line-height_reset">
+                <th data-label="label" scope="row">
+                    <div class="slds-truncate">
+                        <lightning-formatted-text value="Phone">
+                        </lightning-formatted-text>
+                    </div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Phone">
+                        Phone
+                    </div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="User">
+                        User
+                    </div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Status">
+                        Status
+                    </div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Action">
+                        Action
+                    </div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Action">
+                        Type
+                    </div>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <template for:each={ownersList} for:item="accPhones" for:index="accInd">
+                        <div key={accPhones}>         
+                            <template if:true={accPhones.showPrmary}>
+                                <div class="slds-grid slds-gutters" >                       
+                                    <div class="slds-col slds-size_10-of-12 ">
+                                        <div class="demo-only" style="padding:0.5rem;background:#16325c">
+                                            <div class="slds-text-color_inverse">{accPhones.oName}</div>
+                                        </div>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-12 ">
+                                        <lightning-button disabled="true" style="margin-left: -18px;"  variant="brand" type="submit" label="Primary" >
+                                        </lightning-button>
+                                    </div>    
+                                </div>
+                            </template>
+            <template if:false={accPhones.showPrmary}>
+                                <div class="slds-grid slds-gutters" >                       
+                                    <div class="slds-col slds-size_10-of-12 ">
+                                        <div class="demo-only" style="padding:0.5rem;background:#16325c">
+                                            <div class="slds-text-color_inverse">{accPhones.oName}</div>
+                                        </div>
+                                    </div>   
+                                    <div class="slds-col slds-size_1-of-12 ">
+                                        <lightning-button disabled="true" style="margin-left: -18px;"  variant="brand" type="submit" label="Pervious" >
+                                        </lightning-button>
+                                    </div>   
+                                </div>
+                            </template>
+
+            <template for:each={accPhones} for:item="accPhone" for:index="accBlockInd">
+                                <div key={accPhone}>
+                                    <c-get-owner-phones-child accphone={accPhone} accind={accBlockInd} ownerlayout={ownerLayout}
+                                        ownerslist={accPhones} onfeedclick={handleFeedClick} onprimaryphonechange={RefreshDataTable}>
+                                    </c-get-owner-phones-child>
+                                </div>
+                            </template>
+</div>
+</template>
+</tbody>
+</table>
+</div>
+</template>
+<template if:false={ownerLayout}>
+                    <lightning-button-icon icon-name="action:new"
+                        style="float: right; margin-top: -30px; margin-left: 5px; margin-right: 12px;"
+                        alternative-text="Add Phone" class="slds-m-left_xx-small" title="Add Phone" onclick={handleNewClick}
+                        variant="brand">
+                    </lightning-button-icon>
+                    <template if:false={isFix}>
+                        <lightning-button-icon type="button" onclick={clickFix} variant="brand"
+                            icon-name="utility:open" class="slds-m-top_small"
+                            style="float: right;margin-top: -30px;margin-left: 5px;margin-right: 5px;"
+                            alternative-text="Detach" title="Detach"></lightning-button-icon>
+                    </template>
+<template if:true={isFix}>
+                        <lightning-button-icon type="button" onclick={clickUnfix} variant="brand"
+                            icon-name="utility:pop_in" class="slds-m-top_small"
+                            style="float: right;margin-top: -30px;margin-left: 5px;margin-right: 5px;"
+                            alternative-text="Attach" title="Attach"></lightning-button-icon>
+                    </template>
+<template if:true={showInsert}>
+                        <lightning-record-edit-form object-api-name="Owner_Phone__c" onsuccess={handleCallCreated1}>
+                            <lightning-messages>
+                            </lightning-messages>
+        
+                            <lightning-button class="slds-m-top_small"
+                                style="float: right;margin-top: -30px;margin-left: 5px;margin-right: 5px;" variant="brand"
+                                type="submit" label="Save">
+                            </lightning-button>
+                            <lightning-input-field field-name="Phone__c" value={phone} onchange={handlePhoneChange}
+                                variant="label-stacked">
+                            </lightning-input-field>
+                            <lightning-input-field field-name="Phone_Status__c" value={phoneStatus} variant="label-stacked">
+                            </lightning-input-field>
+                            <lightning-input-field field-name="Phone_Type__c" value={phoneType} variant="label-stacked" onchange={handleChangePhoneType}>
+                            </lightning-input-field>
+                            <!--<lightning-input-field field-name="IsPrimary__c" value={isPrimary} variant="label-stacked">
+                                            </lightning-input-field>-->
+                            <lightning-input-field field-name="ISPublic__c" value={isPublic} variant="label-stacked">
+                            </lightning-input-field>
+                            <lightning-input-field field-name="Owner__c" value={ownerid} variant="label-stacked">
+                            </lightning-input-field>
+                            <lightning-input-field style="display: none;" field-name="currentUpdatedProperty__c"
+                                value={propertyid} variant="label-stacked">
+                            </lightning-input-field>
+                            <lightning-input-field field-name="Origin__c" value={origin} variant="label-stacked"
+                                style="display: none;">
+                            </lightning-input-field>
+                            <lightning-input-field style="display: none;" field-name="Name" value={Name}
+                                variant="label-stacked">
+                            </lightning-input-field>
+                            <lightning-input-field style="display: none;" field-name="External_ID__c" value={externalID}
+                                variant="label-stacked">
+                            </lightning-input-field>
+                            <lightning-button class="slds-m-top_small" style="margin-left: 5px;" variant="brand" type="submit"
+                                label="Save">
+                            </lightning-button>
+                            <lightning-button class="slds-m-top_small" style="margin-left:10px;" variant="brand" label="Back"
+                                onclick={handleBackClick}>
+                            </lightning-button>
+                        </lightning-record-edit-form>
+                    </template>
+<div style="padding-top: 20px;">
+    <table class="slds-table slds-table_cell-buffer">
+        <thead class="slds-assistive-text">
+            <tr class="slds-line-height_reset">
+                <th data-label="label" scope="row">
+                    <div class="slds-truncate">
+                        <lightning-formatted-text value="Phone">
+                        </lightning-formatted-text>
+                    </div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Phone">
+                        Phone
+                    </div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Attempt">
+                        Attempt
+                    </div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Chat">
+                        Chat
+                    </div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Status">
+                        Status
+                    </div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Action">
+                        Action
+                    </div>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <template for:each={ownersList} for:item="accPhones" for:index="accInd">
+                        <div key={accPhones}>         
+                            <template if:true={accPhones.showPrmary}>
+                                <div class="slds-grid slds-gutters" >                       
+                                    <div class="slds-col slds-size_10-of-12 ">
+                                        <div class="demo-only" style="padding:0.5rem;background:#16325c">
+                                            <div class="slds-text-color_inverse">{accPhones.oName}</div>
+                                        </div>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-12 ">
+                                        <lightning-button disabled="true" style="margin-left: -18px;"  variant="brand" type="submit" label="Primary" >
+                                        </lightning-button>
+                                    </div>    
+                                </div>
+                            </template>
+            <template if:false={accPhones.showPrmary}>
+                                <div class="slds-grid slds-gutters" >                       
+                                    <div class="slds-col slds-size_10-of-12 ">
+                                        <div class="demo-only" style="padding:0.5rem;background:#16325c">
+                                            <div class="slds-text-color_inverse">{accPhones.oName}</div>
+                                        </div>
+                                    </div>    
+                                    <div class="slds-col slds-size_1-of-12 ">
+                                        <lightning-button disabled="true" style="margin-left: -18px;"  variant="brand" type="submit" label="Pervious" >
+                                        </lightning-button>
+                                    </div>   
+                                </div>
+                            </template>
+
+            <template for:each={accPhones} for:item="accPhone" for:index="accBlockInd">
+                                <div key={accPhone}>
+                                    <c-get-owner-phones-child accphone={accPhone} accind={accBlockInd} ownerlayout={ownerLayout}
+                                        ownerslist={accPhones} onfeedclick={handleFeedClick} onprimaryphonechange={RefreshDataTable}>
+                                    </c-get-owner-phones-child>
+                                </div>
+                            </template>
+</div>
+</template>
+</tbody>
+</table>
+</div>
+</template>
+</div>
+<c-spinner></c-spinner>
+<c-chatter-feed></c-chatter-feed>
+</lightning-card>
+
+</div>
+
+
+
+</template>

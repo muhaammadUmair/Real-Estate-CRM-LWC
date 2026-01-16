@@ -1,0 +1,65 @@
+<template>
+    <template if:true={showPickVal}>
+        <div class="slds-path" style="margin-bottom: 10px;margin-top: 26px;">
+            <div class="slds-grid slds-path__track">
+                <div class="slds-grid slds-path__scroller-container">
+                    <div class="slds-path__scroller">
+                        <div class="slds-path__scroller_inner">
+                            <ul class="slds-path__nav" role="listbox" aria-orientation="horizontal">
+                                <template for:each={pickVal} for:item="item" for:index="ind">
+                                    <li key={item} class={item.class} role="presentation" >
+                                        <a aria-selected="true" class="slds-path__link" href="javascript:void(0);"
+                                            role="option" tabindex="0">
+                                            <span class="slds-path__stage">
+                                                <svg class="slds-icon slds-icon_x-small" aria-hidden="true">
+                                                    <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#check">
+                                                    </use>
+                                                </svg>
+                                                <span class="slds-assistive-text"></span>
+                                            </span>
+                                            <span class="slds-path__title">{item.val}</span>
+                                        </a>
+                                    </li>
+                                </template>
+    
+    </ul>
+    </div>
+    </div>
+    </div>
+    </div>
+</div>
+    </template>
+    <template if:false={showPickVal}>
+        <div class="slds-path" style="margin-top: 5px;">
+            <div class="slds-grid slds-path__track">
+                <div class="slds-grid slds-path__scroller-container">
+                    <div class="slds-path__scroller">
+                        <div class="slds-path__scroller_inner">
+                            <ul class="slds-path__nav" role="listbox" aria-orientation="horizontal">
+                                <template for:each={bucketManager} for:item="item" for:index="ind">
+                                    <li key={item} class={item.class} role="presentation" type="button"
+                                        data-bucketind={item.ind} onclick={handleBucletClick}>
+                                        <a aria-selected="true" class="slds-path__link" href="javascript:void(0);"
+                                            role="option" tabindex="0">
+                                            <span class="slds-path__stage">
+                                                <svg class="slds-icon slds-icon_x-small" aria-hidden="true">
+                                                    <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#check">
+                                                    </use>
+                                                </svg>
+                                                <span class="slds-assistive-text"></span>
+                                            </span>
+                                            <span class="slds-path__title">{item.count} / {item.label}</span>
+                                        </a>
+                                    </li>
+                                </template>
+    
+    </ul>
+    </div>
+    </div>
+    </div>
+    </div>
+</div>
+    </template>
+    
+</template>
+<!--  -->

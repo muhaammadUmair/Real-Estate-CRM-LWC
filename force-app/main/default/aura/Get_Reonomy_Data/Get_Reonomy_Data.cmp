@@ -1,0 +1,82 @@
+<aura:component implements="force:lightningQuickAction,force:hasRecordId" controller="ReonomyPropertyDetialsController" >
+	<aura:attribute name="setMeOnInit" type="String" default="GBD is Uploading" />
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    <aura:attribute name="Uploaded" type="Boolean" default="false"/>
+    
+    <aura:attribute name="HideSpinner" type="Boolean" default="true"/>
+    
+    <aura:attribute name="Uploading" type="Boolean" default="true"/>
+    <aura:attribute name="Missing" type="Boolean" default="false"/>
+    
+    <!--aura:attribute name="recordId" type="String" /
+        <aura:handler event="aura:waiting" action="{!c.waiting}"/>
+        <aura:handler event="aura:doneWaiting" action="{!c.doneWaiting}"/>-->
+
+    <aura:renderIf isTrue="{!v.Uploading}">
+             <div class="slds-align_absolute-center" style="height:1rem">
+                  <p>
+                      <b>
+                          <strong>{!v.setMeOnInit}.</strong>
+                      </b>
+                 </p>
+             </div>
+    </aura:renderIf>
+    
+    <aura:renderIf isTrue="{!v.HideSpinner}">
+          <div class="slds-spinner_container" style="display: contents;">
+              <div class="slds-spinner--brand slds-spinner slds-spinner--large" role="alert">
+                  <span class="slds-assistive-text">Loading, Please Wait...</span>
+                  <div class="slds-spinner__dot-a"></div>
+                  <div class="slds-spinner__dot-b"></div>
+              </div>
+           </div> 
+    </aura:renderIf>  
+   
+    <aura:renderIf isTrue="{!v.Uploaded}">
+         <div class="slds-align_absolute-center" style="height:5rem">
+             <div class="slds-text-color_success">
+                 <p>
+                     <b>
+                         <strong>{!v.setMeOnInit}.</strong>
+                     </b>
+                 </p>
+             </div>
+         </div>
+         <div class="slds-align_absolute-center" style="height:5rem">
+             <lightning:icon class="icn" iconName="action:approval" size="large"/>
+         </div> 
+          
+    </aura:renderIf>
+	<aura:renderIf isTrue="{!v.Missing}">
+         <div class="slds-align_absolute-center" style="height:5rem">
+             <div class="slds-text-color_error">
+                 <p>
+                     <b>
+                         <strong>{!v.setMeOnInit}.</strong>
+                     </b>
+                 </p>
+             </div>
+         </div>
+         <div class="slds-align_absolute-center" style="height:5rem">
+             <lightning:icon iconName="action:close" />
+         </div> 
+          
+    </aura:renderIf>
+
+
+    <!-- <p>ID.</p>
+   <div class="slds-box slds-theme_shade slds-theme_alert-texture">
+   <div class="slds-align_absolute-center" style="height:5rem">
+       <p><b><strong>{!v.setMeOnInit}.</strong></b></p>
+   </div>
+    <div class="slds-align_absolute-center" style="height:5rem">
+    <lightning:icon iconName="action:approval" />
+   </div>    
+   </div>
+	<div class="slds-modal__footer"> 
+        <button class="slds-button slds-button- -neutral">Ok</button> 
+    ​</div>
+-->
+</aura:component>

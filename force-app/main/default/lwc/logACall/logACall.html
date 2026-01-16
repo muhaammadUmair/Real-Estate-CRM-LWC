@@ -1,0 +1,61 @@
+<template>
+    <template if:false={isShowForm}>
+        <lightning-record-edit-form object-api-name="Log_A_Call__c" onsuccess={handleCallCreated}>
+            <lightning-messages>
+            </lightning-messages>
+            <lightning-input-field field-name="Outcome__c" value={LogCallAValue} onchange={handleChange}>
+            </lightning-input-field>
+            <template if:true={areDetailsVisible}>
+                <div class="slds-m-vertical_medium">
+                    <lightning-input-field field-name="Follow_Up_Date__c">
+                    </lightning-input-field>
+                </div>
+            </template>
+            <lightning-input-field field-name="Comments__c">
+            </lightning-input-field>
+            <lightning-input-field field-name="Spanish_Speaker__c">
+            </lightning-input-field>
+            
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Email__c">
+                    </lightning-input-field>    
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Phone__c">
+                    </lightning-input-field>
+                </div>
+            </div>
+               
+            <lightning-input-field field-name="Potential_Motivation_to_Sell__c" value={PotentialMotivationtoSellValue}>
+            </lightning-input-field>
+            <lightning-input-field field-name="Looking_for__c" value={LookingforValue}>
+            </lightning-input-field>
+            <lightning-input-field field-name="Buyer_Location__c" value={BuyerLocationValue}>
+            </lightning-input-field>
+            
+            
+            <lightning-input-field field-name="Owner__c" value={AccountID}>
+            </lightning-input-field>
+            <lightning-input-field field-name="Property__c" value={PropertyID}>
+            </lightning-input-field>
+                <lightning-button
+                    class="slds-m-top_small"
+                    type="submit"
+                    label="Save">
+                </lightning-button>
+                <lightning-button
+                    class="slds-m-top_small"
+                    variant="neutral"
+                    onclick={handleClick}
+                    name="BackShowForm"
+                    label="Back">
+                </lightning-button>
+        </lightning-record-edit-form>
+    </template>
+    <template if:true={isShowForm}>
+        <!-- Base variant: Makes a button look like a link -->
+        <lightning-button label="Log A Call" name="showForm" title="Looks like a link" onclick={handleClick} class="slds-m-left_x-small"></lightning-button>
+
+    </template>
+</template>

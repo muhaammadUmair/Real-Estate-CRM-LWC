@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>First_Meeting</fullName>
+    <active>true</active>
+    <label>First Meeting</label>
+    <picklistValues>
+        <picklist>Condition__c</picklist>
+        <values>
+            <fullName>Below Market</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Standard</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Upgraded</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Delivered Vacant</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Occupied</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Section-8</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vacant</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Unit_Type__c</picklist>
+        <values>
+            <fullName>1BR %2F 1BA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2BR %2F 1BA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2BR %2F 2BA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3BR %2F 1BA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3BR %2F 2BA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3BR %2F 3BA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4BR %2F 2BA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4BR %2F 3BA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bachelor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commercial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Industrial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SRO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Studio</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

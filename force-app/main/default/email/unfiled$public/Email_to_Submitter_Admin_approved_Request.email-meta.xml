@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Request approved to mark phone bad</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Email to Submitter- Admin approved Request</name>
+    <style>none</style>
+    <subject>Owner Phones marked bad</subject>
+    <textOnly>Hello {!User.FirstName} {!User.LastName}
+
+This is to notify you that your request to mark all phone numbers bad for {!OwnerName} has been approved.Please visit the link below to see details.
+
+{!Link}
+
+
+Thanks!</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

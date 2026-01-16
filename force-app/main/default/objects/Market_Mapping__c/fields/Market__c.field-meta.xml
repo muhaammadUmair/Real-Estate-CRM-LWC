@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Market__c</fullName>
+    <externalId>false</externalId>
+    <label>Market</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>South LA</fullName>
+                <default>false</default>
+                <label>South LA</label>
+            </value>
+            <value>
+                <fullName>Northeast OC</fullName>
+                <default>false</default>
+                <label>Northeast OC</label>
+            </value>
+            <value>
+                <fullName>South OC</fullName>
+                <default>false</default>
+                <label>South OC</label>
+            </value>
+            <value>
+                <fullName>San Fernando Valley</fullName>
+                <default>false</default>
+                <label>San Fernando Valley</label>
+            </value>
+            <value>
+                <fullName>Northwest OC</fullName>
+                <default>false</default>
+                <label>Northwest OC</label>
+            </value>
+            <value>
+                <fullName>San Gabriel Valley</fullName>
+                <default>false</default>
+                <label>San Gabriel Valley</label>
+            </value>
+            <value>
+                <fullName>Harbor</fullName>
+                <default>false</default>
+                <label>Harbor</label>
+            </value>
+            <value>
+                <fullName>Westside | Beach</fullName>
+                <default>false</default>
+                <label>Westside | Beach</label>
+            </value>
+            <value>
+                <fullName>South Bay</fullName>
+                <default>false</default>
+                <label>South Bay</label>
+            </value>
+            <value>
+                <fullName>Southeast LA</fullName>
+                <default>false</default>
+                <label>Southeast LA</label>
+            </value>
+            <value>
+                <fullName>Verdugos &amp; SCV</fullName>
+                <default>false</default>
+                <label>Verdugos &amp; SCV</label>
+            </value>
+            <value>
+                <fullName>Westside LA</fullName>
+                <default>false</default>
+                <label>Westside LA</label>
+            </value>
+            <value>
+                <fullName>Central LA</fullName>
+                <default>false</default>
+                <label>Central LA</label>
+            </value>
+            <value>
+                <fullName>Northeast LA</fullName>
+                <default>false</default>
+                <label>Northeast LA</label>
+            </value>
+            <value>
+                <fullName>Northwest LA</fullName>
+                <default>false</default>
+                <label>Northwest LA</label>
+            </value>
+            <value>
+                <fullName>Ventura County</fullName>
+                <default>false</default>
+                <label>Ventura County</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

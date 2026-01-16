@@ -1,0 +1,43 @@
+<template>
+    <div style="background-color: white;">
+        <!--<lightning-button label="Neutral" title="Non-primary action" onclick={handleCallCreated} class="slds-m-left_x-small"></lightning-button>
+        <lightning-button label="Ne" title="Non-primary action" onclick={handleOppCreated} class="slds-m-left_x-small"></lightning-button>-
+        <template if:true={newLogaCall}>
+            <lightning-datatable key-field="ID" data={callList} columns={callColumns} onrowaction={handleCallRowAction}
+                hide-checkbox-column="true">
+            </lightning-datatable>'
+        </template>
+
+<template if:true={newLogaCall}>
+            
+        </template>-->
+<fieldset class="slds-form-element slds-form-element_compound slds-m-left_large">
+    <legend class="slds-form-element__legend slds-form-element__label">Seach</legend>
+    <div class="slds-form-element__control">
+        <div class="slds-form-element__row">
+            <div class="slds-size_1-of-4">
+                <div class="slds-form-element">
+                    <label class="slds-form-element__label" for="input-01"><abbr title="required" class="slds-required">*</abbr>Enter Comment</label>
+                    <div class="slds-form-element__control">
+                        <lightning-input type="text" name="searchTextInput" onchange={handleChange} value={searchText} variant="label-hidden" label="Enter Comments Filter Text"></lightning-input>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-size_1-of-4">
+                <div class="slds-form-element">
+                    <label class="slds-form-element__label" for="input-02"></label>
+                    <div class="slds-form-element__control">
+                        <lightning-button label="Search" title="" onclick={onSearch} class="slds-m-left_x-small"></lightning-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</fieldset>
+
+<div style="height: 1000px;">
+    <lightning-datatable key-field="Id" data={logACalls} columns={columns}>
+    </lightning-datatable>
+</div>
+</div>
+</template>

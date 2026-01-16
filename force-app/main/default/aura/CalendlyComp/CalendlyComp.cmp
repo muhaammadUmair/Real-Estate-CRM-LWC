@@ -1,0 +1,104 @@
+<aura:component controller="PipelinePropertyController" implements="flexipage:availableForAllPageTypes,forceCommunity:availableForAllPageTypes" access="global">
+    <ltng:require scripts="{!join(',',$Resource.codebase +'/codebase/dhtmlxscheduler.js',
+                                      $Resource.codebase +'/codebase/ext/dhtmlxscheduler_limit.js')}" afterScriptsLoaded="{! c.initCalendar}" />
+    <ltng:require styles="{!$Resource.codebase +'/codebase/dhtmlxscheduler_material.css'}" />
+    <aura:attribute name="minDate" type="String" />
+    <aura:attribute name="events" type="List" />
+    <aura:attribute name="calendlyName" type="String" access="global" />
+    <aura:attribute name="lastEventID" type="Integer" access="global" />
+    <aura:attribute name="recordId" type="Id" access="global" />
+    <aura:attribute name="startDate" access="global" type="DateTime" default="" />
+    <aura:attribute name="endDate" access="global" type="DateTime" default="" />
+    <aura:attribute name="endTime" access="global" type="DateTime" default="" />
+    <aura:attribute name="oownerFirstName" type="String" default="" />
+    <aura:attribute name="oownerLastName" type="String" default="" />
+    <aura:attribute name="pipelineStage" type="String" default=""/>
+    <aura:attribute name="fromDragAndDrop" type="Boolean" default="false" />
+
+    <div id="scheduler_here" class="dhx_cal_container" style='width:100%; height:872px;'>
+        <div class="dhx_cal_navline">
+            <div class="dhx_cal_prev_button">&nbsp;</div>
+            <div class="dhx_cal_next_button">&nbsp;</div>
+            <div class="dhx_cal_today_button"></div>
+            <div class="dhx_cal_date"></div>
+        </div>
+        <div class="dhx_cal_header">
+        </div>
+        <div class="dhx_cal_data">
+        </div>
+    </div>
+    <div class="slds-scope">
+        <div id="my_form" aria-hidden="true" style="display:none; z-index: 99;">
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close">
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Meeting Date</h2>
+
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <p>
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col slds-size_12-of-12">
+                                    <div class="slds-form-element">
+                                        <label class="slds-form-element__label" for="text-input-id-1">
+                                        <abbr class="slds-required" title="required">* </abbr>Event Subject</label>
+                                        <div class="slds-form-element__control">
+                                            <input id="eventTitle" type="text" placeholder="Event Subject" required="" class="slds-input" />
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col slds-size_6-of-12">
+                                    <div class="slds-form-element">
+                                        <label class="slds-form-element__label" for="text-input-id-1">
+                                        <abbr class="slds-required" title="required">* </abbr>Event Start Date</label>
+                                        <div class="slds-form-element__control">
+                                            <input id="eventStartDate" type="datetime-local" required="" class="slds-input" value="" min="{!v.minDate}" max="" />
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!--<div class="slds-col slds-size_6-of-12">
+                                    <div class="slds-form-element">
+                                        <label class="slds-form-element__label" for="text-input-id-1">
+                                        <abbr class="slds-required" title="required">* </abbr>Event End Date</label>
+                                        <div class="slds-form-element__control">
+                                            <input id="eventEndDate" type="datetime-local" required="" class="slds-input" value="" min="{!v.minDate}" max="" style="display:none" />
+                                            <input id="selectedDate" class="slds-input" value="60" style="display:none" />
+                                            <select name="min" id="min">
+                                                <option value="15">15 mins</option>
+                                                <option value="30">30 mins</option>
+                                                <option value="45">45 mins</option>
+                                                <option value="60">1 hour</option>
+                                                <option value="90">1 hour 30 mins</option>
+                                                <option value="120">2 hours</option>
+                                                <option value="150">2 hours 30 mins</option>
+                                                <option value="180">3 hours</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>-->
+
+                            </div>
+                            <input type="hidden" id="lastEventID" value="" />
+
+                        </p>
+
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick="{!c.cancelClick}">Delete</button>
+                        <button class="slds-button slds-button_brand" onclick="{!c.saveClick}">Save</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </div>
+
+    </div>
+</aura:component>

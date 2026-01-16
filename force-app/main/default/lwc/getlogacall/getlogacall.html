@@ -1,0 +1,23 @@
+<template>
+
+    <lightning-card title="Call Logs" icon-name="utility:log_a_call">
+        <div class="slds-p-horizontal_small" style="height: auto;min-height: 200px;">
+            <template if:false={newLogaCall}>
+                <div style="margin-top:20px">
+                    <div
+                        class="slds-text-color_error slds-text-align_center slds-text-heading_large slds-text-title_bold">
+                        Something went wrong. Please try again.
+                    </div>
+                </div>
+            </template>
+<template if:true={newLogaCall}>
+            <lightning-datatable key-field="ID" data={callList} columns={callColumns} onrowaction={handleCallRowAction}
+                hide-checkbox-column="true">
+            </lightning-datatable>'
+            </template>
+
+</div>
+
+</lightning-card>
+<c-spinner></c-spinner>
+</template>

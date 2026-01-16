@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Approval Email</name>
+    <style>none</style>
+    <subject>Approve Status</subject>
+    <textOnly>(Date)
+
+
+
+
+(Address Name)
+(Address)
+(City, State ZIP)
+
+
+
+Dear (Mailing Name),
+
+
+It was a pleasure speaking with you the other day.
+
+If you have any questions, or if I can be of any assistance, I am always available and happy to help.
+
+Note: Please Click the Button to access the Community.
+
+
+
+
+
+Sincerely,
+
+
+
+
+{Signature}  {Signature}
+{First Name} {Last Name}  {First Name} {Last Name}
+{BIG Title}  {BIG Title}
+{MM Email}  {MM Email}
+Direct: {Office Phone} Cell: {Cell Phone}  Direct: {Office Phone} Cell: {Cell Phone}
+{License}  {License}</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

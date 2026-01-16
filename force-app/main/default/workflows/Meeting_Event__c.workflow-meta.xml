@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Date_Passed_Need_to_Complete</fullName>
+        <description>Date Passed - Need to Complete</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Agent__c</field>
+            <type>userLookup</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/First_Meeting_Date_Passed_Need_to_Complete</template>
+    </alerts>
+    <rules>
+        <fullName>Meeting Date Passed - Notify Agent</fullName>
+        <actions>
+            <name>Date_Passed_Need_to_Complete</name>
+            <type>Alert</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Meeting_Event__c.Meeting_Status__c</field>
+            <operation>equals</operation>
+            <value>Date Passed - Need to Complete</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+</Workflow>

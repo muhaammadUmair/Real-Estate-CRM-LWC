@@ -1,0 +1,353 @@
+<template>
+    <div style="background-color: white;;margin-top: -15px;padding: 20px;">
+        <div class="slds-grid" style="padding: 5px;border-bottom: solid rgb(123 119 118) 1px;">
+            <div class="slds-col slds-size_2-of-12">
+                <b>Owner</b>
+            </div>
+            <div class="slds-col slds-size_4-of-12 owner-cell">
+                <b>Owner Address</b>
+            </div>
+            <div class="slds-col slds-size_2-of-12 owner-cell">
+                <b>Property Address</b>
+            </div>
+            <!--<div class="slds-col slds-size_2-of-12 owner-cell">
+                <b>Neighborhood</b>
+            </div>-->
+            <div class="slds-col slds-size_2-of-12 owner-cell">
+                <b>Actions</b>
+            </div>
+            <div class="slds-col slds-size_1-of-12 owner-cell">
+                <div style="width: 50px;" class="slds-truncate" title="Researched?">
+                    Researched?
+                    <div class="slds-truncate" title="">
+                        <label class="slds-checkbox_toggle slds-grid">
+                            <input type="checkbox" onchange={handleFilterSend} name="FilterSend"
+                                aria-describedby="checkbox-toggle-{accInd}" />
+                            <span class="slds-checkbox_faux_container" aria-live="Document">
+                                <span class="slds-checkbox_faux"></span>
+                                <span class="slds-checkbox_on"></span>
+                                <span class="slds-checkbox_off"></span>
+                            </span>
+                        </label>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <template for:each={ownersList} for:item="accList" for:index="accInd">
+            <div key={accList}>
+                <div class="slds-grid" style="padding: 5px;border-bottom: solid rgb(221 219 218) 1px;">
+                    <div class="slds-col slds-size_2-of-12">
+                        {accList.Title_Owner__r.Name}
+                    </div>
+                    <div class="slds-col slds-size_4-of-12 owner-cell">
+                        {accList.Title_Owner__r.Owner_Full_Address__c}
+                    </div>
+                    <div class="slds-col slds-size_2-of-12 owner-cell">
+                        {accList.FullAddressTitle__c}
+                    </div>
+                    <!--<div class="slds-col slds-size_2-of-12 owner-cell">
+                        {accList.Neighborhood__c}
+                    </div>-->
+                    <div class="slds-col slds-size_2-of-12 owner-cell">
+                        <lightning-button-icon icon-name="standard:call" alternative-text="Add Phone"
+                            class="slds-m-left_xx-small" title="Add Phone" onclick={handleNewClick} data-ind={accInd}
+                            variant="brand">
+                        </lightning-button-icon>
+                        <lightning-button-icon icon-name="standard:email" alternative-text="Add Email"
+                            class="slds-m-left_xx-small" title="Add Email" onclick={handleNewEmailClick} data-ind={accInd}
+                            variant="brand">
+                        </lightning-button-icon>
+                        <lightning-button-icon icon-name="standard:note" alternative-text="Add Note"
+                            class="slds-m-left_xx-small" title="Add Note" onclick={handleNewNoteClick} data-ind={accInd}
+                            variant="brand">
+                        </lightning-button-icon>
+                        
+                    </div>
+                    <div class="slds-col slds-size_1-of-12 owner-cell">
+                        <div style="width: 50px;" class="slds-truncate" title="">
+                            <label class="slds-checkbox_toggle slds-grid">
+                                <input type="checkbox" onchange={handlecheckchange}
+                                    checked={accList.Title_Owner__r.Researched__c}
+                                    value={accList.Title_Owner__r.Researched__c} data-ind={accInd}
+                                    aria-describedby="checkbox-toggle-{accInd}" />
+                                <span class="slds-checkbox_faux_container" aria-live="Document">
+                                    <span class="slds-checkbox_faux"></span>
+                                    <span class="slds-checkbox_on"></span>
+                                    <span class="slds-checkbox_off"></span>
+                                </span>
+                            </label>
+
+                        </div>
+                        
+                    </div>
+
+                    <!--<template if:false={accList.Researched}>
+                    <div class="slds-col slds-size_1-of-12 owner-cell">
+                        <lightning-button class="slds-m-top_small" variant="brand" data-ind={accInd}
+                                    onclick={handleChangeStatus}
+                                    label="Researched">
+                        </lightning-button>
+                    </div>
+                    </template>
+<template if:true={accList.Researched}>
+                    <div class="slds-col slds-size_1-of-12 owner-cell">
+                        <button class="slds-button slds-button_success">Done</button>
+                    </div>
+                    </template>-->
+</div>
+</div>
+</template>
+<div style="text-align: right;">
+    <div style="height: 50px;padding-top: 30px;">
+        <lightning-button-group>
+            <template if:true={isPreviousShow}>
+                        <lightning-button label="Previous" onclick={previousPage}></lightning-button>
+                    </template>
+            <lightning-button variant="brand" label={displayPageNo}></lightning-button>
+            <lightning-button label="Next" onclick={nextPage}></lightning-button>
+        </lightning-button-group>
+    </div>
+</div>
+<!--<table class="slds-table slds-table_cell-buffer slds-table_bordered">
+            <thead>
+                <tr class="slds-line-height_reset">
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Owner Name">Owner</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Property Address">Property Address</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Market">Market</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Neighborhood">Neighborhood</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Add Phone">Add Phone</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Researched">Researched</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={ownersList} for:item="accList" for:index="accInd">
+                    <div key={accList}>
+                        <tr class="slds-hint-parent">
+                            <td data-label="Owner Name">
+                                <div class="slds-truncate">{accList.name}</div>
+                            </td>
+                            <td data-label="Property Address">
+                                <div class="slds-truncate">{accList.FullAddressTitle__c}</div>
+                            </td>
+                            <td data-label="Market">
+                                <div class="slds-truncate">{accList.Market__c}</div>
+                            </td>
+                            <td data-label="Neighborhood">
+                                <div class="slds-truncate">{accList.Neighborhood__c}</div>
+                            </td>
+                            <td data-label="Add Phone">
+                                <lightning-button-icon icon-name="action:new" alternative-text="Add Phone" 
+                                    class="slds-m-left_xx-small" title="Add Phone" 
+                                    onclick={handleNewClick} variant="brand">
+                                </lightning-button-icon>
+                            </td>
+                            <td data-label="Researched">
+                                <div class="slds-truncate">
+                                    <lightning-button class="slds-m-top_small" variant="brand" onclick={handleChangeStatus}
+                                        label="Researched">
+                                    </lightning-button>
+                                </div>
+                            </td>
+                        </tr>
+                    </div>
+                </template>
+
+    </tbody>
+    </table>-->
+
+<template if:true={showInsert}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large"
+                aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            onclick={handleClosePopup} title="Close">
+                            <lightning-icon icon-name="utility:close" variant="inverse" size="small"
+                                alternative-text="Close" title="Close"></lightning-icon>
+                        </button>
+                        <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Add New Phone</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <lightning-record-edit-form object-api-name="Owner_Phone__c" onsuccess={handleCallCreated1}>
+                            <lightning-messages>
+                            </lightning-messages>
+                            <lightning-input-field field-name="Phone__c" value={phone} onchange={handlePhoneChange}
+                                variant="label-stacked" class="phone">
+                            </lightning-input-field>
+                            <lightning-input-field field-name="Owner__c" value={ownerid} variant="label-stacked">
+                            </lightning-input-field>
+                            <div style="display: none;">
+                                <lightning-input-field field-name="Phone_Type__c" value={phoneType} variant="label-stacked">
+                                </lightning-input-field>
+                                <lightning-input-field style="display: none;" field-name="Phone_Status__c"
+                                    value={phoneStatus} variant="label-stacked">
+                                </lightning-input-field>
+                                <lightning-input-field style="display: none;" field-name="ISPublic__c" value={isPublic}
+                                    variant="label-stacked">
+                                </lightning-input-field>
+                                <lightning-input-field style="display: none;" field-name="Origin__c" value={origin}
+                                    variant="label-stacked">
+                                </lightning-input-field>
+                                <lightning-input-field style="display: none;" field-name="IsPrimary__c"
+                                    value={isPrimary} variant="label-stacked">
+                                </lightning-input-field>
+                                <lightning-input-field style="display: none;" field-name="Name" value={Name}
+                                    variant="label-stacked">
+                                </lightning-input-field>
+                                <lightning-input-field style="display: none;" field-name="External_ID__c"
+                                    value={externalID} variant="label-stacked">
+                                </lightning-input-field>
+                            </div>
+
+                            <lightning-button class="slds-m-top_small" style="margin-left: 5px;" variant="brand"
+                                type="submit" label="Save">
+                            </lightning-button>
+                            <!--<lightning-button class="slds-m-top_small" style="margin-left:10px;" variant="brand" label="Back"
+                    onclick={handleBackClick}>
+                </lightning-button>-->
+                        </lightning-record-edit-form>
+                        <div style="padding-top: 30px;">
+                            <lightning-card title="Added Phones" icon-name="utility:log_a_call">
+                                <div style="height: auto;">
+                                    <lightning-datatable key-field="id" data={data} columns={columns}>
+                                    </lightning-datatable>
+                                </div>
+                            </lightning-card>
+                        </div>
+
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick={handleClosePopup}>Close</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+
+        </template>
+<template if:true={showInsertEmail}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large"
+                aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            onclick={handleCloseEmailPopup} title="Close">
+                            <lightning-icon icon-name="utility:close" variant="inverse" size="small"
+                                alternative-text="Close" title="Close"></lightning-icon>
+                        </button>
+                        <h2 class="slds-modal__title slds-hyphenate">Add New Email</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-record-edit-form object-api-name="Owner_Email__c" onsuccess={handleEmailCreated}>
+                            <lightning-messages>
+                            </lightning-messages>
+                            <lightning-input-field field-name="Email__c" onchange={handlePhoneChange}
+                                variant="label-stacked">
+                            </lightning-input-field>
+                            <lightning-input-field field-name="Email_Type__c" variant="label-stacked">
+                            </lightning-input-field>
+                            
+                            <lightning-input-field field-name="Notes__c"
+                                variant="label-stacked">
+                            </lightning-input-field>
+                            <lightning-input-field field-name="Owner__c" value={ownerid} variant="label-stacked">
+                            </lightning-input-field>
+                            <div style="display: none;">
+                                <lightning-input-field style="display: none;" field-name="ISPublic__c" value={isPublic}
+                                    variant="label-stacked">
+                                </lightning-input-field>
+                                <lightning-input-field style="display: none;" field-name="Origin__c" value={EmailOrigin}
+                                    variant="label-stacked">
+                                </lightning-input-field>
+                                
+                            </div>
+
+                            <lightning-button class="slds-m-top_small" style="margin-left: 5px;" variant="brand"
+                                type="submit" label="Save">
+                            </lightning-button>
+                            <!--<lightning-button class="slds-m-top_small" style="margin-left:10px;" variant="brand" label="Back"
+                            onclick={handleBackClick}>
+                        </lightning-button>-->
+                        </lightning-record-edit-form>
+                        <div style="padding-top: 30px;">
+                            <lightning-card title="Added Email" icon-name="utility:log_a_call">
+                                <div style="height: auto;">
+                                    <lightning-datatable key-field="id" data={emailData} columns={emailColumns}>
+                                    </lightning-datatable>
+                                </div>
+                            </lightning-card>
+                        </div>
+
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick={handleCloseEmailPopup}>Close</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+
+        </template>
+<template if:true={showInsertNote}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large"
+                aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            onclick={handleCloseNotePopup} title="Close">
+                            <lightning-icon icon-name="utility:close" variant="inverse" size="small"
+                                alternative-text="Close" title="Close"></lightning-icon>
+                        </button>
+                        <h2 class="slds-modal__title slds-hyphenate">Add New Note</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-record-edit-form object-api-name="Note__c" onsuccess={handleNewNoteClick}>
+                            <lightning-messages>
+                            </lightning-messages>
+                            <lightning-input-field field-name="Content__c" onchange={handlePhoneChange}
+                                variant="label-stacked">
+                            </lightning-input-field>
+                            <lightning-input-field field-name="Property__c" value={proId}
+                                variant="label-stacked">
+                            </lightning-input-field>
+                            <lightning-input-field field-name="Property_Owner__c" value={ownerid} variant="label-stacked">
+                            </lightning-input-field>
+                           
+                            <lightning-button class="slds-m-top_small" style="margin-left: 5px;" variant="brand"
+                                type="submit" label="Save">
+                            </lightning-button>
+                            <!--<lightning-button class="slds-m-top_small" style="margin-left:10px;" variant="brand" label="Back"
+                            onclick={handleBackClick}>
+                        </lightning-button>-->
+                        </lightning-record-edit-form>
+                        <div style="padding-top: 30px;">
+                            <lightning-card title="Added Email" icon-name="utility:log_a_call">
+                                <div style="height: auto;">
+                                    <lightning-datatable key-field="id" data={noteData} columns={noteColumns}>
+                                    </lightning-datatable>
+                                </div>
+                            </lightning-card>
+                        </div>
+
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick={handleCloseNotePopup}>Close</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+
+        </template>
+</div>
+</template>

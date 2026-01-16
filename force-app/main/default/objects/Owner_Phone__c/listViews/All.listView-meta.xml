@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Attempt_Date__c</columns>
+    <columns>Phone__c</columns>
+    <columns>Owner__c</columns>
+    <columns>Origin__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Phone_Type__c</field>
+        <operation>equals</operation>
+        <value>Researched</value>
+    </filters>
+    <label>All</label>
+</ListView>

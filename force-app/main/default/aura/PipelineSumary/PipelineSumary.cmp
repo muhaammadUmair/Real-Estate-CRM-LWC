@@ -1,0 +1,120 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,forceCommunity:availableForAllPageTypes" access="global">
+    <aura:attribute name="step" type="String" access="global" />
+    <aura:attribute name="Submit" type="boolean" access="global" />
+    <aura:attribute name="endTime" type="DateTime" access="global" />
+    <aura:attribute name="end" type="DateTime" access="global" />
+    <aura:attribute name="start" type="DateTime" access="global" />
+    <aura:attribute name="summaryDirector" type="String" access="global" />
+    <aura:attribute name="notes" type="String" access="global" />
+    <aura:attribute name="coAgent" type="list" access="global" />
+    
+    <aura:attribute name="ownerAddress" type="String" access="global" />
+    <aura:attribute name="ownerFirstName" type="String" access="global" />
+    <aura:attribute name="ownerLastName" type="String" access="global" />
+    <aura:attribute name="ownerId" type="String" access="global" />
+    <aura:attribute name="propDetail" type="list" access="global" />
+    <aura:attribute name="meetingType" access="global" type="String" default="" />
+    <aura:attribute name="meetingProbability" access="global" type="String" default="" />
+    <aura:attribute name="meetingStatus" access="global" type="String" default="" />
+    <aura:attribute name="showPhone" type="Boolean" />
+    <aura:attribute name="showAddress" type="Boolean" />
+    <aura:attribute name="phone" access="global" type="String" />
+    <aura:attribute name="street" access="global" type="String" />
+    <aura:attribute name="city" access="global" type="String" />
+    <aura:attribute name="country" access="global" type="String" />
+    <aura:attribute name="province" access="global" type="String" />
+    <aura:attribute name="zip" access="global" type="String" />
+    <aura:attribute name="pipelineStage" access="global" type="String" />
+    <aura:attribute name="recordIds" access="global" type="Id" default="" />
+    <aura:attribute name="meetngEventId" access="global" type="Id" default="" />
+    
+    <div style="background-color: white;padding: 20px;">
+        <h1 style="text-align : center">
+            <b>
+                Booking Summary
+            </b>
+        </h1>
+        <div class="slds-grid">
+            <div class="slds-col slds-size_6-of-12" style="background-color: white;padding:20px;">
+                <lightning:recordEditForm objectApiName="Meeting_Event__c" recordId="{!v.recordIds}" onsuccess="{c.handleMeeting_EventCreated}">
+                    <lightning:messages />
+                    <lightning:inputField disabled="true" variant="label-stacked" fieldName="Director__c" value="{!v.summaryDirector}" style="padding-left: 3px;" />
+                    <lightning:inputField disabled="true" variant="label-stacked" fieldName="Account__c" value="{!v.ownerId}" />
+                    <lightning:inputField disabled="true" variant="label-stacked" fieldName="Mailing_Address__c" value="{!v.ownerAddress}" />
+                    <div class="slds-grid">
+                        <div class="slds-col slds-size_6-of-12">
+                            <lightning:inputField disabled="true" variant="label-stacked" fieldName="First_Name__c" value="{!v.ownerFirstName}" />
+                        </div>
+                        <div class="slds-col slds-size_6-of-12">
+                            <lightning:inputField disabled="true" variant="label-stacked" fieldName="Last_Name__c" value="{!v.ownerLastName}" />
+                        </div>
+                    </div>
+
+                    <lightning:inputField disabled="true" fieldName="Meeting_Note__c" variant="label-stacked" aura:id="meetingNote" value="{!v.notes}" />
+                    <div class="slds-grid">
+                        <div class="slds-col slds-size_6-of-12">
+                            <lightning:inputField disabled="true" fieldName="Start_Date__c" variant="label-stacked" aura:id="startdate" value="{!v.start}" />
+                        </div>
+                        <div class="slds-col slds-size_6-of-12">
+                            <!--<lightning:inputField style="margin-top: 20px;" disabled="true" fieldName="End_Time__c" variant="label-stacked" aura:id="enddate" value="{!v.endTime}" />
+                            <lightning:inputField disabled="true" fieldName="End_Date__c" variant="label-stacked" aura:id="enddate" value="{!v.end}" />-->
+                        </div>
+                    </div>
+                    <aura:iteration items="{!v.coAgent}" var="item" indexVar="index">
+                        <lightning:recordEditForm objectApiName="Co_Agent__c" recordId="{!item.recordId}">
+                            <div class="slds-grid">
+                                <div class="slds-col slds-size_12-of-12">
+                                    <lightning:inputField disabled="true" variant="label-stacked" fieldName="Agent__c" value="{!item.coAgent}" />
+                                </div>
+                            </div>
+                        </lightning:recordEditForm>
+                    </aura:iteration>
+
+                </lightning:recordEditForm>
+            </div>
+            <div class="slds-col slds-size_6-of-12" style="background-color: white;padding:20px;">
+                <aura:iteration items="{!v.propDetail}" var="item" indexVar="index">
+                    <lightning:recordEditForm objectApiName="Pipeline_Property__c" recordId="{!item.recordId}">
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_4-of-12">
+                                <lightning:inputField disabled="true" variant="label-stacked" fieldName="Property__c" value="{!item.pid}" />
+                            </div>
+                            <div class="slds-col slds-size_4-of-12">
+                                <lightning:inputField disabled="true" variant="label-stacked" fieldName="Estimated_Value__c" value="{!item.estimatedValue}" />
+                            </div>
+                            <div class="slds-col slds-size_4-of-12">
+                                <lightning:inputField disabled="true" variant="label-stacked" fieldName="Fee__c" value="{!item.feeValue}" />
+                            </div>
+                        </div>
+                    </lightning:recordEditForm>
+                </aura:iteration>
+                <lightning:recordEditForm objectApiName="Meeting_Event__c" recordId="{!v.recordIds}">
+                    <lightning:messages />
+                    <lightning:inputField disabled="true" variant="label-stacked" fieldName="Meeting_Type__c" aura:id="meetingtype" value="{!v.meetingType}" />
+                    <lightning:inputField disabled="true" variant="label-stacked" fieldName="Meeting_Probability__c" aura:id="meetingprobability" value="{!v.meetingProbability}" />
+                    <lightning:inputField disabled="true" variant="label-stacked" fieldName="Meeting_Standing__c" aura:id="meetingstatus" value="{!v.meetingStatus}" />
+                    <aura:if isTrue="{!v.showPhone == true}">
+                        <label for="input-259" class="slds-form-element__label slds-no-flex">Owner Phone</label>
+                        <lightning:inputField disabled="true" variant="label-hidden" fieldName="Phone__c" value="{!v.phone}" />
+                    </aura:if>
+                    <aura:if isTrue="{!v.showAddress == true}">
+                        <div style="max-width: 400px;">
+                            <lightning:inputAddress disabled="true" addressLabel="Address" streetLabel="Street" cityLabel="City" countryLabel="Country" provinceLabel="Province" postalCodeLabel="PostalCode" street="{!v.street}" city="{!v.city}" country="{!v.country}" province="{!v.province}"
+                                postalCode="{!v.zip}" aura:id="address" />
+                        </div>
+                    </aura:if>
+                </lightning:recordEditForm>
+            </div>
+        </div>
+        <div class="slds-grid">
+            <div class="slds-col slds-size_6-of-12" style="background-color: white;padding:20px;padding-left: 40%;">
+                <lightning:button label="Back" variant="brand" onclick="{!c.backtoUnit}">
+                </lightning:button>
+            </div>
+            <div class="slds-col slds-size_6-of-12" style="background-color: white;padding:20px;padding-left: 5%;">
+                <lightning:button label="Submit" variant="brand" onclick="{!c.continuetoletter}">
+                </lightning:button>
+            </div>
+        </div>
+    </div>
+</aura:component>

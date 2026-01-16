@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PIPELINE3__c</fullName>
+    <externalId>false</externalId>
+    <label>Director</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Director Source</fullName>
+                <default>false</default>
+                <label>Director Source</label>
+            </value>
+            <value>
+                <fullName>SBogoyevac</fullName>
+                <default>false</default>
+                <label>SBogoyevac</label>
+            </value>
+            <value>
+                <fullName>DO&apos;Keefe</fullName>
+                <default>false</default>
+                <label>DO&apos;Keefe</label>
+            </value>
+            <value>
+                <fullName>No Director Assigned</fullName>
+                <default>false</default>
+                <label>No Director Assigned</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

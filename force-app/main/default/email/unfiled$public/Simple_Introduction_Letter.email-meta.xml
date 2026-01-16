@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>false</available>
+    <description>Introduction</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Simple Introduction Letter</name>
+    <style>none</style>
+    <subject>Follow-Up Letter</subject>
+    <textOnly>(Date)
+
+
+
+
+(Address Name)
+(Address)
+(City, State ZIP)
+
+
+
+Dear (Mailing Name),
+
+
+It was a pleasure speaking with you the other day. I wanted to take the opportunity to more formally introduce myself and my team.
+
+My team, The Bogie Group of Marcus and Millichap, has closed over $1.45 Billion of investment real estate across more than 625 transactions, and over $225MM in 2020 alone. We focus on the sale and exchange of apartment buildings, and I specialize in this market.
+
+As part of Marcus and Millichap, the nation’s largest investment real estate brokerage firm with over 2,000 agents across the U.S. and Canada, we provide access to the industry’s largest inventory of exclusively listed properties, proprietary technology that connects our agents and matches investors to investment opportunities, and cutting-edge research for both national and local markets across all property types.
+
+If you have any questions, or if I can be of any assistance, I am always available and happy to help.
+
+
+Sincerely,
+
+
+
+
+{Signature}  {Signature}
+{First Name} {Last Name}  {First Name} {Last Name}
+{BIG Title}  {BIG Title}
+{MM Email}  {MM Email}
+Direct: {Office Phone} Cell: {Cell Phone}  Direct: {Office Phone} Cell: {Cell Phone}
+{License}  {License}</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

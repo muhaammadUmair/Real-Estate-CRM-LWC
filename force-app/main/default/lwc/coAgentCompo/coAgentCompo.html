@@ -1,0 +1,11 @@
+<template>
+    <lightning-card title="Co-Agents" icon-name="standard:contact">
+        <template if:true={isNameAvailable}>
+            <template for:each={coAgentName} for:item="agent">
+                <b key={agent.Agent__r.Name} style="padding-left: 4%;display: inline-flex;">Name:{agent.Id}</b>
+                <a href="lightning/r/User/agent.Id" key={agent.Agent__r.Name}
+                    style="padding-left: 5%;display: inline-flex;">{agent.Agent__r.Name}</a>
+            </template>
+        </template>
+    </lightning-card>
+</template>

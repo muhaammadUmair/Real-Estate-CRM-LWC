@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Potential Buyer</name>
+    <style>none</style>
+    <subject>Follow-Up Letter</subject>
+    <textOnly>(Date)
+
+
+
+
+(Client Name)
+(Address)
+(City, State ZIP)
+
+
+Dear (Mailing Name),
+
+It was a pleasure speaking with you the other day.
+
+As you may know, I have access to the exclusively listed inventory in the area, and our team lists and sells more apartment buildings in Southern California than any other group.
+
+If you are looking to acquire more property, I hope to be a resource to you.   Feel free to email or call anytime with details on property(s) you are looking to acquire and we will actively be on the lookout for you.
+
+If you have any questions, or if I can be of any assistance, I am always available and happy to help.
+
+
+Sincerely,
+
+
+
+-
+
+{First Name} {Last Name}
+{BIG Title}
+{MM Email}
+Direct: {Office Phone} Cell: {Cell Phone}
+{License}
+
+{First Name} {Last Name}
+{BIG Title}
+{MM Email}
+Direct: {Office Phone} Cell: {Cell Phone}
+{License}</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,132 @@
+<template>
+    <c-spinner></c-spinner>
+    <div>
+    <template if:true={isPhone}>
+        <tr class="slds-hint-parent">
+            <td data-label="Phone" style="padding-left: 12px;">
+                <lightning-formatted-phone
+                    value={phone}>
+                </lightning-formatted-phone>
+                <!--<div class="slds-truncate" title="Phone" style="width: 140px">
+                    {phone}
+                </div>-->
+            </td>
+            <td data-label="Attempt" style="padding: 1px;">
+                <div class="slds-truncate" title="Attempt">
+                    <lightning-button-icon icon-name="utility:outbound_call" onclick={attemptClick} data-id={accphone.Id} alternative-text="Feed" title="Attempt"></lightning-button-icon>
+                </div>
+            </td>
+            <template if:false={ownerlayout}>
+                <td data-label="Chat" style="padding: 1px;">
+                    <div class="slds-truncate" title="Type">
+                        <lightning-button-icon icon-name="utility:chat" onclick={showFeedClick} data-id={accphone.Id} alternative-text="Feed" title="Feed"></lightning-button-icon>  
+                                      
+                    </div>
+                </td>
+            </template>
+<td data-label="User" style="padding: 1px;">
+    <template if:true={showUser}>
+                    <a href={accHrefUser} target="blank">
+                        <lightning-avatar size="small" variant="circle" src={userPhotoURL} initials="AW" fallback-icon-name="standard:person_account" alternative-text={userName}></lightning-avatar>
+                    </a>
+                </template>
+</td>
+<td data-label="Status">
+    <div class="slds-truncate slds-status" title="Status">
+
+        <lightning-radio-group name={accphone.External_ID__c} options={OwnerPhoneoptions} value={phoneStatus} type="button" variant="label-hidden" onchange={handleChangestatus}>
+        </lightning-radio-group>
+    </div>
+</td>
+<!--<td data-label="User">
+                <template if:true={showUser}>
+                    <a href={accHrefUser} target="blank">
+                        <lightning-avatar size="small" variant="circle" src={userPhotoURL} initials="AW" fallback-icon-name="standard:person_account" alternative-text={userName}></lightning-avatar>
+                    </a>
+                </template>
+            </td>-->
+<td data-label="Action">
+    <div class="slds-truncate" title="Action">
+        <template if:true={showPrimary}>
+                        <template if:true={primary}>
+                            <lightning-radio-group name="radioGroup1" options={Primaryoptions1} value={primaryCheckValue}
+                                type="button" onchange={handleChangeprimaryphone1}>
+                            </lightning-radio-group>
+                        </template>
+
+        <template if:false={primary}>
+                            <div style="text-align: center;">
+                                <lightning-helptext icon-name="utility:info"
+                                    content="Bad / Unknow phone cannot be primary.">
+                                </lightning-helptext>
+                            </div>
+                        </template>
+        </template>
+        <template if:false={showPrimary}>
+                        <div style="text-align: center;">
+                            <lightning-helptext icon-name="utility:info"
+                                content="Private phone cannot be primary.">
+                            </lightning-helptext>
+                        </div>
+                    </template>
+    </div>
+</td>
+</tr>
+<lightning-combobox name="phoneType" value={phoneType} options={returnOptions} variant="label-hidden" style="display:inline-block; padding-left: 13px;padding-top: 5px;padding-right: 13px;padding-bottom: 5px;width :175px" placeholder="Phone Type" onchange={handleChangePhoneType}>
+</lightning-combobox>
+<template if:true={showInsert}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+                <div class="slds-modal__container" style="width:1px">
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" 
+                            onclick={handleClosePopup} title="Close">
+                            <lightning-icon icon-name="utility:close" 
+                                variant="inverse"
+                                size="small"
+                                alternative-text="Close" title="Close">
+                            </lightning-icon>
+                        </button>
+                        <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Reason</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <template if:false={showError}>
+                <div class="slds-form-element" style="padding: 10px;">
+                    <label class="slds-form-element__label,slds-text-color_error" for="text-input-id-1">
+                      <abbr class="slds-required" title="required">* </abbr><b class="slds-text-color_error">
+                        Please provide a reason of changing status from Good to Bad/New
+                    </b></label>
+                    <div class="slds-form-element__control">
+                      <lightning-input name={accind.External_ID__c} type="text"   onchange={handleNoteChnage}></lightning-input>
+                      <!--<input type="text" id="text-input-id-1" required="" class="slds-input" onchange ={handleNoteChnage}/>
+                      --></div>
+                  </div>
+                <lightning-button class="slds-m-top_small" style="margin-left: 10px;" variant="brand" type="submit"
+                    label="Save" onclick={handleOnClick}>
+                </lightning-button>
+            </template>
+<template if:true={showError}>
+                <div class="slds-form-element" style="padding: 10px;">
+                    <b class="slds-text-color_error">
+                        Please provide reason
+                    </b>
+                  </div>
+                <lightning-button class="slds-m-top_small" style="margin-left: 10px;" variant="brand" type="submit"
+                    label="OK" onclick={handleOnClickOK}>
+                </lightning-button>
+            </template>
+
+</div>
+<footer class="slds-modal__footer">
+    <button class="slds-button slds-button_neutral" onclick={handleClosePopup}>Close</button>
+</footer>
+</div>
+</section>
+<div class="slds-backdrop slds-backdrop_open"></div>
+
+</template>
+<span style="display:inline;padding-left: 13px;padding-top: 5px;padding-right: 13px;padding-bottom: 5px;"><b>Attempted Date:</b></span>
+<span style="display:inline; margin :-10px">{attemptDate}</span>
+<!--<lightning-input name={accind} type="text" variant="label-hidden" style="padding-left: 13px;padding-top: 5px;padding-right: 13px;padding-bottom: 5px;" placeholder="Enter notes here" onblur={handleSaveNotes} value={note} onchange={handleChangeNotes}></lightning-input>-->
+</template>
+</div>
+</template>

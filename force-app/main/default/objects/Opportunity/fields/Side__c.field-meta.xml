@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Side__c</fullName>
+    <externalId>false</externalId>
+    <label>Side</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ListSide</fullName>
+                <default>false</default>
+                <label>ListSide</label>
+            </value>
+            <value>
+                <fullName>BuySide</fullName>
+                <default>false</default>
+                <label>BuySide</label>
+            </value>
+            <value>
+                <fullName>BothSides</fullName>
+                <default>false</default>
+                <label>BothSides</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

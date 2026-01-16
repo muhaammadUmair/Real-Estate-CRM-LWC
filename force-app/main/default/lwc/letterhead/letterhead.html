@@ -1,0 +1,127 @@
+<template>
+    <!--<lightning-record-edit-form record-id={recordId} object-api-name={objectApiName} onsuccess={handleSuccess}> 
+        <lightning-datatable key-field="ID" data={letterList}
+            columns={letterColumns} onrowaction={handleCallRowAction}
+            hide-checkbox-column="true">
+        </lightning-datatable>
+    </lightning-record-edit-form>
+    <lightning-datatable key-field="ID" data={letterList}
+            columns={letterColumns} onrowaction={handleCallRowAction}
+            hide-checkbox-column="true">
+   </lightning-datatable>-->
+    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+        <thead>
+            <tr class="slds-line-height_reset">
+                <th style="width: 70px;" class="" scope="col">
+                    <div style="width: 70px;" class="slds-truncate" title="Document">Document</div>
+                </th>
+                <th style="width: 150px;" class="" scope="col">
+                    <div style="width: 150px;" class="slds-truncate" title="Owner">Owner</div>
+                </th>
+                <th class="" scope="col" style="width: 150px;">
+                    <div style="width: 150px;" class="slds-truncate" title="Property">Property</div>
+                </th>
+                <th class="" scope="col" style="width: 100px;">
+                    <div style="width: 100px;" class="slds-truncate" title="Send Date">Send Date</div>
+                </th>
+                <th class="" scope="col" style="width: 100px;">
+                    <div style="width: 100px;" class="slds-truncate" title="Agent">Agent</div>
+                </th>
+                <th style="width: 100px;" class="" scope="col">
+                    <div style="width: 100px;" class="slds-truncate" title="Director">Director</div>
+                </th>
+                <th class="" scope="col" style="width: 100px;">
+                    <div style="width: 100px;" class="slds-truncate" title="Director">ADD ONS</div>
+                </th>
+                
+                <th class="" scope="col" style="width: 50px;">
+                    <div style="width: 50px;" class="slds-truncate" title="Sent?">
+                        Sent?
+                        <div class="slds-truncate" title="">
+                            <label class="slds-checkbox_toggle slds-grid">
+                                <input type="checkbox" onchange={handleFilterSend} 
+                                    name="FilterSend"
+                                    aria-describedby="checkbox-toggle-{accInd}" />
+                                <span class="slds-checkbox_faux_container" aria-live="Document">
+                                    <span class="slds-checkbox_faux"></span>
+                                    <span class="slds-checkbox_on"></span>
+                                    <span class="slds-checkbox_off"></span>
+                                </span>
+                            </label>
+
+                        </div>
+                    </div>
+                </th>
+                <th class="" scope="col" style="width: 50px;">
+                    <div class="slds-truncate" title="Contact">Action</div>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <template for:each={letterList} for:item="letterItem" for:index="accInd">
+
+                <tr key={letterItem} class="slds-hint-parent">
+
+                    <td data-label="Account Name" style="width: 70px;">
+                        <div style="width: 70px;" class="slds-truncate" title="Cloudhub">
+                            <lightning-icon size="small" icon-name="doctype:pdf" alternative-text="PDF" title="PDF">
+                            </lightning-icon>
+                        </div>
+                    </td>
+                    <td data-label="Account Name" style="width: 150px;">
+                        <div style="width: 150px;" class="slds-truncate" title={letterItem.Owner_Name__c}>{letterItem.Owner_Name__c}</div>
+                    </td>
+                    <td data-label="Close Date" style="width: 150px;">
+                        <div style="width: 150px;" class="slds-truncate" title={letterItem.Property_Name__c}>{letterItem.Property_Name__c}
+                        </div>
+                    </td>
+                    <td data-label="Prospecting" style="width: 100px;">
+                        <div style="width: 100px;" class="slds-truncate" title={letterItem.Send_Date__c}>{letterItem.Send_Date__c}</div>
+                    </td>
+                    <td data-label="Confidence" style="width: 100px;">
+                        <div class="slds-truncate" style="width: 100px;" title={letterItem.Agent_Name__c}>{letterItem.Agent_Name__c}</div>
+                    </td>
+                    <td data-label="Amount" style="width: 100px;">
+                        <div style="width: 100px;" class="slds-truncate" title={letterItem.Director_Name__c}>{letterItem.Director_Name__c}
+                        </div>
+                    </td>
+                    <td data-label="Amount" style="width: 100px;">
+                        <div style="width: 100px;" class="slds-truncate" title={letterItem.ADD_ONS__c}>{letterItem.ADD_ONS__c}
+                        </div>
+                    </td>
+                    
+                    <td data-label="Amount" style="width: 50px;">
+                        <div style="width: 50px;" class="slds-truncate" title="">
+                            <label class="slds-checkbox_toggle slds-grid">
+                                <input type="checkbox" onchange={handlecheckchange} checked={letterItem.Is_Sent__c}
+                                    name={accInd} value={letterItem.Is_Sent__c}
+                                    aria-describedby="checkbox-toggle-{accInd}" />
+                                <span class="slds-checkbox_faux_container" aria-live="Document">
+                                    <span class="slds-checkbox_faux"></span>
+                                    <span class="slds-checkbox_on"></span>
+                                    <span class="slds-checkbox_off"></span>
+                                </span>
+                            </label>
+
+                        </div>
+                    </td>
+
+                    <td data-label="Contact" style="width: 50px;">
+                        <div style="width: 50px;" class="slds-truncate" title="Edit">
+                            <lightning-button variant="base" name={letterItem.Id} label="Edit" title="Print Document"
+                                onclick={handleClickEdit} class="slds-m-left_x-small"></lightning-button>
+                        </div>
+                    </td>
+                    <td data-label="Contact" style="width: 50px;">
+                        <div style="width: 50px;" class="slds-truncate" title="Print">
+                            <lightning-button variant="base" name={letterItem.Id} label="Print" title="Print Document"
+                                onclick={handleClick} class="slds-m-left_x-small"></lightning-button>
+                        </div>
+                    </td>
+                </tr>
+            </template>
+</tbody>
+</table>
+
+
+</template>

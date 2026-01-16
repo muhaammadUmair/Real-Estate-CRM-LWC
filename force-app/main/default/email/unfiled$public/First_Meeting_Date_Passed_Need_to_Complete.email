@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+
+<div style="font-family:Calibri ; font-size:11px; line-height: 1.25">
+
+<br/><br/><br/>
+<p style="text-align:right">Dear {!Meeting_Event__c.Agent__r.Name},
+</p>
+<p>
+<br/><br/><br/>
+This is to inform you that the First Meeting date with {!Meeting_Event__c.Account__r.Name} has been passed. Please complete it asap.
+
+
+<br/>
+
+Thanks!,</p>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<html>
+<body>
+Hello {!User.FirstName} {!User.LastName}
+<br/><br/>
+This is to notify you that an agent is trying to marked all phone numbers bad for {!OwnerName}. A request has been submitted to you for the approval. Please verify the phone numbers and visit the link below to see the details.<br/>
+<br/>
+{!Link}<br/>
+<br/>
+<br/>
+Thanks!<br/>
+</body>
+</html>

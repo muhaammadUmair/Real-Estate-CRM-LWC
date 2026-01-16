@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IsPrimaryNumber__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(OR(ISNULL(Primary_Phone__c),ISBLANK(Primary_Phone__c)),0,
+IF(Primary_Phone__c = Phone , 1,
+IF(Primary_Phone__c = Title_Phone2__c , 2,
+IF(Primary_Phone__c = Title_Phone3__c , 3,
+IF(Primary_Phone__c = Title_Phone4__c , 4,
+IF(Primary_Phone__c = Phone5__c , 5,
+IF(Primary_Phone__c = Phone6__c , 6,
+IF(Primary_Phone__c = Phone7__c , 7,
+IF(Primary_Phone__c = Phone8__c , 8,
+IF(Primary_Phone__c = Phone9__c , 9,
+IF(Primary_Phone__c = Phone10__c , 10, 0) ) ) ) ) ) ) ) ) ))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>IsPrimaryNumber</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

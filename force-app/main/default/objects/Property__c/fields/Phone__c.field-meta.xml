@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Phone__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(Title_Owner__r.Phone != null &amp;&amp; Title_Owner__r.Phone != &apos;&apos;, 
+      
+      Title_Owner__r.Phone , 
+      IF( Title_Owner__r.Title_Phone2__c  != null &amp;&amp; Title_Owner__r.Title_Phone2__c != &apos;&apos; ,
+          Title_Owner__r.Title_Phone2__c ,
+          IF(  Title_Owner__r.Title_Phone3__c  != null &amp;&amp; Title_Owner__r.Title_Phone3__c!= &apos;&apos; ,
+                Title_Owner__r.Title_Phone3__c,&apos;&apos;
+          )  
+      )
+    )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Phone</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

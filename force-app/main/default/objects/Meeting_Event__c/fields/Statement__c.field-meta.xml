@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Statement__c</fullName>
+    <externalId>false</externalId>
+    <label>Statement</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Send</fullName>
+                <default>false</default>
+                <label>Send</label>
+            </value>
+            <value>
+                <fullName>Missing Info - Collect from Agent</fullName>
+                <default>false</default>
+                <label>Missing Info - Collect from Agent</label>
+            </value>
+            <value>
+                <fullName>Do Not Send - Per Agent</fullName>
+                <default>false</default>
+                <label>Do Not Send - Per Agent</label>
+            </value>
+            <value>
+                <fullName>Do Not Send - LISTED/SOLD</fullName>
+                <default>false</default>
+                <label>Do Not Send - LISTED/SOLD</label>
+            </value>
+            <value>
+                <fullName>Working on it</fullName>
+                <default>false</default>
+                <label>Working on it</label>
+            </value>
+            <value>
+                <fullName>Do Not Send - Previous Proposal</fullName>
+                <default>false</default>
+                <label>Do Not Send - Previous Proposal</label>
+            </value>
+            <value>
+                <fullName>Error</fullName>
+                <default>false</default>
+                <label>Error</label>
+            </value>
+            <value>
+                <fullName>DONT SEND</fullName>
+                <default>false</default>
+                <label>DONT SEND</label>
+            </value>
+            <value>
+                <fullName>OOD-Portfolio</fullName>
+                <default>false</default>
+                <label>OOD-Portfolio</label>
+            </value>
+            <value>
+                <fullName>Statement Setup</fullName>
+                <default>false</default>
+                <label>Statement Setup</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

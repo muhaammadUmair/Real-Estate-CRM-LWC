@@ -1,0 +1,143 @@
+<apex:page controller="XLSXTemplateController" contenttype="text/xml" standardStylesheets="false" applyHtmlTag="false" applyBodyTag="false"
+    showHeader="false">
+    <apex:outputText value="{!xmlHeader}" escape="false" />
+    <!-- start worksheet and import some libraries for XLXS sheet -->
+    <worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac"
+        xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2"
+        xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{3C52D33E-4048-4425-BBD9-90CA38764F1E}">
+        <sheetViews>
+            <sheetView tabSelected="1" workbookViewId="0">
+                <selection activeCell="I13" sqref="I13" />
+            </sheetView>
+        </sheetViews>
+        <sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25" />
+        <sheetData>
+            <!-- inatialize a variable index for imcrement in the rows of the xlxs data -->
+            <apex:variable var="index" value="{!2}"/>
+            <!-- starting first row which represent the coloum names in the xlxs sheet  -->
+            <row r="1" spans="2:2" x14ac:dyDescent="0.25">
+                <c r="A1" t="str">
+                    <v>PL Name</v>
+                </c>
+            </row>
+            <row r="1" spans="2:2" x14ac:dyDescent="0.25">
+                <c r="B1" t="str">
+                    <v>Amount</v>
+                </c>
+            </row>
+            <row r="1" spans="2:2" x14ac:dyDescent="0.25">
+                <c r="C1" t="str">
+                    <v>Month</v>
+                </c>
+            </row>
+            <row r="1" spans="2:2" x14ac:dyDescent="0.25">
+                <c r="D1" t="str">
+                    <v>Year</v>
+                </c>
+            </row>
+            <row r="1" spans="2:2" x14ac:dyDescent="0.25">
+                <c r="E1" t="str">
+                    <v>Unit No</v>
+                </c>
+            </row>
+            <row r="1" spans="2:2" x14ac:dyDescent="0.25">
+                <c r="F1" t="str">
+                    <v>Unit Type</v>
+                </c>
+            </row>
+            <row r="1" spans="2:2" x14ac:dyDescent="0.25">
+                <c r="G1" t="str">
+                    <v>Current Rent</v>
+                </c>
+            </row>
+            <row r="1" spans="2:2" x14ac:dyDescent="0.25">
+                <c r="H1" t="str">
+                    <v>Unit Type</v>
+                </c>
+            </row>
+            <row r="1" spans="2:2" x14ac:dyDescent="0.25">
+                <c r="I1" t="str">
+                    <v>Address</v>
+                </c>
+            </row>
+            <row r="1" spans="2:2" x14ac:dyDescent="0.25">
+                <c r="J1" t="str">
+                    <v>Unit Type RC</v>
+                </c>
+            </row>
+            <row r="1" spans="2:2" x14ac:dyDescent="0.25">
+                <c r="K1" t="str">
+                    <v>Rent</v>
+                </c>
+            </row>
+            <row r="1" spans="2:2" x14ac:dyDescent="0.25">
+                <c r="L1" t="str">
+                    <v>FROM PLATFORM?</v>
+                </c>
+            </row>
+            <row r="1" spans="2:2" x14ac:dyDescent="0.25">
+                <c r="M1" t="str">
+                    <v>Current Loan Balance</v>
+                </c>
+            </row>
+            <row r="1" spans="2:2" x14ac:dyDescent="0.25">
+                <c r="N1" t="str">
+                    <v>Current YEARLY Payment</v>
+                </c>
+            </row>
+            <row r="1" spans="2:2" x14ac:dyDescent="0.25">
+                <c r="N1" t="str">
+                    <v>General Notes</v>
+                </c>
+            </row>
+        <!-- Eanding first row which represent the coloum names in the xlxs sheet  -->    
+        <!-- Retrive the data from the controller in exportdata and create a variable to iterate data -->
+            <apex:repeat value="{!exportData}" var="text" >  
+                <!-- Start to render dynamic data from controller  -->
+                   <row r="index" spans="2:2" x14ac:dyDescent="0.25">
+                       <!-- A,B,C,D .... represent the coloum numbers and index is used to iterate rows -->
+                    <c r="A{!index}"  t="str">
+                        <v>{!text.PLName}</v>
+                    </c> 
+                    <c r="B{!index}"  t="n">
+                        <v>{!text.Amount}</v>
+                    </c>
+                    <c r="C{!index}"  t="str">
+                        <v>{!text.Month}</v>
+                    </c>
+                    <c r="D{!index}" t="str">
+                        <v>{!text.Year}</v>
+                    </c>
+                    <c r="E{!index}" t="str">
+                        <v>{!text.UnitNo}</v>
+                    </c>
+                    <c r="F{!index}" t="str">
+                        <v>{!text.UnitTypeRR}</v>
+                    </c>
+                    <c r="G{!index}" t="str">
+                        <v>{!text.CurrentRent}</v>
+                    </c>
+                    <c r="H{!index}" t="str">
+                        <!-- <v></v> -->
+                    </c>
+                    <c r="I{!index}" t="str">
+                        <v>{!text.Address}</v>
+                    </c>
+                    <c r="J{!index}" t="str">
+                        <v>{!text.UnitTypeRC}</v>
+                    </c>
+                    <c r="K{!index}" t="str">
+                        <v>{!text.Rent}</v>
+                    </c>
+                    <!-- Increment in the index variable so that next time row number change in the XLXS -->
+                    <apex:variable var="index" value="{!index + 1}" /> 
+                    </row>
+                <!-- End to render dynamic data from controller  -->
+            </apex:repeat>
+        </sheetData>
+        <!--pageMargins Control minor xlxs sheet margins  -->
+        <pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3" />
+    </worksheet>
+    <!-- End Worksheet  -->
+</apex:page>

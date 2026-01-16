@@ -1,0 +1,53 @@
+<template>
+  <div class="slds-grid">
+    <div class="slds-col slds-size_12-of-12">
+      <c-leaflet-map class="leaflet-map" height={height} onready={onMapInit} onpinclick={onMarkerClick}
+      ondoubleclickmarker={handleOpenSideBar}></c-leaflet-map>
+    </div>
+    <!--<div class="slds-col slds-size_2-of-12">
+      <ul class="slds-dropdown__list" role="menu" aria-label="Show More">
+        <li class="slds-dropdown__item" role="presentation">
+          <a href="javascript:void(0);" role="menuitem" tabindex="0">
+            <span class="slds-truncate" title="Menu Item One">
+              <span class="record-avatar-container slds-avatar slds-avatar_medium icon slds-m-right_x-small" ><img width="20px" src={MarkerGreen} ></span>
+              Open ({MarkerGreenCount})
+            </span>
+          </a>
+        </li>
+        <li class="slds-dropdown__item" role="presentation">
+          <a href="javascript:void(0);" role="menuitem" tabindex="0">
+            <span class="slds-truncate" title="Menu Item One">
+              <span class="record-avatar-container slds-avatar slds-avatar_medium icon slds-m-right_x-small" ><img width="20px" src={MarkerBlue} ></span>
+              Left Message ({MarkerBlueCount})
+            </span>
+          </a>
+        </li>
+        <li class="slds-dropdown__item" role="presentation">
+          <a href="javascript:void(0);" role="menuitem" tabindex="0">
+            <span class="slds-truncate" title="Menu Item One">
+              <span class="record-avatar-container slds-avatar slds-avatar_medium icon slds-m-right_x-small" ><img width="20px" src={MarkerRed} ></span>
+              Follow up ({MarkerRedCount})
+            </span>
+          </a>
+        </li>
+        <li class="slds-dropdown__item" role="presentation">
+          <a href="javascript:void(0);" role="menuitem" tabindex="0">
+            <span class="slds-truncate" title="Menu Item One">
+              <span class="record-avatar-container slds-avatar slds-avatar_medium icon slds-m-right_x-small" ><img width="20px" src={MarkerBlack} ></span>
+              Unreachable ({MarkerBlackCount})
+            </span>
+          </a>
+        </li>
+        <li class="slds-dropdown__item" role="presentation">
+          <a href="javascript:void(0);" role="menuitem" tabindex="0">
+            <span class="slds-truncate" title="Menu Item One">
+              <span class="record-avatar-container slds-avatar slds-avatar_medium icon slds-m-right_x-small" ><img width="20px" src={MarkerGold} ></span>
+               ({MarkerGoldCount})
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>-->
+  </div>
+
+</template>

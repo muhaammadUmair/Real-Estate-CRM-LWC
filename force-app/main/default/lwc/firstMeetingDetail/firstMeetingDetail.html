@@ -1,0 +1,122 @@
+<template>
+    <template if:false={fromDragDrop}>
+        <div class={isFixClass}>
+            <lightning-card title={firstMeetingTitle} icon-name="standard:contact">
+                <div>
+                    <template if:false={isFix}>
+                        <lightning-button-icon type="button" slot="actions" onclick={clickFix} variant="brand"
+                            icon-name="utility:open" class="slds-m-top_small"
+                            style="float: right;margin-top: -35px;margin-left: 5px;margin-right: 10px;"
+                            alternative-text="Detach" title="Detach"></lightning-button-icon>
+                    </template>
+                    <template if:true={isFix}>
+                        <lightning-button-icon type="button" slot="actions" onclick={clickUnfix} variant="brand"
+                            icon-name="utility:pop_in" class="slds-m-top_small"
+                            style="float: right;margin-top: -35px;margin-left: 5px;margin-right: 10px;"
+                            alternative-text="Attach" title="Attach"></lightning-button-icon>
+                    </template>
+                    <p class="slds-p-horizontal_small" style="margin-bottom: 1%;">
+                        <lightning-button label="Reschedule Meeting" onclick={handleReschedule}>
+                        </lightning-button>
+                        <lightning-button label="Cancel Meeting" class="slds-m-left_x-small" onclick={handleCancel}>
+                        </lightning-button>
+                        <lightning-input type="text" label="Meeting Notes" value={meetingNotes} onchange={handleNoteChange}></lightning-input>
+                        <lightning-combobox name="Status" label="Status" value={statusValue}
+                            options={options} onchange={handleChangeStatus}></lightning-combobox>
+                    </p>
+                    <template if:true={showSaveButton}>
+                        <lightning-button variant="Save" label="Save" title="Primary action" onclick={saveMeetingNote} class="slds-m-left_x-small"></lightning-button>
+                        
+                    </template>
+                    
+                    
+                </div>
+            </lightning-card>
+        </div>
+    </template>
+    
+    <template if:true={isRescheduleMeeting}>
+        <lightning-card>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large custom-padding" style="padding: 20px;"
+                aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+                <div class="slds-modal__container" style="width:1px">
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse "
+                            onclick={handleClosePopup} title="Close">
+                            <lightning-icon icon-name="utility:close" variant="inverse" size="small"
+                                alternative-text="Close" title="Close">
+                            </lightning-icon>
+                        </button>
+                        <h1 class="slds-modal__title slds-hyphenate">Reschedule A Meeting</h1>
+                    </header>
+                    <footer class="slds-modal__footer" style="text-align: center;">
+                        <div class="slds-grid slds-gutters">
+                            <div class="slds-col slds-size_2-of-3">
+                                <lightning-input type="datetime" name="startDateTime" label="Please Pick Date & Time" required onchange={handleChangeDate} value={startDateTime} ></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3">
+                                <lightning-combobox class="slds-p-top_medium"
+                                    name="timeDuration"
+                                    label="Meeting Duration"
+                                    value={timeDuration}
+                                    options={duration}
+                                    onchange={handleChange}
+                                    required
+                                ></lightning-combobox>
+                            </div>
+                            </div> 
+                        <div>
+                            <div style="padding-top: 20px;">
+                                <lightning-button class="slds-m-top_small" style="margin-right: 15px;" variant="brand"
+                                    type="submit" label="Yes" onclick={handleRescheduleFirstMeeting}>
+                                </lightning-button>
+                                <button class="slds-button slds-button_neutral" onclick={handleClosePopup}>No</button>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </lightning-card>
+    </template>
+    <template if:true={showCancelMeeting}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large"
+            aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+            <div class="slds-modal__container" style="width:1px">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse "
+                        onclick={handleClosePopup} title="Close">
+                        <lightning-icon icon-name="utility:close" variant="inverse" size="small"
+                            alternative-text="Close" title="Close">
+                        </lightning-icon>
+                    </button>
+                    <h2 id="modal-heading-05" class="slds-modal__title slds-hyphenate">Cancel Meeting</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-6">
+                    <template if:false={showError}>
+                        <div class="slds-form-element" style="padding: 10px;text-align: center;">
+                            <label class="slds-form-element__label,slds-text-color_error"
+                                for="text-input-id-1">
+                                <b class="slds-text-color_error">
+                                    Are you sure you want to cancel this First Meetng? This prospect will be moved back to Meaningful Discussion.
+                                </b></label>
+                        </div>
+
+                    </template>
+                </div>
+                <footer class="slds-modal__footer" style="text-align: center;">
+                    <lightning-button class="slds-m-top_small" style="margin-right: 5px;" variant="brand"
+                        type="submit" label="Yes" onclick={handleCancelFMeeting}>
+                    </lightning-button>
+                    <button class="slds-button slds-button_neutral" onclick={handleClosePopup}>No</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <c-register-event name="cancelMeeting" namespace="astro" class="first-event" timeout=1000 pagereference="true"></c-register-event>
+    <c-spinner></c-spinner>
+
+    <c-register-event name="changeStatus" namespace="astroo" class="statusChange-event" timeout=1000 pagereference="true"></c-register-event>
+    <c-spinner></c-spinner>
+</template>

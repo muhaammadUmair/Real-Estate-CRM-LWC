@@ -1,0 +1,85 @@
+<template>
+    <div id="updateProposal">
+        <lightning-card title="Update Proposal" icon-name="standard:contact">
+            <div class="slds-grid slds-gutters slds-m-left_x-small slds-p-top_large slds-p-horizontal_small">
+                <div class="">
+                    <lightning-button label="PDF File" onclick={handlePDFFile}></lightning-button>
+                </div>
+                <div class="slds-m-left_small">
+                    <lightning-button label="Rep Agreement" onclick={handleRepAgreement}></lightning-button>
+                </div>
+                <div class="slds-m-left_small">
+                    <lightning-button label="Due Diligence Files" onclick={handleDiligenceFiles}></lightning-button>
+                </div>
+            </div>
+        </lightning-card>
+    </div>
+    <!-- <template if:true={isReadingFile}> 
+        <lightning-card>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_small"
+                aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h1 class="slds-modal__title slds-hyphenate">PDF File Reader</h1>
+                    </header>
+                    <footer class="slds-modal__footer" style="text-align: center;">
+                            <div style="padding-top: 20px;">
+                                <lightning-button class="slds-m-top_small" style="margin-right: 15px;" variant="brand"
+                                    type="submit" label="Yes">
+                                </lightning-button>
+                                <button class="slds-button slds-button_neutral" onclick={handleClosePopup}>No</button>
+                            </div>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </lightning-card>
+    </template>
+    <template if:true={isDueDiligence}> 
+        <lightning-card>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_small"
+                aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h1 class="slds-modal__title slds-hyphenate">Due Diligence Files</h1>
+                    </header>
+                    <footer class="slds-modal__footer" style="text-align: center;">
+                            <div style="padding-top: 20px;">
+                                <lightning-button class="slds-m-top_small" style="margin-right: 15px;" variant="brand"
+                                    type="submit" label="P&L">
+                                </lightning-button>
+                                <lightning-button class="slds-m-top_small" style="margin-right: 15px;" variant="brand"
+                                    type="submit" label="Rent Roll">
+                                </lightning-button>
+                                <button class="slds-button slds-button_neutral" onclick={handleClosePopup}>Other</button>
+                            </div>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </lightning-card>
+    </template> -->
+
+    <template if:true={isfileUpload}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large"
+            aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+            <div class="slds-modal__container" style="width:1px">
+                <header class="slds-modal__header">
+                    <b>{fileName}</b>
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse "
+                        onclick={handleClosePopup} title="Close">
+                        <lightning-icon icon-name="utility:close" variant="inverse" size="small"
+                            alternative-text="Close" title="Close">
+                        </lightning-icon>
+                    </button>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="fileUpload">
+                    <div class="slds-m-top_small">
+                        <c-file-upload file-type={fileType} oppertunity-id={oppertunityId}></c-file-upload>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

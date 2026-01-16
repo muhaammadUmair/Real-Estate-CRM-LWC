@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sub_stage__c</fullName>
+    <externalId>false</externalId>
+    <label>Sub Stage</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Incoming</fullName>
+                <default>false</default>
+                <label>Incoming</label>
+            </value>
+            <value>
+                <fullName>In-process</fullName>
+                <default>false</default>
+                <label>In-process</label>
+            </value>
+            <value>
+                <fullName>On-hold</fullName>
+                <default>false</default>
+                <label>On-hold</label>
+            </value>
+            <value>
+                <fullName>Complete/Active</fullName>
+                <default>false</default>
+                <label>Complete/Active</label>
+            </value>
+            <value>
+                <fullName>Complete | #&apos;s and Comps</fullName>
+                <default>false</default>
+                <label>Complete | #&apos;s and Comps</label>
+            </value>
+            <value>
+                <fullName>Complete | Rent Survey</fullName>
+                <default>false</default>
+                <label>Complete | Rent Survey</label>
+            </value>
+            <value>
+                <fullName>Complete | Listed</fullName>
+                <default>false</default>
+                <label>Complete | Listed</label>
+            </value>
+            <value>
+                <fullName>Processed</fullName>
+                <default>false</default>
+                <label>Processed</label>
+            </value>
+            <value>
+                <fullName>Canceled Request</fullName>
+                <default>false</default>
+                <label>Canceled Request</label>
+            </value>
+            <value>
+                <fullName>Active</fullName>
+                <default>false</default>
+                <label>Active</label>
+            </value>
+            <value>
+                <fullName>Sold</fullName>
+                <default>false</default>
+                <label>Sold</label>
+            </value>
+            <value>
+                <fullName>Expired</fullName>
+                <default>false</default>
+                <label>Expired</label>
+            </value>
+            <value>
+                <fullName>Canceled/Dead</fullName>
+                <default>false</default>
+                <label>Canceled/Dead</label>
+            </value>
+            <value>
+                <fullName>2021 Closed</fullName>
+                <default>false</default>
+                <label>2021 Closed</label>
+            </value>
+            <value>
+                <fullName>2020 Closed</fullName>
+                <default>false</default>
+                <label>2020 Closed</label>
+            </value>
+            <value>
+                <fullName>2019 Closed</fullName>
+                <default>false</default>
+                <label>2019 Closed</label>
+            </value>
+            <value>
+                <fullName>2018 Closed</fullName>
+                <default>false</default>
+                <label>2018 Closed</label>
+            </value>
+            <value>
+                <fullName>2017 Closed</fullName>
+                <default>false</default>
+                <label>2017 Closed</label>
+            </value>
+            <value>
+                <fullName>Pre-closed 2017</fullName>
+                <default>false</default>
+                <label>Pre-closed 2017</label>
+            </value>
+            <value>
+                <fullName>Closed</fullName>
+                <default>false</default>
+                <label>Closed</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

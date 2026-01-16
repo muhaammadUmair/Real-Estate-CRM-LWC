@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>First Meeting Date Passed - Need to Complete</name>
+    <style>none</style>
+    <subject>First Meeting with {!Meeting_Event__c.Account__r.Name} has been passed.</subject>
+    <textOnly>Dear {!Meeting_Event__c.Agent__r.Name},   
+
+This is to inform you that the First Meeting date with {!Meeting_Event__c.Account__r.Name} has been passed. Please complete it asap.  
+
+
+Thanks!</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,50 @@
+<aura:component controller="PipelinePropertyController" implements="flexipage:availableForAllPageTypes,forceCommunity:availableForAllPageTypes" access="global">
+    <aura:attribute name="coAgent" type="List" access="global" />
+    <aura:attribute name="deleteCoAgent" type="List" access="global" />
+    <aura:handler name="init" value="{! this }" action="{! c.init  }" />
+    <aura:iteration items="{!v.coAgent}" var="item" indexVar="index">
+
+        <aura:if isTrue="{!and(item.recordId != null, item.recordId != '')}">
+            <lightning:recordEditForm objectApiName="Co_Agent__c" recordId="{!item.recordId}">
+                <lightning:messages />
+                <div class="slds-grid">
+                    <div class="slds-col slds-size_4-of-12">
+                        <lightning:inputField variant="label-stacked" fieldName="Agent__c" aura:id="agent" id="{!index}" onchange="{!c.handleChange}" />
+                    </div>
+                    <div class="slds-col slds-size_5-of-12">
+                        <div style="margin-top: 10px;;">
+                                <button class="slds-button slds-button_brand slds-m-top_small" name="update" type="button" onclick="{!c.removePipelinePropertyClick}" data-ind="{!index}">
+                                    X
+                                </button>
+                        </div>
+                    </div>
+                </div>
+
+
+            </lightning:recordEditForm>
+            <aura:set attribute="else">
+                <lightning:recordEditForm objectApiName="Co_Agent__c">
+                    <lightning:messages />
+                    <div class="slds-grid">
+                        <div class="slds-col slds-size_4-of-12">
+                            <lightning:inputField variant="label-stacked" fieldName="Agent__c" value="{!item.id}" id="{!index}" aura:id="property" data-ind="{!index}" onchange="{!c.handleChange}" />
+                        </div>
+                        <div class="slds-col slds-size_5-of-12">
+                            <div style="margin-top: 10px;;">
+                                    <button class="slds-button slds-button_brand slds-m-top_small" name="update" type="button" onclick="{!c.removePipelinePropertyClick}" data-ind="{!index}">
+                                    X
+                                </button>
+                            </div>
+                            <!--<lightning:button class="slds-m-top_small" variant="brand" onclick="{!c.removePipelinePropertyClick}" data-ind="{!index}" type="button" name="update" label="-" />-->
+                        </div>
+                    </div>
+
+
+                </lightning:recordEditForm>
+            </aura:set>
+
+        </aura:if>
+
+    </aura:iteration>
+    <lightning:button class="slds-m-top_small" variant="brand" type="button" onclick="{!c.AddPipelinePropertyClick}" name="Add Co-Agent" label="Add Co-Agent" />
+</aura:component>

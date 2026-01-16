@@ -1,0 +1,17 @@
+<!-- AttachmentUploader-->
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction" access="global" >
+	
+    <aura:attribute name="recordId" type="Id"/>
+    <aura:attribute name="accept" type="List" default="['.jpg', '.jpeg', '.pdf', '.zip', '.png']"/>
+    <aura:attribute name="multiple" type="Boolean" default="true"/>
+    <aura:attribute name="disabled" type="Boolean" default="false"/>
+    
+    
+    <lightning:fileUpload class="slds-float_right" style="margin-top: -20px;"
+                          multiple="{!v.multiple}" 
+                          accept="{!v.accept}" 
+                          recordId="{!v.recordId}" 
+                          onuploadfinished="{!c.handleUploadFinished}" />
+    
+    
+</aura:component>

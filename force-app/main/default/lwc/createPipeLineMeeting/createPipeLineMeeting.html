@@ -1,0 +1,63 @@
+<template>
+    <div class="slds-grid">
+        <div class="slds-col slds-size_6-of-12">
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col slds-size_4-of-12">
+                    <label>
+                        <input class='radio' type="radio" value={SteveValue} name="Director" onclick ={handleimageonClick}  />
+                        <div class="slds-carousel__image">
+                        <img src={Steve}>
+                        <div class="slds-carousel__content">
+                            <h2 class="slds-carousel__content-title">STEVE BOGIE</h2>
+                            <p>Senior Managing Director</p>
+                            <!--<p><span style="font-family:avenir-lt-w01_35-light1475496,sans-serif;">(562) 257-1231</span></p>
+                            <p><span style="font-family:avenir-lt-w01_35-light1475496,sans-serif;"><a>Steve.Bogoyevac</a>
+                                <a>@MarcusMillichap.com</a></span></p>-->
+                        </div>
+                        </div>  
+                    </label>
+                </div>
+                <div class="slds-col slds-size_4-of-12">
+                    <label>
+                        <input class='radio' type="radio" value={DavidValue} name="Director"  onclick ={handleimageonClick}/>
+                        <div class="slds-carousel__image">
+                        <img src={David}>
+                        <div class="slds-carousel__content">
+                            <h2 class="slds-carousel__content-title">DAVID O'KEEFE</h2>
+                            <p>Senior Associate</p>
+                            <!--<p><span style="font-family:avenir-lt-w01_35-light1475496,sans-serif;">(424) 405-3844</span></p>
+                            <p><span style="font-family:avenir-lt-w01_35-light1475496,sans-serif;"><a>David.OKeefe</a>
+                                <a>@MarcusMillichap.com</a></span></p>-->
+                        </div>
+                        </div> 
+                    </label>
+                </div>
+                <div class="slds-col slds-size_4-of-12">
+                    <label>
+                        <input class='radio' type="radio" name="Director" value={ISanchezValue} onclick ={handleimageonClick}/>
+                        <div class="slds-carousel__image">
+                        <img src={ISanchez}>
+                        <div class="slds-carousel__content">
+                            <h2 class="slds-carousel__content-title">IZZY SANCHEZ</h2>
+                            <p>First Vice President Investments</p>
+                            <!--<p><span style="font-family:avenir-lt-w01_35-light1475496,sans-serif;">(424) 405-3862</span></p>
+                            <p><span style="font-family:avenir-lt-w01_35-light1475496,sans-serif;"><a>Izzy.Sanchez</a>
+                                <a>@MarcusMillichap.com</a></span></p>-->
+                        </div>
+                        </div> 
+                    </label>
+                </div>
+            </div>
+            <div class="slds-form-element slds-m-top_small">
+                <div class="slds-form-element__control">               
+                    <textarea id="textarea-id-01" class="slds-textarea pipe-textarea" placeholder="Meeting Notes"></textarea>
+                </div>
+                
+            </div>
+        </div>
+        <div class="slds-col slds-size_6-of-12">
+            <c-calendly-component directorid={directorId}>
+            </c-calendly-component>
+        </div>
+    </div>
+</template>

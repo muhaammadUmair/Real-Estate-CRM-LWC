@@ -1,0 +1,733 @@
+<template>
+    <div class="slds-p-bottom_large " style="width:100%; background-color: #ffffff;">
+
+        <template if:true={speedMode}>
+            <template if:true={showMap}>
+                <template if:true={showDataTable}>
+                    <div style="height: 0px;">
+                        <lightning-button class="slds-form-element slds-show" variant="brand" label="Speed Mode"
+                            title="Non-primary action" onclick={handleSpeedMode}
+                            style="margin-bottom: 10px; float: left;">
+                        </lightning-button>
+                        <lightning-button class="slds-form-element slds-show" label={mapLabel}
+                            title="Non-primary action" onclick={handleShowMap}
+                            style="margin-bottom: 10px; float: right;">
+                        </lightning-button>
+                    </div>
+                    <div class="map-containter" style="height: 300px;">
+                        <c-leaflet-example contact-markers={propertiesmap} onopensidepanell={handleOpenSidePanel}>
+                        </c-leaflet-example>
+                    </div>
+
+                </template>
+</template>
+
+<template if:false={showMap}>
+                <template if:true={showDataTable}>
+                    <div style="height: 42px;">
+                        <lightning-button class="slds-form-element slds-show" variant="brand" label="Speed Mode"
+                            title="Non-primary action" onclick={handleSpeedMode}
+                            style="margin-bottom: 5px;margin-top: 5px; float: left;">
+                        </lightning-button>
+                        <lightning-button class="slds-form-element slds-show" label={mapLabel}
+                            title="Non-primary action" onclick={handleShowMap}
+                            style="margin-bottom: 5px;margin-top: 5px; float: right;">
+                        </lightning-button>
+                    </div>
+
+                </template>
+</template>
+</template>
+
+<template if:false={speedMode}>
+            <template if:true={showDataTable}>
+                <div style="height: 42px;">
+                    <lightning-button class="slds-form-element slds-show" label="Speed Mode" title="Non-primary action"
+                        onclick={handleSpeedMode} style="margin-bottom: 10px; float: left;">
+                    </lightning-button>
+                    <lightning-button class="slds-form-element slds-show" label={mapLabel} title="Non-primary action"
+                        onclick={handleShowMap} style="margin-bottom: 10px; float: right;">
+                    </lightning-button>
+                </div>
+                <template if:true={showMap}>
+                    <div class="map-containter" style="height: 300px;">
+                        <c-leaflet-example contact-markers={propertiesmap} onopensidepanell={handleOpenSidePanel}>
+                        </c-leaflet-example>
+                    </div>
+                </template>
+</template>
+
+
+</template>
+<template if:true={count}>
+            <c-bucketbar status-count={statusCount} onupdatestatus1={updatestatus1}></c-bucketbar>
+        </template>
+
+<lightning-record-view-form>
+    <div class="slds-grid ">
+        <div class=" filterDiv slds-col slds-size_3-of-12 slds-p-horizontal_small slds-m-top_small">
+            <article class="slds-card" style="margin-bottom: 10px;">
+                <div class="slds-card__header slds-grid lgc-bg-inverse">
+                    <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                        <div class="slds-media__body">
+                            <h2 class="slds-card__header-title" style="margin: 2px 0px 10px 0px;color: white;display: inline-block;">
+                                <lightning-icon style="margin-right: 10px;" variant="inverse" size="x-small" icon-name="utility:resource_capacity" alternative-text="Owner" title="Owner">
+                                </lightning-icon>
+                                <span>Lead Status</span>
+                            </h2>
+                        </div>
+                    </header>
+                </div>
+                <!--<div class="slds-card__body slds-card__body_inner">
+                    <lightning-dual-listbox name='LeadStatus' options={options} class="slds-form-element slds-show slds-size_6-of-6" style="display: inline-block;" placeholder="Lead Status" size="3" title="Lead Status" disable-reordering value={statusSelected} onchange={handleMultiSelectChange}>
+                    </lightning-dual-listbox>
+                </div>-->
+                <div class="slds-grid">
+                    <div class="slds-col slds-size_12-of-12">
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_9-of-12">
+                                <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right" style="position: inherit;">
+                                    <input disabled=disabled type="text" class="slds-input" data-pickername="AttemptDate" onfocus={showMyDatePicker} value={AttemptedDatesStr} placeholder="Attempted Date" />
+                                    <c-date-picker name="AttemptDate" from-date-str={AttemptedDate} to-date-str={AttemptedDateTo} ondateselection={AttemptedDateSelected} onclose={hiedeAttempDate}></c-date-picker>
+                                </div>
+                            </div>
+                            <div class="slds-col slds-size_3-of-12">
+                                <lightning-button-icon class="slds-button slds-button_icon slds-input__icon slds-input__icon_right" icon-name="utility:event" variant="base" alternative-text="Select" title="Select a date" data-pickername="AttemptDate" onclick={showMyDatePicker}></lightning-button-icon>
+                                <template if:true={attemptDateSelected}>
+                                    <lightning-button-icon class="slds-button slds-button_icon slds-input__icon slds-input__icon_right" icon-name="utility:close" variant="base" alternative-text="Clear" title="Clear a date" data-pickername="AttemptDate" onclick={deleteAttemptValues}></lightning-button-icon>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--<div class="slds-form__item slds-p-horizontal_none" role="listitem">
+                    <div class="slds-form-element slds-is-editing slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open" style="width: 100%;">
+
+
+                    </div>
+                </div>
+                <lightning-input type="date" name='AttemptedDate' value={AttemptedDate} variant="label-hidden" class="slds-form-element slds-show slds-size_3-of-6" style="display: inline-block;" placeholder="Attempted Date" onchange={handleChange}></lightning-input>
+                <lightning-input type="date" name='AttemptedDateTo' value={AttemptedDateTo} variant="label-hidden" class="slds-form-element slds-show slds-size_3-of-6" style="display: inline-block;" placeholder="Attempted Date To" onchange={handleChange}>
+                </lightning-input>
+                <div class="slds-form__item slds-p-horizontal_none" role="listitem">
+                    <div class="slds-form-element slds-is-editing slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open" style="width: 100%;">
+                        <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right" style="position: inherit;">
+                            <input type="text" class="slds-input" data-pickername="lastContactedDate" onfocus={showMyDatePicker} value={lastContactedDateStr} placeholder="last Contacted Date" />
+                            <button class="slds-button slds-button_icon slds-input__icon slds-input__icon_right" title="Select a date">
+                                <lightning-icon icon-name="utility:event" size="x-small" alternative-text="Date" title="Date"></lightning-icon>
+                            </button>
+                            <c-date-picker name="lastContactedDate" from-date-str={lastContactedDate} to-date-str={lastContactedDateTo} ondateselection={lastContactedDateSelected} onclose={hiedelastContactedDate}></c-date-picker>
+
+                        </div>
+                    </div>
+                </div>-->
+
+                <div class="slds-grid">
+                    <div class="slds-col slds-size_12-of-12">
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_9-of-12">
+                                <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right" style="position: inherit;">
+                                    <input disabled=disabled type="text" class="slds-input" data-pickername="lastContactedDate" onfocus={showMyDatePicker} value={lastContactedDateStr} placeholder="last Contacted Date" />
+                                    <c-date-picker name="lastContactedDate" from-date-str={lastContactedDate} to-date-str={lastContactedDateTo} ondateselection={LastContactDateSelected} onclose={hiedelastContactedDate}></c-date-picker>
+                                </div>
+                            </div>
+                            <div class="slds-col slds-size_3-of-12">
+                                <lightning-button-icon class="slds-button slds-button_icon slds-input__icon slds-input__icon_right" icon-name="utility:event" variant="base" alternative-text="Select" title="Select a date" data-pickername="lastContactedDate" onclick={showMyDatePicker}></lightning-button-icon>
+                                <template if:true={lastContactedDateSelected}>
+                                    <lightning-button-icon class="slds-button slds-button_icon slds-input__icon slds-input__icon_right" icon-name="utility:close" variant="base" alternative-text="Clear" title="Clear a date" data-pickername="lastContactedDate" onclick={deletelastContactedValues}></lightning-button-icon>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--<lightning-input type="date" name='lastContactedDate' value={lastContactedDate} variant="label-hidden" class="slds-form-element slds-show slds-size_3-of-6" style="display: inline-block;" placeholder="Last Contacted Date From" onchange={handleChange}></lightning-input>
+                <lightning-input type="date" name='lastContactedDateTo' value={lastContactedDateTo} variant="label-hidden" class="slds-form-element slds-show slds-size_3-of-6" style="display: inline-block;" placeholder="Last Contacted Date To" onchange={handleChange}>
+                </lightning-input>-->
+
+                <footer class="slds-card__footer"></footer>
+            </article>
+            <article class="slds-card" style="margin-bottom: 10px;">
+                <div class="slds-card__header slds-grid lgc-bg-inverse">
+                    <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                        <div class="slds-media__body">
+                            <h2 class="slds-card__header-title " style="margin: 2px 0px 10px 0px;color: white;">
+                                <lightning-icon style="margin-right: 10px;" variant="inverse" size="x-small" icon-name="utility:search" alternative-text="Search" title="Search">
+                                </lightning-icon>
+                                <span>Saved Search</span>
+                                <lightning-helptext icon-name="utility:help" style="float: right;margin-top: -5px;" content="To save your current search, put a name and Click the Save button next to the  search name field.">
+
+                                </lightning-helptext>
+                            </h2>
+
+                        </div>
+                    </header>
+                </div>
+                <div class="slds-card__body slds-card__body_inner">
+                    <lightning-combobox name="saveSearch" options={returnOptions} variant="label-hidden" placeholder="Select Search" onchange={handleChange} style="margin-bottom: 10px;">
+                    </lightning-combobox>
+                    <template if:true={showInsert}>
+                                <section role="dialog" tabindex="-1"
+                                    class="slds-modal slds-fade-in-open slds-modal_large"
+                                    aria-labelledby="modal-heading-01" aria-modal="true"
+                                    aria-describedby="modal-content-id-1">
+                                    <div class="slds-modal__container" style="width:1px">
+                                        <header class="slds-modal__header">
+                                            <button
+                                                class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                                                onclick={handleClosePopup} title="Close">
+                                                <lightning-icon icon-name="utility:close" variant="inverse" size="small"
+                                                    alternative-text="Close" title="Close">
+                                                </lightning-icon>
+                                            </button>
+                                            <h2 id="modal-heading-05" class="slds-modal__title slds-hyphenate">Save
+                                                Search Name</h2>
+                                        </header>
+                                        <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-6">
+                                            <template if:false={showError}>
+                                                <div class="slds-form-element" style="padding: 10px;">
+                                                    <label class="slds-form-element__label,slds-text-color_error"
+                                                        for="text-input-id-1">
+                                                        <abbr class="slds-required" title="required">* </abbr><b
+                                                            class="slds-text-color_error">
+                                                            Please give a name to your filters
+                                                        </b></label>
+                                                    <div class="slds-form-element__control">
+                                                        <lightning-input name='savesearch1'
+                                                            class="slds-form-element slds-show slds-size_4-of-6"
+                                                            style="display: inline-block;" value={Searchname}
+                                                            placeholder="Search Name " onchange={handleChange}
+                                                            required={makerequired}
+                                                            message-when-value-missing="Complete this field.">
+                                                        </lightning-input>
+                                                    </div>
+                                                </div>
+                                                <lightning-button class="slds-m-top_small" style="margin-left: 10px;"
+                                                    variant="brand" type="submit" label="Save"
+                                                    onclick={handleSearchSave}>
+                                                </lightning-button>
+                                            </template>
+                    <template if:true={showError}>
+                                                <div class="slds-form-element" style="padding: 10px;">
+                                                    <b class="slds-text-color_error">
+                                                        Please give a name to your filters
+                                                    </b>
+                                                </div>
+                                                <lightning-button class="slds-m-top_small" style="margin-left: 10px;"
+                                                    variant="brand" type="submit" label="OK" onclick={handleOnClickOK}>
+                                                </lightning-button>
+                                            </template>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={handleClosePopup}>Close</button>
+                </footer>
+        </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+        <lightning-button class="slds-form-element slds-show slds-size_3-of-6" label="Save Search" style="display: inline-block;margin-bottom: 10px;color:#f58025" title="Non-primary action" onclick={handleOnClick}></lightning-button>
+        <lightning-button label="Delete Search" style="display: inline-block;text-align: right;margin-left: 27px;color:#f58025" title="Non-primary action" onclick={handleDeleteSearch}></lightning-button>
+
+    </div>
+    <footer class="slds-card__footer"></footer>
+    </article>
+
+    <lightning-button class="slds-form-element " label="Search" title="Non-primary action" onclick={handleClick}></lightning-button>
+    <lightning-button class="slds-form-element " label="Clear" title="Non-primary action" onclick={clearFilterData}></lightning-button>
+
+    <lightning-input name='filterKeyWord' class="slds-form-element slds-show" label="Keyword" value={filterKeyWord} placeholder="Keyword" onchange={handleChange} style="margin-bottom: 10px;"></lightning-input>
+    <article class="slds-card">
+        <div class="slds-card__header slds-grid lgc-bg-inverse">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title " style="margin: 8px 0px 10px 0px;color: white;display: inline-block;">
+                        <lightning-icon style="margin-right: 10px;" variant="inverse" size="x-small" icon-name="utility:home" alternative-text="Property" title="Property">
+                        </lightning-icon>
+                        <span>
+                                            Property Filters
+                                        </span>
+
+                    </h2>
+                    <lightning-button class="slds-form-element slds-show" label={propertyFilterLabel} title="Non-primary action" onclick={handlePropertyFilters} style="margin-bottom: 10px; float: right;">
+                    </lightning-button>
+
+                </div>
+            </header>
+        </div>
+        <div class="slds-card__body slds-card__body_inner">
+
+            <!--<lightning-input name='streetName' class="slds-form-element slds-show" label="Address" placeholder="Street" onchange={handleChange}></lightning-input>-->
+            <template if:false={Setps}>
+                                <div class="slds-text-title_bold">Market:</div>
+                                <span>{marketLabel}</span>
+                                <br />
+                                <div class="slds-text-title_bold">City:</div>
+                                <span>{cityLabel}</span>
+                                <br />
+                                <div class="slds-text-title_bold">Neighborhood:</div>
+                                <span>{neighbourhoodLabel}</span>
+                                <br />
+                                <div class="slds-text-title_bold">Zip:</div>
+                                <span style="display: block;margin-bottom: 10px;">{zipLabel}</span>
+
+                            </template>
+            <template if:true={Setps}>
+                                <lightning-dual-listbox name='MARKET' options={MarketOptions} label="Market"
+                                    class="slds-form-element slds-show slds-size_6-of-6" style="display: inline-block;"
+                                    placeholder="MARKET" size="3" title="MARKET" disable-reordering
+                                    value={MarketSelectedOptionsValue} onchange={handleMultiSelectChange}>
+                                </lightning-dual-listbox>
+
+                                <lightning-dual-listbox name='city1' options={CityOptions} value={cityAddress1}
+                                    label="City" class="slds-form-element slds-show" disable-reordering size="3"
+                                    placeholder="City" onchange={handleMultiSelectChange}>
+                                </lightning-dual-listbox>
+
+                                <lightning-dual-listbox name='NEIGHBORHOOD' options={NeighborhoodOptions}
+                                    value={NeighborhoodSelectedOptionsValue} label="Neighborhood"
+                                    class="slds-form-element slds-show slds-size_6-of-6" style="display: inline-block;"
+                                    title="NEIGHBORHOOD" disable-reordering size="3" placeholder="NEIGHBORHOOD"
+                                    onchange={handleMultiSelectChange}>
+                                </lightning-dual-listbox>
+
+
+                                <!--<lightning-input name='state' variant="label-hidden" class="slds-form-element slds-show" placeholder="State" onchange={handleChange}></lightning-input>-->
+                                <lightning-dual-listbox name='zipCode' options={ZipOptions} value={zipAddress}
+                                    label="Zip" class="slds-form-element slds-show" disable-reordering size="3"
+                                    placeholder="Zip Code" onchange={handleMultiSelectChange}
+                                    style="margin-bottom: 10px;">
+                                </lightning-dual-listbox>
+                            </template>
+            <lightning-checkbox-group name="Checkbox Group" options={Checkboxoptions2} value={value} onchange={handleChangeCheckbox2}></lightning-checkbox-group>
+            <lightning-input name='numberOfUnit' variant="label-hidden" value={numberOfUnit} class="slds-form-element slds-show slds-size_3-of-6" style="display: inline-block;" placeholder="# Of Unit From" title="# Of Unit From" onchange={handleChange}>
+            </lightning-input>
+            <lightning-input name='numberOfUnitTo' variant="label-hidden" value={numberOfUnitTo} class="slds-form-element slds-show slds-size_3-of-6" style="display: inline-block;" placeholder="# Of Unit To" title="# Of Unit To" onchange={handleChange}>
+            </lightning-input>
+            <lightning-input name='yearBuilt' variant="label-hidden" value={yearBuilt} class="slds-form-element slds-show slds-size_3-of-6" style="display: inline-block;" placeholder="Year BUILT From" title="Year BUILT From" onchange={handleChange}>
+            </lightning-input>
+            <lightning-input name='yearBuiltTo' variant="label-hidden" value={yearBuiltTo} class="slds-form-element slds-show slds-size_3-of-6" style="display: inline-block;" placeholder="Year BUILT To" title="Year BUILT To" onchange={handleChange}>
+            </lightning-input>
+            <lightning-input name='buildingSF' variant="label-hidden" value={buildingSF} class="slds-form-element slds-show slds-size_3-of-6" style="display: inline-block;" placeholder="BUILDING RSF From" title="BUILDING RSF From" onchange={handleChange}>
+            </lightning-input>
+            <lightning-input name='buildingSFTo' variant="label-hidden" value={buildingSFTo} class="slds-form-element slds-show slds-size_3-of-6" style="display: inline-block;" placeholder="BUILDING RSF To" title="BUILDING RSF To" onchange={handleChange}>
+            </lightning-input>
+            <div class="slds-grid">
+                <div class="slds-col slds-size_12-of-12">
+                    <div class="slds-grid">
+                        <div class="slds-col slds-size_9-of-12">
+                            <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right" style="position: inherit;">
+                                <input disabled=disabled type="text" class="slds-input" data-pickername="DateAcquired" onfocus={showMyDatePicker} value={DateAcquiredStr} placeholder="Date Acquired" />
+                                <c-date-picker name="DateAcquired" from-date-str={DateAcquired} to-date-str={DateAcquiredTo} ondateselection={DateAcquiredSelected} onclose={hiedeDateAcquired}></c-date-picker>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_3-of-12">
+                            <lightning-button-icon class="slds-button slds-button_icon slds-input__icon slds-input__icon_right" icon-name="utility:event" variant="base" alternative-text="Select" title="Select a date" data-pickername="DateAcquired" onclick={showMyDatePicker}></lightning-button-icon>
+                            <template if:true={DateAcquireSelected}>
+                                <lightning-button-icon class="slds-button slds-button_icon slds-input__icon slds-input__icon_right" icon-name="utility:close" variant="base" alternative-text="Clear" title="Clear a date" data-pickername="DateAcquired" onclick={deleteDateAcquiredValues}></lightning-button-icon>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--<div class="slds-form__item slds-p-horizontal_none" role="listitem">
+                <div class="slds-form-element slds-is-editing slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open" style="width: 100%;">
+                    <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right" style="position: inherit;">
+                        <input type="text" class="slds-input" data-pickername="DateAcquired" onfocus={showMyDatePicker} value={DateAcquiredStr} placeholder="Date Acquired" />
+                        <button class="slds-button slds-button_icon slds-input__icon slds-input__icon_right" title="Select a date">
+                            <lightning-icon icon-name="utility:event" size="x-small" alternative-text="Date" title="Date"></lightning-icon>
+                        </button>
+                        <c-date-picker name="DateAcquired" from-date-str={DateAcquired} to-date-str={DateAcquiredTo} ondateselection={DateAcquiredSelected} onclose={hiedeDateAcquired}></c-date-picker>
+
+                    </div>
+                </div>
+            </div>
+            <lightning-input type="date" name='DateAcquired' value={DateAcquired} variant="label-hidden" class="slds-form-element slds-show slds-size_3-of-6" style="display: inline-block;" placeholder="Date Acquired" onchange={handleChange}></lightning-input>
+            <lightning-input type="date" name='DateAcquiredTo' value={DateAcquiredTo} variant="label-hidden" class="slds-form-element slds-show slds-size_3-of-6" style="display: inline-block;" placeholder="Date Acquired To" onchange={handleChange}>
+            </lightning-input>
+            <lightning-input name='zoningf' variant="label-hidden" value={zoningf} class="slds-form-element slds-show" placeholder="Zoning" onchange={handleChange}>
+                    </lightning-input>-->
+
+
+        </div>
+        <footer class="slds-card__footer"></footer>
+    </article>
+    <article class="slds-card" style="margin-bottom: 10px;">
+        <div class="slds-card__header slds-grid lgc-bg-inverse">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title" style="margin: 2px 0px 10px 0px;color: white;display: inline-block;">
+                        <lightning-icon style="margin-right: 10px;" variant="inverse" size="x-small" icon-name="utility:resource_capacity" alternative-text="Owner" title="Owner">
+                        </lightning-icon>
+                        <span>Owner Filters</span>
+
+                    </h2>
+                    <lightning-button class="slds-form-element slds-show" label={ownerFilterLabel} title="Non-primary action" onclick={handleOwnerFiltersSHowHide} style="margin-bottom: 10px; float: right;">
+                    </lightning-button>
+                </div>
+            </header>
+        </div>
+        <template if:true={isSHowOwnerFilter}>
+                            <div class="slds-card__body slds-card__body_inner">
+                                <!--<lightning-combobox name='status' variant="label-hidden" value={status} placeholder="Status" options={options} onchange={handleChange}></lightning-combobox>
+                        <!-<lightning-input name='status' class="slds-form-element slds-show" placeholder="Status" onchange={handleChange}></lightning-input>-->
+                                <lightning-input name='numberOfProperties' variant="label-hidden"
+                                    value={numberOfProperties} class="slds-form-element slds-show slds-size_3-of-6"
+                                    style="display: inline-block;" placeholder="# Of Properties Owned From"
+                                    onchange={handleChange}></lightning-input>
+                                <lightning-input name='numberOfPropertiesTo' variant="label-hidden"
+                                    value={numberOfPropertiesTo} class="slds-form-element slds-show slds-size_3-of-6"
+                                    style="display: inline-block;" placeholder="# Of Properties Owned To"
+                                    onchange={handleChange}></lightning-input>
+                                <!--<lightning-input name='numberOfMonthsOwned' variant="label-hidden" class="slds-form-element slds-show" placeholder="# Of Months Owned" onchange={handleChange}></lightning-input>
+                                -->
+                                <lightning-combobox name='gbd' label="GBD Run" value={gbdChexbox}
+                                    placeholder="GBD" options={GBDCheckboxoptions} onchange={handleGBDCheckBox}>
+                                </lightning-combobox>
+                                <!--<lightning-combobox name='Likely' label="Likely to Sell" value={likelyChexbox}
+                                    placeholder="Likely" options={LikelyCheckboxoptions} onchange={handleLikelyCheckbox}>
+                                </lightning-combobox>-->  
+                                <lightning-checkbox-group name="CheckboxGroup1" options={Checkboxoptions3} value={value}
+                                onchange={handleChangeCheckbox3}></lightning-checkbox-group>
+                                <lightning-checkbox-group name="Checkbox Group" options={Checkboxoptions} value={value}
+                                    onchange={handleChangeCheckbox}></lightning-checkbox-group>
+                                <lightning-combobox name='Language' variant="label-hidden" value={language}
+                                    placeholder="Language" options={Checkboxoptions1} onchange={handleChangeCheckbox1}>
+                                </lightning-combobox>
+                                <!--<lightning-checkbox-group name="Checkbox Group" options={Checkboxoptions1} value={value} onchange={handleChangeCheckbox1}></lightning-checkbox-group>-->
+
+
+                                <lightning-dual-listbox name='Potential Motivation to Sell'
+                                    options={PotentialMotivationtoSellValue}
+                                    value={PotentialMotivationtoSellSelectedValue} label="Potential Motivation to Sell"
+                                    class="slds-form-element slds-show slds-size_6-of-6" style="display: inline-block;"
+                                    title="Potential Motivation to Sell" disable-reordering size="3"
+                                    placeholder="Potential Motivation to Sell" onchange={handleLeadSortChange}>
+                                </lightning-dual-listbox>
+                                <lightning-dual-listbox name='Looking for' options={LookingforValue}
+                                    value={LookingforSelectedValue} label="Looking for"
+                                    class="slds-form-element slds-show slds-size_6-of-6" style="display: inline-block;"
+                                    title="Looking for" disable-reordering size="3" placeholder="Looking for"
+                                    onchange={handleLeadSortChange}>
+                                </lightning-dual-listbox>
+                                <lightning-dual-listbox name='Buyer Location' options={BuyerLocationValue}
+                                    value={BuyerLocationSelectedValue} label="Buyer Location"
+                                    class="slds-form-element slds-show slds-size_6-of-6" style="display: inline-block;"
+                                    title="Buyer Location" disable-reordering size="3" placeholder="Buyer Location"
+                                    onchange={handleLeadSortChange}>
+                                </lightning-dual-listbox>
+
+                            </div>
+                        </template>
+
+        <footer class="slds-card__footer"></footer>
+    </article>
+    <lightning-button class="slds-form-element slds-show" label="Search" title="Non-primary action" onclick={handleClick}></lightning-button>
+
+    </div>
+    <div class="slds-col slds-size_9-of-12 tableDiv">
+
+        <div class="slds-box" style="border: none;">
+            <lightning-button-icon icon-name="utility:picklist_type" size="medium" style="padding-right: 38%;" class="" variant="bare" onclick={showHideFilter} alternative-text="Expand"></lightning-button-icon>
+            <!--<lightning-button-icon icon-name="utility:picklist_type" size="medium" class="" variant="bare"
+                            onclick={showHideRightPanel} alternative-text="Expand"></lightning-button-icon>-->
+            <!--<lightning-record-edit-form record-id={selectedrecord} object-api-name="Log_A_Call__c">
+                    <div class="slds-col slds-size_10-of-12" style='display:inline;padding-left: 10px;'>
+                        Projected Income
+                        <br></br>
+                        <b><lightning-output-field variant="label-hidden" class="formElementInline" field-name="Projected_Income__c">
+                        </lightning-output-field></b>
+                    </div>
+                </lightning-record-edit-form>-->
+            <b>Projected Income</b> : ${selectedrecord}
+            <lightning-button-icon icon-name="utility:refresh" style="float: right; margin-left: 10px;" size="medium" class="" variant="bare" onclick={handleClick} alternative-text="Refresh">
+            </lightning-button-icon>
+            <lightning-button label="GBD  All" title="GBD All" style="float: right; margin-left:5px; margin-top: -7px;" onclick={getAllGBD} variant="brand"></lightning-button>
+            <template if:true={isProfileAgent}>
+                            <lightning-button icon-name="utility:download" label="Download as CSV"
+                                title="Download CSV File" style="float: right; margin-left:5px; margin-top: -7px;"
+                                onclick={downloadCSVFile} variant="brand"></lightning-button>
+                        </template>
+
+        </div>
+
+        <!--<template if:true={showDataTable}>-->
+        <div style="height: 956px;">
+            <template if:true={showDataTable}>
+                            <c-salesforce-codex-data-table key-field="id" data={properties}
+                                onrowaction={handleRowAction} hide-checkbox-column="true" columns={columns}
+                                enable-infinite-loading={loadMoreStatus} default-sort-direction={defaultSortDirection}
+                                sorted-direction={sortDirection} sorted-by={sortedBy} onsort={onHandleSort}
+                                onloadmore={onLoadMoreHandler}>
+                            </c-salesforce-codex-data-table>
+                            <!--<lightning-datatable key-field="ID" data={properties} columns={columns}
+                                onrowaction={handleRowAction} hide-checkbox-column="true"
+                                enable-infinite-loading={loadMoreStatus} default-sort-direction={defaultSortDirection}
+                                sorted-direction={sortDirection} sorted-by={sortedBy} onsort={onHandleSort}
+                                onloadmore={onLoadMoreHandler}>
+
+                            </lightning-datatable>--><template if:true={showDataTable}>
+
+                            </template>
+            <div class="slds-grid slds-gutters" style="padding-top: 30px;">
+                <div class="slds-col slds-size_3-of-12">
+
+                </div>
+                <div class="slds-col slds-size_6-of-12">
+                    <c-paginator page-number={displayPageNo} page-size="100" total-item-count={totalRecords} onprevious={previousPage} onnext={nextPage}>
+                    </c-paginator>
+
+                </div>
+                <div class="slds-col slds-size_3-of-12">
+
+                </div>
+            </div>
+
+            <!--<div class="slds-float--right">
+                                    <span>Page Number {offset}</span>
+                                        <lightning-button class="slds-form-element " label="Previous" title="Non-primary action" onclick={handleClickPre}></lightning-button>
+                                        <lightning-button class="slds-form-element " label="Next" title="Non-primary action" onclick={handleClickNext}></lightning-button>
+                                </div>-->
+            </template>
+            <template if:false={showData1}>
+                            <div class="slds-float--right" style="background-color: #ffffff;padding-right: 15px;">
+                                <div style="height: 50px;padding-top: 30px;">
+                                    <lightning-button label="Previous" onclick={previousPage}></lightning-button>
+                                </div>
+                            </div>
+                        </template>
+            <!--<section class="slds-clearfix" style="padding-top: 10px;">
+            <div style="background-color: #ffffff;">
+                <div style="height: 50px;padding-top: 30px;text-align: center;">
+                    <lightning-button-group>
+                        <template if:true={isPreviousShow}>
+                            <lightning-button label="Previous" onclick={previousPage}></lightning-button>
+                        </template>
+                        <template if:true={showDataTable}>
+                        <lightning-button variant="brand" label={displayPageNo}></lightning-button>
+                        <lightning-button label="Next" onclick={nextPage}></lightning-button>
+                    </template>
+                    </lightning-button-group>
+                </div>
+            </div>
+            <!-<div class="slds-float--right">
+            <span>Page Number {offset}</span>
+            <lightning-button class="slds-form-element " label="Previous" title="Non-primary action" onclick={handleClickPre}></lightning-button>
+            <lightning-button class="slds-form-element " label="Next" title="Non-primary action" onclick={handleClickNext}></lightning-button>
+            </div>->
+        </section>-->
+            <div class="demo-only demo--inverse slds-hidden searcDataTable" style="height:6rem">
+                <div role="status" class="slds-spinner slds-spinner_medium slds-spinner_brand">
+                    <span class="slds-assistive-text">Loading</span>
+                    <div class="slds-spinner__dot-a"></div>
+                    <div class="slds-spinner__dot-b"></div>
+                </div>
+            </div>
+            <!--</template>-->
+
+        </div>
+        <!--</template>-->
+
+        <template if:true={showRecData}>
+                        <lightning-record-view-form record-id={selectRecID} object-api-name="Property__c">
+                            <div class="slds-grid slds-m-top_small">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-output-field field-name="Name">
+                                    </lightning-output-field>
+
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-output-field field-name="Title_Street__c">
+                                    </lightning-output-field>
+                                </div>
+                            </div>
+                        </lightning-record-view-form>
+                    </template>
+        <!-- Owner Manager popup -->
+        <template if:true={openmodelv}>
+                        <div class="demo-only" style="height: 640px;">
+                            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                                aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                                <div class="slds-modal__container" style="max-width: 80%; width: 60%;">
+                                    <header class="slds-modal__header">
+                                        <button
+                                            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                                            title="Close" onclick={closeModal}>
+                                            <lightning-icon icon-name="utility:close" size="medium">
+                                            </lightning-icon>
+                                            <span class="slds-assistive-text">Close</span>
+                                        </button>
+                                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">
+                                            {selectedPropertyName}
+                                            <!--Owner Phones Manager-->
+                                        </h2>
+                                    </header>
+                                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                                        <c-property-owner-manager selectedpropertyid={selectedOwnerID}>
+                                        </c-property-owner-manager>
+
+                                    </div>
+                                    <footer class="slds-modal__footer">
+                                        <lightning-button label="Close" variant="neutral" onclick={closeModal}>
+                                        </lightning-button>&nbsp;&nbsp;&nbsp;&nbsp;
+                                        <!--<lightning-button label="Save" variant="brand" onclick={saveMethod}></lightning-button>-->
+                                    </footer>
+                                </div>
+                            </section>
+                            <div class="slds-backdrop slds-backdrop_open"></div>
+                        </div>
+                    </template>
+        <!-- Owner Manager End-->
+        <!-- Owner Properties popup -->
+        <template if:true={openpropertymodelv}>
+                        <div class="demo-only" style="height: 640px;">
+                            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                                aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                                <div class="slds-modal__container">
+                                    <header class="slds-modal__header">
+                                        <button
+                                            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                                            title="Close" onclick={closePropertyModal}>
+                                            <lightning-icon icon-name="utility:close" size="medium">
+                                            </lightning-icon>
+                                            <span class="slds-assistive-text">Close</span>
+                                        </button>
+                                        <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">
+                                            {selectedOwnerName} Properties</h2>
+                                    </header>
+                                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                                        <lightning-card title="Properties" icon-name="standard:home">
+                                            <!--<lightning-button label="New" onclick={openNewNote} slot="actions"></lightning-button>-->
+
+                                            <div class="slds-p-horizontal_small"
+                                                style="height: auto;min-height: 200px;">
+
+                                                <lightning-datatable key-field="ID" data={ownerProperties}
+                                                    columns={propertyColumns} onrowaction={handlePropertyRowAction}
+                                                    hide-checkbox-column="true">
+                                                </lightning-datatable>
+                                            </div>
+
+                                        </lightning-card>
+
+
+                                    </div>
+                                    <footer class="slds-modal__footer">
+                                        <lightning-button label="Close" variant="neutral" onclick={closePropertyModal}>
+                                        </lightning-button>&nbsp;&nbsp;&nbsp;&nbsp;
+                                        <!--<lightning-button label="Save" variant="brand" onclick={saveMethod}></lightning-button>-->
+                                    </footer>
+                                </div>
+                            </section>
+                            <div class="slds-backdrop slds-backdrop_open"></div>
+                        </div>
+                    </template>
+        <!-- Owner Properties popup End-->
+        <!-- Call popup -->
+        <template if:true={opencallmodelv}>
+                        <div class="demo-only" style="height: 640px;">
+                            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                                aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                                <div class="slds-modal__container" style="max-width: 80%; width: 60%;">
+                                    <header class="slds-modal__header">
+                                        <button
+                                            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                                            title="Close" onclick={closeCallModal}>
+                                            <lightning-icon icon-name="utility:close" size="medium">
+                                            </lightning-icon>
+                                            <span class="slds-assistive-text">Close</span>
+                                        </button>
+                                        <h2 id="modal-heading-03" class="slds-text-heading_medium slds-hyphenate">
+                                            {selectedOwnerName} Call Logs</h2>
+                                    </header>
+
+                                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-5">
+                                        <c-logacallowners selectedpropertyid={selectedOwnerID}
+                                            onprogressvaluechange={hanldeProgressValueChange}>
+                                        </c-logacallowners>
+
+                                    </div>
+
+                                    <footer class="slds-modal__footer">
+                                        <lightning-button label="Close" variant="neutral" onclick={closeCallModal}>
+                                        </lightning-button>&nbsp;&nbsp;&nbsp;&nbsp;
+                                        <!--<lightning-button label="Save" variant="brand" onclick={saveMethod}></lightning-button>-->
+                                    </footer>
+                                </div>
+                            </section>
+                            <div class="slds-backdrop slds-backdrop_open"></div>
+                        </div>
+                    </template>
+        <!-- Call popup End-->
+        <template if:true={openmodelv1}>
+                        <div class="demo-only" style="height: 640px;">
+                            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                                aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                                <div class="slds-modal__container">
+                                    <header class="slds-modal__header">
+                                        <button
+                                            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                                            title="Close" onclick={closeModal}>
+                                            <lightning-icon icon-name="utility:close" size="medium">
+                                            </lightning-icon>
+                                            <span class="slds-assistive-text">Close</span>
+                                        </button>
+                                        <h2 id="modal-heading-04" class="slds-text-heading_medium slds-hyphenate">
+                                            Save Searches
+                                        </h2>
+                                    </header>
+                                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-4">
+                                        <c-deletesearch onsavevaluedelete={handlesavevaluedelete}>
+                                        </c-deletesearch>
+
+                                    </div>
+                                    <footer class="slds-modal__footer">
+                                        <lightning-button label="Close" variant="neutral" onclick={closeModal}>
+                                        </lightning-button>&nbsp;&nbsp;&nbsp;&nbsp;
+                                        <!--<lightning-button label="Save" variant="brand" onclick={saveMethod}></lightning-button>-->
+                                    </footer>
+                                </div>
+                            </section>
+                            <div class="slds-backdrop slds-backdrop_open"></div>
+                        </div>
+                    </template>
+
+    </div>
+
+    <div class=" rightDiv slds-col slds-p-horizontal_small slds-m-top_small slds-size_5-of-12 slds-hide" style="max-height: 956px;overflow-y: scroll;">
+
+        <div class="slds-grid slds-gutters" style="margin-bottom: 5px;margin-top: 1px ">
+            <div class="slds-col slds-size_6-of-12 ">
+                <template if:false={isIndexZero}>
+                                <div style="margin-bottom: 5px;display: inline-block;margin-top: 1px ">
+                                    <lightning-button class="slds-form-element slds-show " variant='brand'
+                                        label='PREVIOUS' title="Non-primary action " onclick={handlePerviousSide}>
+                                    </lightning-button>
+                                </div>
+                            </template>
+            </div>
+            <div class="slds-col slds-size_6-of-12 ">
+                <template if:false={isLastIndex}>
+                                <div style="margin-bottom: 10px;float:right ">
+                                    <lightning-button class="slds-form-element slds-show " variant='brand' label='NEXT'
+                                        title="Non-primary action " onclick={handleNextSide}>
+                                    </lightning-button>
+                                </div>
+                            </template>
+            </div>
+        </div>
+
+
+
+
+        <c-owner-details selectedpropertyid={selectedOwnerID} ontableupdate={tableupdatefromchile}>
+
+        </c-owner-details>
+    </div>
+
+
+    </div>
+
+</lightning-record-view-form>
+
+</div>
+</template>

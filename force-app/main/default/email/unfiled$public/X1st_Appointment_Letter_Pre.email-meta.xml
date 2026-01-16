@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>false</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>1st Appointment Letter - Pre</name>
+    <style>none</style>
+    <subject>1st Appointment Letter -PRE</subject>
+    <textOnly>(Date)
+
+
+
+
+(Address Name)
+(Address)
+(City, State ZIP)
+
+
+
+Dear (Mailing Name),
+
+
+It was a pleasure speaking with you today.
+
+We’re looking forward our meeting scheduled on {!Meeting_Event__c.Start_Date__c} at (meeting time) to learn more about your property and investment goals.
+
+If you have any questions, or if I can be of any assistance in the meantime, I am always available via email or my numbers below.
+
+
+Sincerely,
+
+
+
+
+{Signature}  {Signature}
+{First Name} {Last Name}  {First Name} {Last Name}
+{BIG Title}  {BIG Title}
+{MM Email}  {MM Email}
+Direct: {Office Phone} Cell: {Cell Phone}  Direct: {Office Phone} Cell: {Cell Phone}
+{License}  {License}</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

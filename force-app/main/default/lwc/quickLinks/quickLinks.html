@@ -1,0 +1,121 @@
+<template>
+    <lightning-card title="Quick Links" icon-name="standard:contact">
+        <div class="slds-grid  slds-wrap">
+            <div class="slds-p-left_small slds-size_1-of-4">
+                <lightning-icon size="x-small" icon-name="custom:custom102" title="custom11"></lightning-icon> 
+                <button class="slds-button slds-button_base slds-p-left_x-small" onclick={handleMarketAnalysis}>{linkProposalSummary}</button>
+            </div>
+            <template if:true={isProposal}>
+                <div class="slds-p-left_small slds-size_1-of-4">
+                    <lightning-icon size="x-small" icon-name="custom:custom18" title="custom11"></lightning-icon> 
+                    <button class="slds-button slds-button_base slds-p-left_x-small" onclick={handleStatements}>Statements</button> 
+                </div>
+                <div class="slds-p-left_small slds-size_1-of-4">
+                    <lightning-icon size="x-small" icon-name="custom:custom55" title="custom11"></lightning-icon> 
+                    <button class="slds-button slds-button_base slds-p-left_x-small" onclick={handleDueDiligence}>Due Diligence</button>
+                </div>
+            </template>
+            <div class="slds-p-left_small slds-size_1-of-4">
+                <lightning-icon size="x-small" icon-name="custom:custom22" title="custom11"></lightning-icon> 
+                <button class="slds-button slds-button_base slds-p-left_x-small" onclick={handlePhone} >Phone</button>
+            </div>
+            <div class="slds-p-left_small slds-size_1-of-4">
+                <lightning-icon size="x-small" icon-name="custom:custom63" title="custom11"></lightning-icon> 
+                <button class="slds-button slds-button_base slds-p-left_x-small" onclick={handleRelatedList} >Related List</button>
+            </div>
+            <div class="slds-p-left_small slds-size_1-of-4">
+                <lightning-icon size="x-small" icon-name="custom:custom29" title="custom11"></lightning-icon> 
+                <button class="slds-button slds-button_base slds-p-left_x-small"  onclick={handleCall}>Call</button>
+            </div>
+            <div class="slds-p-left_small slds-size_1-of-4">
+                <lightning-icon size="x-small" icon-name="custom:custom42" title="custom11"></lightning-icon> 
+                <button class="slds-button slds-button_base slds-p-left_x-small" onclick={handleCall}>Letters</button> 
+            </div>
+            <div class="slds-p-left_small slds-size_1-of-4">
+                <lightning-icon size="x-small" icon-name="custom:custom105" title="custom11"></lightning-icon> 
+                <button class="slds-button slds-button_base slds-p-left_x-small" onclick={handleCall}>Email</button>
+            </div>
+            <div class="slds-p-left_small slds-size_1-of-4">
+                <lightning-icon size="x-small" icon-name="custom:custom24" title="custom11"></lightning-icon> 
+                <button class="slds-button slds-button_base slds-p-left_x-small" onclick={handleDeletedCalls} >Deleted Calls</button>
+            </div>
+            <template if:true={isProposal}>
+                <div class="slds-p-left_small slds-size_1-of-4">
+                    <lightning-icon size="x-small" icon-name="custom:custom83" title="custom11"></lightning-icon> 
+                    <button class="slds-button slds-button_base slds-p-left_x-small" onclick={handleAnalysisHistory}>Analysis History</button> 
+                </div>
+            </template> 
+        </div>
+        <!-- <div class="slds-grid">
+            <div class="slds-p-left_small slds-size_1-of-4">
+                <lightning-icon size="x-small" icon-name="custom:custom29" title="custom11"></lightning-icon> 
+                <button class="slds-button slds-button_base slds-p-left_x-small"  onclick={handleCall}>Call</button>
+            </div>
+            <div class="slds-size_1-of-4">
+                <lightning-icon size="x-small" icon-name="custom:custom42" title="custom11"></lightning-icon> 
+                <button class="slds-button slds-button_base slds-p-left_x-small" onclick={handleCall}>Letters</button> 
+            </div>
+            <div class="slds-size_1-of-4">
+                <lightning-icon size="x-small" icon-name="custom:custom105" title="custom11"></lightning-icon> 
+                <button class="slds-button slds-button_base slds-p-left_x-small" onclick={handleCall}>Email</button>
+            </div>
+            <div class="slds-size_1-of-4">
+                <lightning-icon size="x-small" icon-name="custom:custom83" title="custom11"></lightning-icon> 
+                <button class="slds-button slds-button_base slds-p-left_x-small" onclick={handleAnalysisHistory}>Analysis History</button> 
+              </div>
+          </div> -->
+    </lightning-card>
+
+    <template if:true={isFirstMeetingCalled}>
+        <div class="slds-m-top_small">
+            <c-first-meeting-detail></c-first-meeting-detail>
+        </div>
+    </template>
+
+    <template if:true={showCancelProposal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large"
+            aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+            <div class="slds-modal__container" style="width:1px">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse "
+                        onclick={handleClosePopup} title="Close">
+                        <lightning-icon icon-name="utility:close" variant="inverse" size="small"
+                            alternative-text="Close" title="Close">
+                        </lightning-icon>
+                    </button>
+                    <h2 id="modal-heading-05" class="slds-modal__title slds-hyphenate">Cancel/Hold Proposal</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-6">
+                    <template if:false={showError}>
+                        <div class="slds-form-element" style="padding: 10px;text-align: center;">
+                            <label class="slds-form-element__label,slds-text-color_error" for="text-input-id-1">
+                                <b class="slds-text-color_error">
+                                    Do you want to cancel/Hold a proposal?
+                                </b></label>
+                        </div>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer" style="text-align: center;">
+                    <lightning-button class="slds-m-top_small" style="margin-right: 5px;" variant="brand" type="submit"
+                        label="Hold" onclick={handleCancelFMeeting}>
+                    </lightning-button>
+                    <button class="slds-button slds-button_neutral" onclick={handleCancelProposal}>Cancel</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <template if:true={isLogACall}>
+        <c-logacallform onhidelogacall={hidePopup}></c-logacallform>
+    </template>
+    <template if:true={isSendLetter}>
+        <c-logacallform onhideletter={hideLetterPopup}></c-logacallform>
+    </template>
+
+    <template if:true={isRescheduleCompo}> 
+        <div class="slds-m-top_small" >
+            <c-reschedule-proposal></c-reschedule-proposal>
+        </div>
+    </template>
+</template>

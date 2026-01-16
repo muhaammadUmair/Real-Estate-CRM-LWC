@@ -1,0 +1,447 @@
+<aura:component controller="PipelinePropertyController" implements="flexipage:availableForAllPageTypes,force:hasRecordId,force:hasSObjectName,forceCommunity:availableForAllPageTypes" access="global">
+    <aura:attribute name="calendlyName" type="String" default="davidokeefe" />
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="recordIds" type="Id" default="" />
+    <aura:attribute name="recordTypeId" type="Id" default="" />
+    <aura:attribute name="pipelineStage" type="String" />
+    <aura:attribute name="propertyId" type="Id" />
+    <aura:attribute name="propertiesAddCheck" type="Boolean" />
+    <aura:attribute name="propertiesidsList" type="List" access="global" />
+    <aura:attribute name="propertiesDetaill" type="List" access="global" />
+    <aura:attribute name="unitList" type="List" access="global" />
+    <aura:attribute name="rentList" type="List" access="global" />
+    <aura:attribute name="OtherIncome" type="List" access="global" />
+    <aura:attribute name="OtherExpense" type="List" access="global" />
+    <aura:attribute name="isBackfromMeetingDetails" type="Boolean" default="false" />
+    <aura:attribute name="ownerId" type="Id" />
+    <aura:attribute name="oownerAddress" type="String" default="" />
+    <aura:attribute name="oownerFirstName" type="String" default="" />
+    <aura:attribute name="oownerLastName" type="String" default="" />
+    <aura:attribute name="isProperty" type="Boolean" default='false' />
+    <aura:attribute name="step" access="global" type="String" default="MeetingDetails" />
+    <aura:attribute name="submitAll" access="global" type="boolean" default='false' />
+    <aura:attribute name="directorid" access="global" type="String" default="Steve Bogoyevac" />
+    <aura:attribute name="childStep" access="global" type="String" default="" />
+    <aura:attribute name="rentStep" access="global" type="String" default="" />
+    <aura:attribute name="meetingNotes" access="global" type="String" default="" />
+    <aura:attribute name="startDates" access="global" type="DateTime" default="" />
+    <aura:attribute name="endDates" access="global" type="DateTime" default="" />
+    <aura:attribute name="endTime" access="global" type="DateTime" default="" />
+    <aura:attribute name="meetingType" access="global" type="String" default="" />
+    <aura:attribute name="meetingProbability" access="global" type="String" default="" />
+    <aura:attribute name="meetingStatus" access="global" type="String" default="" />
+    <aura:attribute name="meetingLocation" access="global" type="String" default="" />
+    <aura:attribute name="meetingAddress" access="global" type="String" default="" />
+    <aura:attribute name="meetingStreet" access="global" type="String" default="" />
+    <aura:attribute name="meetingCity" access="global" type="String" default="" />
+    <aura:attribute name="meetingCountry" access="global" type="String" default="" />
+    <aura:attribute name="meetingProvince" access="global" type="String" default="" />
+    <aura:attribute name="meetingZip" access="global" type="String" default="" />
+    <aura:attribute name="phone" access="global" type="String" />
+    <aura:attribute name="check" type="Boolean" default='true' />
+    <aura:attribute name="showPhone" type="Boolean" default='false' />
+    <aura:attribute name="showAddress" type="Boolean" default='false' />
+    <aura:attribute name="showWeb" type="Boolean" default='true' />
+    
+    <aura:attribute name="letteremailBody" type="string" access="global" />
+
+    <aura:handler name="change" value="{!v.submitAll}" action="{! c.submitInfo}" />
+    <aura:handler event="force:refreshView" action="{!c.doInit}" />
+    <aura:attribute name="lastEventID" type="Integer" access="global" />
+    <!--letter variables-->
+    <aura:attribute name="templates" type="List" access="global" />
+    <aura:attribute name="selectedtemplates" type="string" access="global" />
+    <aura:attribute name="letterProID" type="Id" access="global" />
+    <aura:attribute name="letterOwnerID" type="Id" access="global" />
+    <aura:attribute name="letterDirector" type="Id" access="global" />
+    <aura:attribute name="proname" type="string" access="global" />
+    <aura:attribute name="ownerName" type="string" access="global" />
+    <aura:attribute name="ownerFirstName" type="string" access="global" />
+    <aura:attribute name="ownerAddress" type="string" access="global" />
+    <aura:attribute name="ownerCity" type="string" access="global" />
+    <aura:attribute name="ownerState" type="string" access="global" />
+    <aura:attribute name="ownerZip" type="string" access="global" />
+    <aura:attribute name="emailBody" type="string" access="global" />
+    <aura:attribute name="emailHTMLBody" type="string" access="global" />
+    <aura:attribute name="LetterSendDate" type="string" access="global" />
+    <aura:attribute name="sendDateLetter" type="string" access="global" />
+    <aura:attribute name="userFirstName" type="string" access="global" />
+    <aura:attribute name="userLastName" type="string" access="global" />
+    <aura:attribute name="userMobilePhone" type="string" access="global" />
+    <aura:attribute name="userPhone" type="string" access="global" />
+    <aura:attribute name="userEmail" type="string" access="global" />
+    <aura:attribute name="userBigTitle" type="string" access="global" />
+    <aura:attribute name="userLICENSE" type="string" access="global" />
+    <aura:attribute name="userSignatureimg" type="string" access="global" />
+    <aura:attribute name="userSignature" type="string" access="global" />
+    <aura:attribute name="curreentuserfirstname" type="string" access="global" />
+    <aura:attribute name="curreentuserlastname" type="string" access="global" />
+    <aura:attribute name="curreentuserMobilePhone" type="string" access="global" />
+    <aura:attribute name="curreentuserphone" type="string" access="global" />
+    <aura:attribute name="curreentuseremail" type="string" access="global" />
+    <aura:attribute name="curreentuserLICENSE" type="string" access="global" />
+    <aura:attribute name="curreentuserBigTitle" type="string" access="global" />
+    <aura:attribute name="curreentuserSignatureimg" type="string" access="global" />
+    <aura:attribute name="curreentuserSignature" type="string" access="global" />
+    <aura:attribute name="str1" type="string" access="global" />
+    <aura:attribute name="userId" type="string" access="global" />
+    <aura:attribute name="letterStep" type="String" access="global" />
+    <aura:attribute name="addOns" type="List" access="global" />
+    <aura:attribute name="showPipeline" type="boolean" default="false" access="global" />
+    <aura:attribute name="isReschedule" type="boolean" access="global" />
+    <aura:registerevent name="componentEventFired" type="c:dragDropEvent"></aura:registerevent>
+    <!--end-->
+
+    <aura:attribute name="properties" type="List" />
+    <aura:attribute name="deleteproperties" type="List" />
+    <aura:attribute name="deleteRent" type="List" />
+    <aura:attribute name="deleteUnit" type="List" />
+    <aura:attribute name="deleteOtherIncome" type="List" />
+    <aura:attribute name="deleteOtherExpense" type="List" />
+    <aura:attribute name="coAgent" type="List" />
+    <aura:attribute name="deleteCoAgent" type="List" />
+    <aura:attribute name="previousProperties" type="List" />
+    <aura:attribute name="prop" type="List" />
+    <aura:attribute name="propertiesDetail" type="List" />
+    <aura:attribute name="events" type="List" />
+    <aura:attribute name="meetngEventId" access="global" type="String" default="" />
+
+
+    <!-- handlers-->
+    <aura:handler name="init" value="{! this }" action="{! c.init  }" />
+    <aura:if isTrue="{!or(v.pipelineStage == 'First Meeting', v.pipelineStage == 'Market Analysis') }">
+        <aura:if isTrue="{!v.step == 'MeetingDetails'}">
+            <div>
+                <div class="slds-grid" style="padding-bottom: 1%;">
+                    <div class="slds-col slds-size_6-of-12">
+                        <div class="slds-grid slds-gutters">
+                            <div class="slds-col slds-size_4-of-12">
+                                <label>
+                                    <input class='radio' type="radio" checked= "true" value="Steve Bogoyevac" aura:id="Director1" data-calendly="bogie" name="Director" data-ind="Steve Bogoyevac" 
+                                        onclick="{!c.handleimageonClick}" />
+                                    <div class="slds-carousel__image">
+                                        <img src="{!$Resource.DirectorImages1 + '/BogieGray.jpg'}" />
+                                        <div class="slds-carousel__content">
+                                            <h2 class="slds-carousel__content-title">BOGIE</h2>
+                                            <p>Senior Managing Director</p>
+                                            <!--<p><span style="font-family:avenir-lt-w01_35-light1475496,sans-serif;">(562) 257-1231</span></p>
+                                        <p><span style="font-family:avenir-lt-w01_35-light1475496,sans-serif;"><a>Steve.Bogoyevac</a>
+                                            <a>@MarcusMillichap.com</a></span></p>-->
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="slds-col slds-size_4-of-12">
+                                <label>
+                                    <input class='radio' type="radio" value="DAVID O'KEEFE" name="Director" aura:id="Director1" data-calendly="davidokeefe" data-ind="DAVID O'KEEFE"
+                                        onclick="{!c.handleimageonClick}" />
+                                    <div class="slds-carousel__image">
+                                        <img src="{!$Resource.DirectorImages1 + '/DOKeefe.jpg'}" />
+                                        <div class="slds-carousel__content">
+                                            <h2 class="slds-carousel__content-title">DAVID O'KEEFE</h2>
+                                            <p>First Vice President Investments</p>
+                                            <!--<p><span style="font-family:avenir-lt-w01_35-light1475496,sans-serif;">(424) 405-3844</span></p>
+                                        <p><span style="font-family:avenir-lt-w01_35-light1475496,sans-serif;"><a>David.OKeefe</a>
+                                            <a>@MarcusMillichap.com</a></span></p>-->
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="slds-col slds-size_4-of-12">
+                                <label>
+                                    <input class='radio' type="radio" name="Director" data-calendly="izzy-sanchez" aura:id="Director1" value="Izzy Sanchez" data-ind="Izzy Sanchez"
+                                        onclick="{!c.handleimageonClick}" />
+                                    <div class="slds-carousel__image">
+                                        <img src="{!$Resource.DirectorImages1 + '/ISanchez.jpg'}" />
+                                        <div class="slds-carousel__content">
+                                            <h2 class="slds-carousel__content-title">IZZY SANCHEZ</h2>
+                                            <p>First Vice President Investments</p>
+                                            <!--<p><span style="font-family:avenir-lt-w01_35-light1475496,sans-serif;">(424) 405-3862</span></p>
+                                        <p><span style="font-family:avenir-lt-w01_35-light1475496,sans-serif;"><a>Izzy.Sanchez</a>
+                                            <a>@MarcusMillichap.com</a></span></p>-->
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="slds-form-element slds-m-top_small" style="background-color: white; padding:20px;">
+                            <lightning:recordEditForm objectApiName="Meeting_Event__c" recordId="{!v.recordIds}">
+                                <lightning:messages />
+                                <lightning:inputField disabled="true" variant="label-stacked" fieldName="Account__c" value="{!v.ownerId}" />
+                                <lightning:inputField required='true' variant="label-stacked" fieldName="Mailing_Address__c" value="{!v.oownerAddress}" />
+                                <div class="slds-grid">
+                                    <div class="slds-col slds-size_6-of-12">
+                                        <lightning:inputField required='true' variant="label-stacked" fieldName="First_Name__c" value="{!v.oownerFirstName}" />
+                                    </div>
+                                    <div class="slds-col slds-size_6-of-12">
+                                        <lightning:inputField required='true' variant="label-stacked" fieldName="Last_Name__c" value="{!v.oownerLastName}" />
+                                    </div>
+                                </div>
+                                <lightning:inputField required='true' fieldName="Meeting_Note__c" variant="label-stacked" aura:id="meetingNote" onchange="{! c.meetingNoteChange}" value="{!v.meetingNotes}"/>
+                                <div class="slds-grid">
+                                    <div class="slds-col slds-size_6-of-12">
+                                        <lightning:inputField required='true' fieldName="Start_Date__c" disabled="true" variant="label-stacked" aura:id="startdate" onchange="{! c.startDateChange}" value="{!v.startDates}" />
+                                    </div>
+                                    <div class="slds-col slds-size_6-of-12">
+                                        <lightning:inputField required='true' fieldName="End_Date__c" disabled="true" variant="label-stacked" aura:id="enddate" onchange="{! c.endDateChange}" value="{!v.endDates}" />
+                                    </div>
+                                </div>
+                    
+                            </lightning:recordEditForm>
+                            <aura:if isTrue="{!v.isReschedule}">
+                                <aura:set attribute="else">
+                                    <c:PipelineCoAgent coAgent="{!v.coAgent}" deleteCoAgent="{!v.deleteCoAgent}" ></c:PipelineCoAgent>
+                                </aura:set>
+                            </aura:if>
+                        </div>
+                        <aura:if isTrue="{!v.isReschedule}">
+                                <aura:set attribute="else">
+                                    <div style="background-color: white;padding:21px;padding-left:20px;position: relative;top: 15.48%;left: 102%;padding-bottom: 6.6%;">
+                                            <lightning:recordEditForm recordTypeId="{!v.recordTypeId}" recordId="{!v.recordIds}" objectApiName="Meeting_Event__c">
+                                                <lightning:messages />
+                                                <div class="slds-grid">
+                                                    <div class="slds-col slds-size_4-of-12">
+                                                        <lightning:inputField required='true' variant="label-stacked" fieldName="Meeting_Type__c" aura:id="meetingtype" onchange="{! c.meetingTypeChange}" value="{!v.meetingType}"/>
+                                                    </div>
+                                                    <div class="slds-col slds-size_4-of-12">
+                                                        <lightning:inputField required='true' variant="label-stacked" fieldName="Meeting_Probability__c" aura:id="meetingprobability" onchange="{! c.meetingProbabilityChange}" value="{!v.meetingProbability}" />
+                                                    </div>
+                                                    <div class="slds-col slds-size_4-of-12">
+                                                        <lightning:inputField required='true' variant="label-stacked" fieldName="Meeting_Standing__c" aura:id="meetingstatus" onchange="{! c.meetingStatusChange}" value="{!v.meetingStatus}"/>
+                                                    </div>
+            
+                                                </div>
+                                                <aura:if isTrue="{!v.showPhone == true}">
+                                                    <label for="input-259" class="slds-form-element__label slds-no-flex"><abbr class="slds-required" title="required">* </abbr>Owner Phone</label>
+                                                    <lightning:inputField required='true' variant="label-hidden" fieldName="Phone__c" aura:id="phoneid" onchange="{! c.phoneChange}" value="{!v.phone}"/>
+                                                </aura:if>
+                                                <aura:if isTrue="{!v.showAddress == true}">
+                                                    <div style="max-width: 400px;">
+                                                        <lightning:inputAddress required='true' addressLabel="Address" streetLabel="Street" cityLabel="City" countryLabel="Country" provinceLabel="Province" postalCodeLabel="PostalCode" fieldLevelHelp="Help Text for inputAddress field" showAddressLookup='true'
+                                                            aura:id="address" street="{!v.meetingStreet}" city="{!v.meetingCity}" country="{!v.meetingCountry}" province="{!v.meetingProvince}" postalCode="{!v.meetingZip}" onchange="{! c.meetingAddressChange}" />
+                                                    </div>
+                                                </aura:if>
+                                            </lightning:recordEditForm>
+                                    </div>
+                                    <aura:if isTrue="{!v.showAddress == true}">
+                                        <div style="background-color: white;padding:20px;position: relative;top: -15.4%;">
+                                            <aura:if isTrue="{!v.isProperty == true}">
+                                                <c:PipelineProperties deleteproperties="{!v.deleteproperties}" propertiesDetail="{!v.propertiesDetail}" prop="{!v.prop}" properties="{!v.properties}" proID="{!v.propertyId}" propertiesAddCheck="{!v.propertiesAddCheck}" propertiesidsList="{!v.propertiesidsList}"></c:PipelineProperties>
+                                                <aura:set attribute="else">
+                                                    <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_error" role="alert">
+                                                        <span class="slds-assistive-text">error</span>
+                                                        <span class="slds-icon_container slds-icon-utility-error slds-m-right_x-small" title="Description of icon when needed">
+                                                            <lightning:buttonIcon iconName="utility:error" variant="bare-inverse" onclick="{! c.handleClick }" alternativeText="Close" title="close" />
+                                                        
+                                                        </span>
+                                                        <h2>Property is not select on pipeline
+                                                            <a href="{! '/lightning/r/Opportunity/'+ v.recordId +'/view'}">Back</a>
+                                                        </h2>
+                                                        <div class="slds-notify__close">
+                                                            <lightning:buttonIcon iconName="utility:close" variant="bare-inverse" onclick="{! c.handleClick }" alternativeText="Close" title="close" />
+                                                        </div>
+                                                    </div>
+                                                </aura:set>
+                                            </aura:if>
+                                        </div>
+                                    </aura:if>
+                                    <aura:if isTrue="{!v.showPhone == true}">
+                                        <div style="background-color: white;padding:20px;position: relative;top: -1.7%;">
+                                            <aura:if isTrue="{!v.isProperty == true}">
+                                                <c:PipelineProperties deleteproperties="{!v.deleteproperties}" propertiesDetail="{!v.propertiesDetail}" prop="{!v.prop}" properties="{!v.properties}" proID="{!v.propertyId}" propertiesAddCheck="{!v.propertiesAddCheck}" propertiesidsList="{!v.propertiesidsList}"></c:PipelineProperties>
+                                                <aura:set attribute="else">
+                                                    <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_error" role="alert">
+                                                        <span class="slds-assistive-text">error</span>
+                                                        <span class="slds-icon_container slds-icon-utility-error slds-m-right_x-small" title="Description of icon when needed">
+                                                            <lightning:buttonIcon iconName="utility:error" variant="bare-inverse" onclick="{! c.handleClick }" alternativeText="Close" title="close" />
+                                                        
+                                                        </span>
+                                                        <h2>Property is not select on pipeline
+                                                            <a href="{! '/lightning/r/Opportunity/'+ v.recordId +'/view'}">Back</a>
+                                                        </h2>
+                                                        <div class="slds-notify__close">
+                                                            <lightning:buttonIcon iconName="utility:close" variant="bare-inverse" onclick="{! c.handleClick }" alternativeText="Close" title="close" />
+                                                        </div>
+                                                    </div>
+                                                </aura:set>
+                                            </aura:if>
+                                        </div>
+                                    </aura:if>
+                                    <aura:if isTrue="{!v.showWeb == true}">
+                                        <div style="background-color: white;padding:20px;position: relative;top: 2.3%;">
+                                            <aura:if isTrue="{!v.isProperty == true}">
+                                                <c:PipelineProperties deleteproperties="{!v.deleteproperties}" propertiesDetail="{!v.propertiesDetail}" prop="{!v.prop}" properties="{!v.properties}" proID="{!v.propertyId}" propertiesAddCheck="{!v.propertiesAddCheck}" propertiesidsList="{!v.propertiesidsList}"></c:PipelineProperties>
+                                                <aura:set attribute="else">
+                                                    <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_error" role="alert">
+                                                        <span class="slds-assistive-text">error</span>
+                                                        <span class="slds-icon_container slds-icon-utility-error slds-m-right_x-small" title="Description of icon when needed">
+                                                            <lightning:buttonIcon iconName="utility:error" variant="bare-inverse" onclick="{! c.handleClick }" alternativeText="Close" title="close" />
+                                                        
+                                                        </span>
+                                                        <h2>Property is not select on pipeline
+                                                            <a href="{! '/lightning/r/Opportunity/'+ v.recordId +'/view'}">Back</a>
+                                                        </h2>
+                                                        <div class="slds-notify__close">
+                                                            <lightning:buttonIcon iconName="utility:close" variant="bare-inverse" onclick="{! c.handleClick }" alternativeText="Close" title="close" />
+                                                        </div>
+                                                    </div>
+                                                </aura:set>
+                                            </aura:if>
+                                        </div>
+                                    </aura:if>
+                                </aura:set>
+                        </aura:if>
+                            
+                            
+                        
+                    </div>
+                    <div class="slds-col slds-size_6-of-12" style="padding-left: 20px;">
+                        <c:CalendlyComp aura:id="calendalyComponent" oownerFirstName="{!v.oownerFirstName}" oownerLastName="{!v.oownerLastName}" recordId="{!v.recordId}" pipelineStage="{!v.pipelineStage}" events="{!v.events}" calendlyName="{!v.calendlyName}" startDate="{!v.startDates}" endDate="{!v.endDates}" lastEventID="{!v.lastEventID}" endTime="{!v.endTime}">
+                        </c:CalendlyComp>
+                        
+                    </div>
+                </div>
+    
+                <div class="slds-grid">
+                    
+                    <div class="slds-col slds-size_12-of-12" style="background-color: white;padding:20px;text-align: center;">
+                        <aura:if isTrue="{!v.isProperty == true}">
+                            <aura:if isTrue="{!v.isReschedule}">
+                                <button class="slds-button slds-button_brand slds-m-top_small" name="update" type="button" onclick="{!c.reschedule}" data-ind="{!index}">
+                                    Reschedule
+                                </button>
+                                <aura:set attribute="else">
+                                    <button class="slds-button slds-button_brand slds-m-top_small" name="update" type="button" onclick="{!c.continueToLettersClick}" data-ind="{!index}">
+                                        Continue
+                                    </button>
+                                </aura:set>
+                            </aura:if>
+                            <aura:set attribute="else">
+                                <button class="slds-button slds-button_brand slds-m-top_small" name="update" type="button" disabled="true">
+                                    Continue
+                                </button>
+    
+                            </aura:set>
+                        </aura:if>
+    
+                    </div>
+                </div>
+            </div>
+            
+        </aura:if>
+    </aura:if>
+
+
+    <aura:if isTrue="{!v.step == 'Letter'}">
+        <c:PipelineLetterhead letterStep="{!v.step}" meetingrecordId="{!v.recordIds}" meetngEventId="{!v.meetngEventId}" showPipeline="{!v.showPipeline}" start="{!v.startDates}" end="{!v.endDates}" letterProID="{!v.propertyId}" letterOwnerID="{!v.ownerId}" letterDirector="{!v.directorid}" letteremailBody="{!v.letteremailBody}" lettertemplates="{!v.templates}"
+            letterproname="{!v.proname}" letterownerName="{!v.ownerName}" letterownerAddress="{!v.ownerAddress}" letterownerCity="{!v.ownerCity}" letterownerFirstName="{!v.ownerFirstName}" letterownerState="{!v.ownerState}" letterownerZip="{!v.ownerZip}"
+            letteremailHTMLBody="{!v.letteremailBody}" lettersendDateLetter="{!v.sendDateLetter}" letteruserFirstName="{!v.userFirstName}" letteruserLastName="{!v.userLastName}" letteruserMobilePhone="{!v.userMobilePhone}" letteruserPhone="{!v.userPhone}"
+            letteruserEmail="{!v.userEmail}" letteruserBigTitle="{!v.userBigTitle}" letteruserLICENSE="{!v.userLICENSE}" letteruserSignatureimg="{!v.userSignatureimg}" letteruserSignature="{!v.userSignature}" lettercurreentuserfirstname="{!v.curreentuserfirstname}"
+            lettercurreentuserlastname="{!v.curreentuserlastname}" lettercurreentuserMobilePhone="{!v.curreentuserMobilePhone}" lettercurreentuserphone="{!v.curreentuserphone}" lettercurreentuseremail="{!v.curreentuseremail}" lettercurreentuserLICENSE="{!v.curreentuserLICENSE}"
+            lettercurreentuserBigTitle="{!v.curreentuserBigTitle}" lettercurreentuserSignatureimg="{!v.curreentuserSignatureimg}" lettercurreentuserSignature="{!v.curreentuserSignature}" letteruserId="{!v.userId}" letteraddOns="{!v.addOns}">
+        </c:PipelineLetterhead>
+    </aura:if>
+    <aura:if isTrue="{!v.step == 'MeetingPropertiesDetails'}">
+        <div style="background-color: white;padding:20px;">
+            <aura:iteration items="{!v.propertiesDetail}" var="item" indexVar="index">
+                <lightning:recordEditForm objectApiName="Pipeline_Property__c">
+                    <div class="slds-grid">
+                        <div class="slds-col slds-size_7-of-12">
+                            <lightning:inputField disabled="true" variant="label-stacked" fieldName="Name" value="{!item.Name}" />
+                        </div>
+                        <div class="slds-col slds-size_5-of-12">
+                            <button class="{!v.childStep == 'Rent ' + index ? 'slds-button slds-button_brand': 'slds-button slds-button_outline-brand'}" style="margin-top: 21px;" name="update" type="button" onclick="{!c.showHideRentClick}" data-ind="{!index}">
+                                Rent Comparables
+                            </button>
+                            <button class="{!v.childStep == 'Units ' + index ? 'slds-button slds-button_brand': 'slds-button slds-button_outline-brand'}" style="margin-top: 21px;" name="update" type="button" onclick="{!c.showHideUnitClick}" data-ind="{!index}">
+                                Rent Roll
+                            </button>
+                            <button class="{!v.childStep == 'Finacail ' + index ? 'slds-button slds-button_brand': 'slds-button slds-button_outline-brand'}" style="margin-top: 21px;" name="update" type="button" onclick="{!c.showHideFinancialClick}" data-ind="{!index}">
+                                Financials
+                            </button>
+                        </div>
+                    </div>
+                </lightning:recordEditForm>
+                <aura:if isTrue="{!v.childStep == 'Rent ' + index}">
+                    <c:RentComparables deleteRent="{!v.deleteRent}" rentStep="{!v.step}" indexx="{!index}" selectedProperty="{!item.Id}" propertyRecord="{!item}"></c:RentComparables>
+                </aura:if>
+                <aura:if isTrue="{!v.childStep == 'Units ' + index}">
+                    <c:PropertyUnits deleteUnit="{!v.deleteUnit}"  unitStep="{!v.step}" selectedProperty="{!item.Id}" propertyRecord="{!item}"></c:PropertyUnits>
+                </aura:if>
+                <aura:if isTrue="{!v.childStep == 'Finacail ' + index}">
+                    <c:PipelineFinancial deleteOtherExpense="{!v.deleteOtherExpense}" deleteOtherIncome="{!v.deleteOtherIncome}"  financialStep="{!v.step}" propertyRec="{!item}"></c:PipelineFinancial>
+                </aura:if>
+            </aura:iteration>
+            <div class="slds-grid">
+                <div class="slds-col slds-size_6-of-12" style="background-color: white;padding:20px;padding-left: 40%;">
+                    <button class="slds-button slds-button_brand slds-m-top_small" name="update" type="button" onclick="{!c.backtoMain}" data-ind="{!index}">
+                        Back
+                    </button>
+                </div>
+                <div class="slds-col slds-size_6-of-12" style="background-color: white;padding:20px;padding-left: 5%;">
+                    <button class="slds-button slds-button_brand slds-m-top_small" name="update" type="button" onclick="{!c.continueToFinancialClick}" data-ind="{!index}">
+                                Continue
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </aura:if>
+
+    <aura:if isTrue="{!v.step == 'Summary'}">
+        <c:PipelineSumary pipelineStage="{!v.pipelineStage}" step="{!v.step}" endTime="{!v.endTime}" Submit="{!v.submitAll}" propDetail="{!v.properties}" summaryDirector="{!v.directorid}" start="{!v.startDates}" end="{!v.endDates}" notes="{!v.meetingNotes}" coAgent="{!v.coAgent}" ownerAddress="{!v.oownerAddress}"
+            ownerFirstName="{!v.oownerFirstName}" ownerLastName="{!v.oownerLastName}" ownerId="{!v.ownerId}" meetingType="{!v.meetingType}" meetingProbability="{!v.meetingProbability}" meetingStatus="{!v.meetingStatus}" showPhone="{!v.showPhone}" phone="{!v.phone}"
+            showAddress="{!v.showAddress}" street="{!v.meetingStreet}" city="{!v.meetingCity}" country="{!v.meetingCountry}" province="{!v.meetingProvince}" zip="{!v.meetingZip}" recordIds="{!v.recordIds}">
+        </c:PipelineSumary>
+    </aura:if>
+    <!--<aura:if isTrue=" {!v.step=='Rent' } ">
+        <div style="background-color: white;padding:20px; ">
+            <h1 style="text-align : center ">
+                <b>
+                    Rent Comparables
+                </b>
+            </h1>
+            <aura:iteration items="{!v.propertiesDetail} " var="item " indexVar="index ">
+                <lightning:recordEditForm objectApiName="Pipeline_Property__c ">
+                    <div class="slds-grid ">
+                        <div class="slds-col slds-size_10-of-12 ">
+                            <lightning:inputField disabled="true " variant="label-stacked " fieldName="Property__c " value="{!item.Id} " />
+                        </div>
+                        <div class="slds-col slds-size_2-of-12 ">
+                            <button class="{!v.rentStep=='Rent' + index ? 'slds-button slds-button_brand': 'slds-button slds-button_outline-brand'} " style="margin-top: 21px; " name="update " type="button " onclick="{!c.showHideRentClick1}
+            " data-ind="{!index} ">
+                                Rent Comparables
+                        </button>
+                        </div>
+                    </div>
+                </lightning:recordEditForm>
+                <aura:if isTrue="{!v.rentStep=='Rent' + index} ">
+                    <c:RentComparables Rent="{!v.step} " selectedProperty="{!item.Id} " propertiesDetail="{!item} "></c:RentComparables>
+                </aura:if>
+            </aura:iteration>
+            <div class="slds-grid ">
+                <div class="slds-col slds-size_6-of-12 " style="background-color: white;padding:20px;padding-left: 40%; ">
+                    <button class="slds-button slds-button_brand slds-m-top_small " name="update " type="button " onclick="{!c.backtoUnit} " data-ind="{!index} ">
+                    Back
+                </button>
+                </div>
+                <div class="slds-col slds-size_6-of-12 " style="background-color: white;padding:20px;padding-left: 5%; ">
+                    <button class="slds-button slds-button_brand slds-m-top_small " name="update " type="button " onclick="{!c.continuetoSubmit} " data-ind="{!index} ">
+                    Continue
+                </button>
+                </div>
+
+            </div>
+        </div>
+
+    </aura:if>-->
+    <!--<aura:if isTrue="{!v.submitAll==t rue} ">
+        
+        <button class="slds-button slds-button_brand slds-m-top_small " name="update " type="button " onclick="{!c.submitInfo} " data-ind="{!index} ">
+                        Continue
+                    </button>
+    </aura:if>-->
+
+
+</aura:component>

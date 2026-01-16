@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>last_contacted__c</fullName>
+    <externalId>false</externalId>
+    <formula>TEXT(MONTH( Last_Contact_Date__c ))+&apos;/&apos;+ TEXT(DAY( Last_Contact_Date__c ))+&apos;/&apos;+ TEXT(YEAR( Last_Contact_Date__c ))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>last contacted</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

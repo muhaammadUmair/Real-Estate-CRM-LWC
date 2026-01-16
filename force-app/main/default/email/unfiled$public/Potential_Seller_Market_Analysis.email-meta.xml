@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Potential Seller - Market Analysis</name>
+    <style>none</style>
+    <subject>Standard Follow-Up</subject>
+    <textOnly>(Date)
+
+
+
+
+(Client Name)
+(Address)
+(City, State ZIP)
+
+
+Dear (Mailing Name),
+
+It was a pleasure speaking with you the other day. I wanted to take the opportunity to more formally introduce myself and our group.
+
+My team, The Bogie Group, is Marcus and Millichap’s top brokerage team in the area. With more than 1,700 agents throughout the U.S. and Canada, Marcus and Millichap lists and closes more apartment buildings than any other brokerage firm in the nation.
+
+Our team has closed over $1.2 Billion of real estate and over $150MM in 2019 alone.  We specifically concentrate on the sale and exchange of apartment buildings, and I focus specifically on this market.
+
+We also perform more 1031 exchanges and have unprecedented access to properties available for sale, including the industry’s largest inventory of net-leased properties. This gives us an extremely unique perspective of the market, along with unmatched experience and local area expertise.
+
+My team and I are more than happy to assist in any way we can. The first steps are to better understand your objectives and long-term strategy and to perform an analysis of your property and the market.
+
+We will look closely at recent comparable sales, market rents from peak performing comparable buildings, analyze income and expenses,
+
+As part of the analysis, you will automatically receive a Quarterly Statement, with updates on new sales in the immediate area each quarter.  This can be helpful for you to keep pulse of the market on an ongoing basis.
+
+To get started on the analysis, or if you have any questions, please feel free to contact me at {Cell Phone} or {MM Email}).   We look forward to the opportunity to be of assistance.
+
+
+Sincerely,
+
+
+
+-
+
+{First Name} {Last Name}
+{BIG Title}
+{MM Email}
+Direct: {Office Phone} Cell: {Cell Phone}
+{License}
+
+{First Name} {Last Name}
+{BIG Title}
+{MM Email}
+Direct: {Office Phone} Cell: {Cell Phone}
+{License}</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

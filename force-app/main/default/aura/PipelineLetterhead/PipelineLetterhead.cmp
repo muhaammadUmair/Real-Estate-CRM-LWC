@@ -1,0 +1,116 @@
+<aura:component controller="MasterPropertySearchPageController" implements="forceCommunity:availableForAllPageTypes">
+
+    <aura:attribute name="letterPreview" type="Boolean" default='false' />
+    <aura:attribute name="lettertemplates" type="List" access="global" />
+    <aura:attribute name="selectedtemplates" type="string" access="global" />
+    <aura:attribute name="letterProID" type="Id" access="global" />
+    <aura:attribute name="letterOwnerID" type="Id" access="global" />
+    <aura:attribute name="letterDirector" type="Id" access="global" />
+    <aura:attribute name="letterproname" type="string" access="global" />
+    <aura:attribute name="letterownerName" type="string" access="global" />
+    <aura:attribute name="letterownerFirstName" type="string" access="global" />
+    <aura:attribute name="letterownerAddress" type="string" access="global" />
+    <aura:attribute name="letterownerCity" type="string" access="global" />
+    <aura:attribute name="letterownerState" type="string" access="global" />
+    <aura:attribute name="letterownerZip" type="string" access="global" />
+    <aura:attribute name="letteremailBody" type="string" access="global" />
+    <aura:attribute name="emailBody" type="string" />
+    <aura:attribute name="letteremailHTMLBody" type="string" access="global" />
+    <aura:attribute name="LetterSendDate" type="string" access="global" />
+    <aura:attribute name="lettersendDateLetter" type="string" access="global" />
+    <aura:attribute name="letteruserFirstName" type="string" access="global" />
+    <aura:attribute name="letteruserLastName" type="string" access="global" />
+    <aura:attribute name="letteruserMobilePhone" type="string" access="global" />
+    <aura:attribute name="letteruserPhone" type="string" access="global" />
+    <aura:attribute name="letteruserEmail" type="string" access="global" />
+    <aura:attribute name="letteruserBigTitle" type="string" access="global" />
+    <aura:attribute name="letteruserLICENSE" type="string" access="global" />
+    <aura:attribute name="letteruserSignatureimg" type="string" access="global" />
+    <aura:attribute name="letteruserSignature" type="string" access="global" />
+    <aura:attribute name="lettercurreentuserfirstname" type="string" access="global" />
+    <aura:attribute name="lettercurreentuserlastname" type="string" access="global" />
+    <aura:attribute name="lettercurreentuserMobilePhone" type="string" access="global" />
+    <aura:attribute name="lettercurreentuserphone" type="string" access="global" />
+    <aura:attribute name="lettercurreentuseremail" type="string" access="global" />
+    <aura:attribute name="lettercurreentuserLICENSE" type="string" access="global" />
+    <aura:attribute name="lettercurreentuserBigTitle" type="string" access="global" />
+    <aura:attribute name="lettercurreentuserSignatureimg" type="string" access="global" />
+    <aura:attribute name="lettercurreentuserSignature" type="string" access="global" />
+    <aura:attribute name="meetingCheck" type="boolean" default='true' access="global" />
+    <aura:attribute name="meetngEventId" access="global" type="String" />
+    <aura:attribute name="str1" type="string" access="global" />
+    <aura:attribute name="letteruserId" type="string" access="global" />
+    <aura:attribute name="letterStep" type="String" access="global" />
+    <aura:attribute name="letteraddOns" type="List" access="global" />
+    <aura:attribute name="letterSuccess" type="Boolean" default='false' />
+    <aura:attribute name="onloadletter" type="Boolean" default='true' />
+    <aura:attribute name="end" type="DateTime" access="global" />
+    <aura:attribute name="start" type="DateTime" access="global" />
+    <aura:attribute name="recordTypeId" type="Id" access="global" />
+    <aura:attribute name="showPipeline" type="boolean" access="global" />
+    <aura:attribute name="meetingrecordId" access="global" type="String" />
+    <aura:attribute name="recordId" type="String" />
+    
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+
+    <aura:registerevent name="componentEventFired" type="c:dragDropEvent"></aura:registerevent> <!-- Event is being register in child component-->
+    <aura:if isTrue="{!v.onloadletter}">
+        <div style="background-color: white;padding: 20px;">
+            <h2>Letter Head</h2>
+            <lightning:recordEditForm objectApiName="Letter_Email__c" recordTypeId="{!v.recordTypeId}" recordId="{!v.recordId}" onsuccess="{! c.handleLetterCreated}" onsubmit="{! c.handleSubmitLetter}">
+                <lightning:messages />
+                
+                <lightning:inputField fieldName="Meeting__c" style="display: none;" variant="label-stacked" value="{!v.meetingCheck}" />
+                
+                <lightning:inputField fieldName="Meeting_Event__c" style="display: none;" variant="label-stacked" value="{!v.meetngEventId}" />
+                <lightning:inputField fieldName="Send_Date__c" variant="label-stacked" aura:id="lettersenddate" onchange="{! c.sendDateChange}" />
+                <!--<lightning:select aura:id="letterTemplate" name="letterTemplate" label="Select a template:" onchange="{! c.handleEmailOptionChange}">
+                    <!-<option value="">Select Letter Template</option>->
+                    <aura:iteration items="{!v.lettertemplates}" var="option">
+                        <option text="{!option.Name}" value="{!option.HtmlValue}" />
+                    </aura:iteration>
+                </lightning:select>-->
+                <lightning:inputField fieldName="Letter_Body__c" value="{!v.letteremailBody}" aura:id="letterbody" onchange="{! c.handleLetterBody}" variant="label-stacked" />
+                <lightning:inputField field-name="letter_html__c" style="display: none;" value="{!v.letteremailHTMLBody}" variant="label-stacked">
+                </lightning:inputField>
+                <lightning:button onclick="{! c.emailPreview}" label="Letter Preview" variant="brand">
+                </lightning:button>
+                <lightning:inputField fieldName="Mailing_Name__c" variant="label-stacked" value="{!v.letterownerName}" aura:id="mailingname" onchange="{! c.handleMailingName}" />
+                <lightning:inputField fieldName="Mailing_First_Name__c" variant="label-stacked" value="{!v.letterownerFirstName}" aura:id="mailingfirstname" onchange="{! c.handleMailingFirstName}" />
+                <lightning:inputField fieldName="Address__c" variant="label-stacked" value="{!v.letterownerAddress}" aura:id="address" onchange="{! c.handleAddress}" />
+                <lightning:inputField fieldName="City__c" variant="label-stacked" value="{!v.letterownerCity}" aura:id="city" onchange="{! c.handleCity}" />
+                <lightning:inputField fieldName="State__c" variant="label-stacked" value="{!v.letterownerState}" aura:id="state" onchange="{! c.handleState}" />
+                <lightning:inputField fieldName="Zip__c" variant="label-stacked" value="{!v.letterownerZip}" aura:id="zip" onchange="{! c.handleZip}" />
+                <lightning:inputField fieldName="ADD_ONS__c" variant="label-stacked"  aura:id="addons" onchange="{! c.handleaddons}" />
+                <lightning:inputField fieldName="Senior_Director__c" variant="label-stacked" aura:id="seniordirector" onchange="{! c.handleSeniorDirector}" value="{!v.letterDirector}" />
+                <lightning:inputField fieldName="Owners__c" variant="label-stacked" value="{!v.letterOwnerID}" />
+                <lightning:inputField fieldName="Property__c" variant="label-stacked" value="{!v.letterProID}" />
+                <lightning:inputField field-name="Meeting__c"  value="{!v.meetingCheck}" variant="label-stacked"></lightning:inputField>
+                <lightning:inputField field-name="Meeting_Event__c" value="{!v.meetngEventId}" variant="label-stacked"></lightning:inputField>
+                    
+                <div class="slds-grid">
+                    <div class="slds-col slds-size_6-of-12" style="background-color: white;padding:20px;padding-left: 40%;">
+                        <lightning:button class="slds-button slds-button_brand slds-m-top_small" name="update" label="Skip" type="button" onclick="{!c.Success}">
+                        </lightning:button>
+                    </div>
+                    <div class="slds-col slds-size_6-of-12" style="background-color: white;padding:20px;padding-left: 5%;">
+                        <lightning:button class="slds-m-top_small" variant="brand" type="submit" name="update" label="Submit" onclick="{!c.handleSubmitLetter}">
+                        </lightning:button>
+                        <!--<lightning:button class="slds-button slds-button_brand slds-m-top_small" name="update" type="submit">
+                            Save
+                        </lightning:button>-->
+                    </div>
+                </div>
+            </lightning:recordEditForm>
+
+
+        </div>
+    </aura:if>
+    <!--<aura:if isTrue="{!v.letterSuccess}">
+        <div style="text-align:center">
+            <h1><b>Meeting Setup Successfully</b></h1>
+        </div>
+    </aura:if>-->
+
+
+</aura:component>

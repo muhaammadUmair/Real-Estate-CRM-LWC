@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Email_to_Approver_Owners_Phone_marked_bad</fullName>
+        <description>Email to Approver - Owners Phone marked bad</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>mike.kenworthy@bigrea.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Email_to_Approver_Owners_Phone_marked_bad</template>
+    </alerts>
+    <alerts>
+        <fullName>Email_to_Submitter_Admin_Reject_Request</fullName>
+        <description>Email to Submitter- Admin Reject Request</description>
+        <protected>false</protected>
+        <recipients>
+            <field>LastModifiedById</field>
+            <type>userLookup</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Email_to_Submitter_Admin_Reject_Request</template>
+    </alerts>
+    <alerts>
+        <fullName>Email_to_Submitter_Admin_approved_Request</fullName>
+        <description>Email to Submitter- Admin approved Request</description>
+        <protected>false</protected>
+        <recipients>
+            <field>LastModifiedById</field>
+            <type>userLookup</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Email_to_Submitter_Admin_approved_Request</template>
+    </alerts>
+</Workflow>

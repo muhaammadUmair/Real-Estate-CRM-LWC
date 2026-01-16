@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <defaultLandingTab>Google_Sheets_Test_Harness</defaultLandingTab>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <label>Google Sheets Sample Apps</label>
+    <tabs>Google_Sheets_Test_Harness</tabs>
+    <tabs>standard-Opportunity</tabs>
+    <tabs>ConnectorType__c</tabs>
+    <tabs>Connector__c</tabs>
+    <tabs>Owner_Phone__c</tabs>
+    <tabs>Owner_Email__c</tabs>
+    <tabs>Lead_Sort__c</tabs>
+    <tabs>Pipeline_Property__c</tabs>
+    <tabs>Meeting_Event__c</tabs>
+    <tabs>Monday_Webhook__c</tabs>
+</CustomApplication>

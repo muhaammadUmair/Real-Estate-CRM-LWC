@@ -1,0 +1,7 @@
+<apex:page >
+    <apex:pageblock title="test">
+        <apex:image url="{!URLFOR($Resource.DirectorImages, '/DOKeefe.jpg')}" width="100px"/>
+        <apex:image url="{!URLFOR($Resource.DirectorImages, '/BogieGray.jpg')}" width="100px"/>
+        <apex:image url="{!URLFOR($Resource.DirectorImages, '/ISanchez.jpg')}" width="100px"/>
+    </apex:pageblock>
+</apex:page>

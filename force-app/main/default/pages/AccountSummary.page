@@ -1,0 +1,35 @@
+<apex:page standardController="Account" extensions="ListOfNumbers" action="{!OnPageLoad}" lightningStyleSheets="true" >
+    <apex:slds />
+        <apex:form >
+            <apex:actionfunction name="onChangeActMethod" action="{!valueupdate}" rerender="" oncomplete="refreshThePage()">
+                <apex:param name="valFromVf" value=""/>
+            </apex:actionFunction>
+            <apex:actionFunction name="reFreshPage" action="{!reFreshPage}" reRender="" />
+            <div class="slds-form">
+                <legend class="slds-form-element__legend slds-form-element__label">Phone Numbers</legend>
+    
+                <apex:repeat value="{!res}" var="str" id="theRepeat">
+                    <div class="slds-form-element__control slds-p-top_x-small">
+                
+                        <span class="slds-radio">
+                            <input type="radio" id="{!str}" value="{!str}" onchange="onChangeActMethod(this.value);" data-ind="{!str}" name="options" />
+                            <label class="slds-radio__label" for="{!str}">
+                                <span class="slds-radio_faux"></span>
+                                <span class="slds-form-element__label">{!res[str]}</span>
+                            </label>
+                        </span>
+                    </div>
+                </apex:repeat>
+    
+                
+            </div>
+        </apex:form>
+        <script>
+            function refreshThePage(){
+                setTimeout(function(){
+                    //window.parent.location.reload();
+                    reFreshPage();
+                }, 5000);
+            }
+        </script>
+</apex:page>

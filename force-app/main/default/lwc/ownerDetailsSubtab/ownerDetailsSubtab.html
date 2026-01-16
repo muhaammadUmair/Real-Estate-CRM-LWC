@@ -1,0 +1,48 @@
+<template>
+    <div class={isFixClass}>
+        <lightning-card title="Related List" icon-name="standard:related_list">
+            <div style="padding: 10px">
+                <lightning-button-icon style="display: inline-block; margin-left: 5px" variant={selectedLAG} icon-name="utility:call"  alternative-text="Log A Call" title="Log A Call"
+                onclick = {handleLogACall}></lightning-button-icon>
+                <lightning-button-icon style="display: inline-block; margin-left: 5px" variant={selectedPro} icon-name="utility:home"  alternative-text="List Of Properties" title="List Of Properties"
+                onclick = {handleListOfProperties}></lightning-button-icon>
+                <lightning-button-icon style="display: inline-block; margin-left: 5px" variant={selectedNote} icon-name="utility:note"  alternative-text="Notes" title="Notes"
+                onclick = {handleNotes}></lightning-button-icon>
+                <lightning-button-icon style="display: inline-block; margin-left: 5px" variant={selectedLetter} icon-name="utility:email"  alternative-text="Letter" title="Letter"
+                onclick = {handleLetter}></lightning-button-icon>
+                <template if:false={isFix}>
+                    <lightning-button-icon type="button" onclick={clickFix} variant="brand"
+                        icon-name="utility:open" class="slds-m-top_small"
+                        style="float: right;margin-top: -30px;margin-left: 5px;margin-right: 5px;"
+                        alternative-text="Detach" title="Detach"></lightning-button-icon>
+                </template>
+<template if:true={isFix}>
+                    <lightning-button-icon type="button" onclick={clickUnfix} variant="brand"
+                        icon-name="utility:pop_in" class="slds-m-top_small"
+                        style="float: right;margin-top: -30px;margin-left: 5px;margin-right: 5px;"
+                        alternative-text="Attach" title="Attach"></lightning-button-icon>
+                </template>
+</div>
+
+<template if:true={listofproperties}>
+                <c-get-owner-properties>
+                </c-get-owner-properties>
+            </template>
+<template if:true={logacall}>
+                <c-getlogacall>
+                </c-getlogacall>
+            </template>
+<template if:true={notes}>
+                <c-get-notes>
+                </c-get-notes>
+            </template>
+<template if:true={letter}>
+                <c-get-letters>
+                </c-get-letters>
+            </template>
+</lightning-card>
+
+</div>
+
+
+</template>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>1st Appointment POST - with 2nd scheduled</name>
+    <style>none</style>
+    <subject>1st Appointment POST with 2nd scheduled</subject>
+    <textOnly>(Date)
+
+
+
+
+(Address Name)
+(Address)
+(City, State ZIP)
+
+
+
+Dear (Mailing Name),
+
+
+I wanted to take a quick moment to thank you for your time, I enjoyed meeting you and hope you found the time spent informative and helpful.
+
+I look forward to sitting down with you again, going over the analysis of your property my team and I are preparing, and answering any questions you may have to help you reach your current and future investment goals.
+
+If you have any questions, or if I can be of any assistance, I am always available.
+
+
+Sincerely,
+
+
+
+
+{Signature}  {Signature}
+{First Name} {Last Name}  {First Name} {Last Name}
+{BIG Title}  {BIG Title}
+{MM Email}  {MM Email}
+Direct: {Office Phone} Cell: {Cell Phone}  Direct: {Office Phone} Cell: {Cell Phone}
+{License}  {License}</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,21 @@
+<template>
+
+    <lightning-card title="Save Search">
+        <lightning-button label="New" onclick={newCallModel} slot="actions">
+        </lightning-button>
+
+        <div class="slds-p-horizontal_small"
+        style="height: auto;min-height: 200px;">
+
+            <lightning-datatable key-field="ID" data={saveSearchList}
+            columns={saveColumns} onrowaction={handlesaveRowAction1}
+            hide-checkbox-column="true">
+            </lightning-datatable>
+
+        </div>
+
+    </lightning-card>
+
+
+
+</template>

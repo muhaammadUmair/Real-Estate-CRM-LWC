@@ -1,0 +1,738 @@
+<aura:component controller="PipelinePropertyController" implements="flexipage:availableForAllPageTypes,force:hasRecordId,force:hasSObjectName,forceCommunity:availableForAllPageTypes" access="global">
+
+    <aura:attribute name="StageName" type="String" />
+    <aura:attribute name="AccountName" type="String" />
+    <aura:attribute name="Name" type="String" />
+    <aura:attribute name="CloseDate" type="Date" />
+    <aura:attribute name="Amount" type="String" />
+    <aura:attribute name="OwnerName" type="String" />
+    <aura:attribute name="AccountId" type="String" />
+    <aura:attribute name="Type" type="String" />
+    <aura:attribute name="PrimaryCampaignSource" type="String" />
+    <aura:attribute name="CampaignId" type="Id" />
+    <aura:attribute name="Probability" type="String" />
+    <aura:attribute name="BudgetConfirmed" type="Boolean" />
+    <aura:attribute name="DiscoveryCompleted" type="Boolean" />
+    <aura:attribute name="ROIAnalysisCompleted" type="Boolean" />
+    <aura:attribute name="LossReason" type="String" />
+    <aura:attribute name="Property" type="String" />
+    <aura:attribute name="PropertyId" type="Id" />
+    <aura:attribute name="LastModifiedByName" type="String" />
+    <aura:attribute name="CreatedByName" type="String" />
+    <aura:attribute name="LeadSource" type="String" />
+    <aura:attribute name="Description" type="String" />
+    <aura:attribute name="NextStep" type="String" />
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="activeSections" type="List" default="['B','C']" />
+    <aura:attribute name="activeSectionsMessage" type="String" default="" />
+    <aura:attribute name="step" default="" type="String" access="global" />
+    <aura:attribute name="edit" type="Boolean" default="false" />
+    <aura:attribute name="objInfo" type="account" default="{sobjectType : 'Opportunity'}" />
+    <aura:attribute name="objNameAttr" type="string" />
+    <lightning:input value="{!v.objNameAttr}" type="hidden" />
+    <aura:attribute name="accountRecordsList" type="sObject" />
+    <aura:attribute name="accountRecordId" type="string" />
+    <aura:attribute name="inputTxtAccount" type="string" default="{!v.AccountName}" />
+    <aura:attribute name="showAccountHints" type="Boolean" default="false" />
+
+    <aura:attribute name="pcsRecordsList" type="sObject" />
+    <aura:attribute name="pcsRecordId" type="string" />
+    <aura:attribute name="inputTxtPcs" type="string" default="{!v.PrimaryCampaignSource}" />
+    <aura:attribute name="showPcsHints" type="Boolean" default="false" />
+
+    <aura:attribute name="propertyRecordsList" type="sObject" />
+    <aura:attribute name="propertyRecordId" type="string" />
+    <aura:attribute name="inputTxtProperty" type="string" default="{!v.Property}" />
+    <aura:attribute name="showPropertyHints" type="Boolean" default="false" />
+
+    <aura:attribute name="path" type="String" default="true" />
+    <aura:attribute name="checkPath" type="String" default="" />
+    <aura:attribute name="MeaningfulContact" type="String" default="" />
+    <aura:attribute name="FirstMeeting" type="String" default="" />
+    <aura:attribute name="Proposal" type="String" default="" />
+    <aura:attribute name="Listed" type="String" default="" />
+    <aura:attribute name="InEscrow" type="String" default="" />
+    <aura:attribute name="Closed" type="String" default="" />
+
+    <aura:attribute name="relatedListURL" type="String" />
+    <aura:attribute name="title" type="String" />
+    <aura:attribute name="criteria" type="String" />
+    <aura:attribute name="parentFieldName" type="String" />
+    <aura:attribute name="sobjectName" type="String" />
+    <aura:attribute name="ObjectName" type="String" />
+    <aura:attribute name="childRelName" type="String" />
+    <aura:attribute name="iconName" type="String" />
+    <aura:attribute name="field1" type="String" />
+    <aura:attribute name="field2" type="String" />
+    <aura:attribute name="field3" type="String" />
+    <aura:attribute name="field4" type="String" />
+    <aura:attribute name="listRecords" type="sObject[]" />
+
+    <aura:handler name="init" value="{! this }" action="{! c.init  }" />
+    <!--PAGE HEADER-->
+    <div class="slds-page-header slds-page-header_record-home">
+        <div class="slds-page-header__row">
+            <div class="slds-page-header__col-title">
+                <div class="slds-media">
+                    <div class="slds-media__figure">
+                        <span class="slds-icon_container slds-icon-standard-opportunity">
+                        </span>
+                    </div>
+                    <div class="slds-media__body">
+                        <div class="slds-page-header__name">
+                            <div class="slds-page-header__name-title">
+                                <h1>
+                                    <span>Pipeline</span>
+                                    <span class="slds-page-header__title slds-truncate" title="{!v.Name}">{!v.Name}</span>
+                                </h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-page-header__col-actions">
+                <div class="slds-page-header__controls">
+                    <div class="slds-page-header__control">
+                        <button class="slds-button slds-button_neutral slds-button_stateful slds-not-selected" aria-live="assertive">
+                  <span class="slds-text-not-selected">
+                    <!--<svg class="slds-button__icon slds-button__icon_small slds-button__icon_left" aria-hidden="true">
+                    </svg>-->
+                    Follow
+                </span>
+                  <span class="slds-text-selected">
+                    Following</span>
+                  <span class="slds-text-selected-focus">
+                    Unfollow</span>
+                </button>
+                    </div>
+                    <div class="slds-page-header__control">
+                        <ul class="slds-button-group-list">
+                            <li>
+                                <button class="slds-button slds-button_neutral" onclick="{! c.handleEdit}">Edit</button>
+                            </li>
+                            <li>
+                                <button class="slds-button slds-button_neutral">Delete</button>
+                            </li>
+                            <li>
+                                <button class="slds-button slds-button_neutral">Clone</button>
+                            </li>
+                            <li>
+                                <div class="slds-dropdown-trigger slds-dropdown-trigger_click">
+                                    <button class="slds-button slds-button_icon slds-button_icon-border-filled" aria-haspopup="true" title="More Actions">
+                        
+                        <span class="slds-assistive-text">More Actions</span>
+                      </button>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slds-page-header__row slds-page-header__row_gutters">
+            <div class="slds-page-header__col-details">
+                <ul class="slds-page-header__detail-row">
+                    <li class="slds-page-header__detail-block">
+                        <div class="slds-text-title slds-truncate" title="Owner Name">Owner Name</div>
+                        <div class="slds-truncate" title="{!v.AccountName}">
+                            <a href="https://bigrealestate.force.com/homepage/s/detail/AccountId">{!v.AccountName}</a>
+                        </div>
+                    </li>
+                    <li class="slds-page-header__detail-block">
+                        <div class="slds-text-title slds-truncate" title="Close Date">Close Date</div>
+                        <div class="slds-truncate" title="{!v.CloseDate}">{!v.CloseDate}</div>
+                    </li>
+                    <li class="slds-page-header__detail-block">
+                        <div class="slds-text-title slds-truncate" title="Amount">Amount</div>
+                        <div class="slds-truncate" title="{!v.Amount}">{!v.Amount}</div>
+                    </li>
+                    <li class="slds-page-header__detail-block">
+                        <div class="slds-text-title slds-truncate" title="Pipeline Owner">Pipeline Owner</div>
+                        <div class="slds-truncate" title="{!v.OwnerName}">
+                            <a href="javascript:void(0);">{!v.OwnerName}</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!--PAGE HEADER-->
+
+    <!--PATH-->
+    <div class="slds-path">
+        <div class="slds-grid slds-path__track">
+            <div class="slds-grid slds-path__scroller-container">
+                <div class="slds-path__scroller">
+                    <div class="slds-path__scroller_inner">
+                        <ul class="slds-path__nav" role="listbox" aria-orientation="horizontal">
+
+                            <!--MEANINGFUL CONTACT-->
+                            <aura:if isTrue="{!v.MeaningfulContact != 'true'}">
+                                <aura:if isTrue="{!v.MeaningfulContact != 'false'}">
+                                    <aura:if isTrue="{!v.checkPath == 'Meaningful Contact'}">
+                                        <li class="slds-path__item slds-is-active" role="presentation">
+                                            <a aria-selected="true" class="slds-path__link" href="javascript:void(0);" id="path-19" role="option" tabindex="0">
+                                                <span class="slds-path__title">Meaningful Contact</span>
+                                            </a>
+                                        </li>
+                                        <aura:set attribute="else">
+                                            <li class="slds-path__item slds-is-complete" role="presentation" onclick="{! c.MeaningfulContact}">
+                                                <a aria-selected="false" class="slds-path__link" href="javascript:void(0);" id="path-16" role="option" tabindex="-1">
+                                                    <span class="slds-path__stage">
+                                                        <span class="slds-assistive-text">Stage Complete</span>
+                                                    </span>
+                                                    <span class="slds-path__title">Meaningful Contact</span>
+                                                </a>
+                                            </li>
+                                        </aura:set>
+                                    </aura:if>
+                                </aura:if>
+                            </aura:if>
+                            <aura:if isTrue="{!v.MeaningfulContact == 'false'}">
+                                <li class="slds-path__item slds-is-active" role="presentation">
+                                    <a aria-selected="true" class="slds-path__link" href="javascript:void(0);" id="path-19" role="option" tabindex="0">
+                                        <span class="slds-path__title">Meaningful Contact</span>
+                                    </a>
+                                </li>
+                            </aura:if>
+                            <aura:if isTrue="{!v.MeaningfulContact == 'true'}">
+                                <li class="slds-path__item slds-is-current" role="presentation" onclick="{! c.trueMeaningfulContact}">
+                                    <a aria-selected="false" class="slds-path__link" href="javascript:void(0);" id="path-18" role="option" tabindex="-1">
+                                        <span class="slds-path__stage">
+                                                <span class="slds-assistive-text">Current Stage:</span>
+                                        </span>
+                                        <span class="slds-path__title">Meaningful Contact</span>
+                                    </a>
+                                </li>
+                            </aura:if>
+                            <!--MEANINGFUL CONTACT-->
+
+                            <!--FIRST MEETING-->
+                            <aura:if isTrue="{!v.FirstMeeting != 'not'}">
+                                <aura:if isTrue="{!v.FirstMeeting != 'true'}">
+                                    <aura:if isTrue="{!v.FirstMeeting != 'false'}">
+                                        <aura:if isTrue="{!v.checkPath == 'First Meeting'}">
+                                            <li class="slds-path__item slds-is-active" role="presentation">
+                                                <a aria-selected="true" class="slds-path__link" href="javascript:void(0);" id="path-19" role="option" tabindex="0">
+                                                    <span class="slds-path__title">First Meeting</span>
+                                                </a>
+                                            </li>
+                                            <aura:set attribute="else">
+                                                <li class="slds-path__item slds-is-complete" role="presentation" onclick="{! c.FirstMeeting}">
+                                                    <a aria-selected="false" class="slds-path__link" href="javascript:void(0);" id="path-16" role="option" tabindex="-1">
+                                                        <span class="slds-path__stage">
+                                                            <span class="slds-assistive-text">Stage Complete</span>
+                                                        </span>
+                                                        <span class="slds-path__title">First Meeting</span>
+                                                    </a>
+                                                </li>
+                                            </aura:set>
+                                        </aura:if>
+                                    </aura:if>
+                                </aura:if>
+                            </aura:if>
+                            <aura:if isTrue="{!v.FirstMeeting == 'false'}">
+                                <li class="slds-path__item slds-is-active" role="presentation" onclick="{! c.falseFirstMeeting}">
+                                    <a aria-selected="true" class="slds-path__link" href="javascript:void(0);" id="path-19" role="option" tabindex="0">
+                                        <span class="slds-path__title">First Meeting</span>
+                                    </a>
+                                </li>
+                            </aura:if>
+                            <aura:if isTrue="{!v.FirstMeeting == 'not'}">
+                                <li class="slds-path__item slds-is-incomplete" role="presentation" onclick="{! c.notFirstMeeting}">
+                                    <a aria-selected="false" class="slds-path__link" href="javascript:void(0);" id="path-20" role="option" tabindex="-1">
+                                        <span class="slds-path__title">First Meeting</span>
+                                    </a>
+                                </li>
+                            </aura:if>
+                            <aura:if isTrue="{!v.FirstMeeting == 'true'}">
+                                <li class="slds-path__item slds-is-current" role="presentation" onclick="{! c.trueFirstMeeting}">
+                                    <a aria-selected="false" class="slds-path__link" href="javascript:void(0);" id="path-18" role="option" tabindex="-1">
+                                        <span class="slds-path__stage">
+                                                <span class="slds-assistive-text">Current Stage:</span>
+                                        </span>
+                                        <span class="slds-path__title">First Meeting</span>
+                                    </a>
+                                </li>
+                            </aura:if>
+                            <!--FIRST MEETING-->
+
+                            <!--PROPOSAL-->
+                            <aura:if isTrue="{!v.Proposal != 'not'}">
+                                <aura:if isTrue="{!v.Proposal != 'true'}">
+                                    <aura:if isTrue="{!v.Proposal != 'false'}">
+                                        <aura:if isTrue="{!v.checkPath == 'Proposal'}">
+                                            <li class="slds-path__item slds-is-active" role="presentation">
+                                                <a aria-selected="true" class="slds-path__link" href="javascript:void(0);" id="path-19" role="option" tabindex="0">
+                                                    <span class="slds-path__title">Proposal</span>
+                                                </a>
+                                            </li>
+                                            <aura:set attribute="else">
+                                                <li class="slds-path__item slds-is-complete" role="presentation" onclick="{! c.Proposal}">
+                                                    <a aria-selected="false" class="slds-path__link" href="javascript:void(0);" id="path-16" role="option" tabindex="-1">
+                                                        <span class="slds-path__stage">
+                                                            <span class="slds-assistive-text">Stage Complete</span>
+                                                        </span>
+                                                        <span class="slds-path__title">Proposal</span>
+                                                    </a>
+                                                </li>
+                                            </aura:set>
+                                        </aura:if>
+                                    </aura:if>
+                                </aura:if>
+                            </aura:if>
+                            <aura:if isTrue="{!v.Proposal == 'false'}">
+                                <li class="slds-path__item slds-is-active" role="presentation" onclick="{! c.falseProposal}">
+                                    <a aria-selected="true" class="slds-path__link" href="javascript:void(0);" id="path-19" role="option" tabindex="0">
+                                        <span class="slds-path__title">Proposal</span>
+                                    </a>
+                                </li>
+                            </aura:if>
+                            <aura:if isTrue="{!v.Proposal == 'not'}">
+                                <li class="slds-path__item slds-is-incomplete" role="presentation" onclick="{! c.notProposal}">
+                                    <a aria-selected="false" class="slds-path__link" href="javascript:void(0);" id="path-20" role="option" tabindex="-1">
+                                        <span class="slds-path__title">Proposal</span>
+                                    </a>
+                                </li>
+                            </aura:if>
+                            <aura:if isTrue="{!v.Proposal == 'true'}">
+                                <li class="slds-path__item slds-is-current" role="presentation" onclick="{! c.trueProposal}">
+                                    <a aria-selected="false" class="slds-path__link" href="javascript:void(0);" id="path-18" role="option" tabindex="-1">
+                                        <span class="slds-path__stage">
+                                                <span class="slds-assistive-text">Current Stage:</span>
+                                        </span>
+                                        <span class="slds-path__title">Proposal</span>
+                                    </a>
+                                </li>
+                            </aura:if>
+                            <!--PROPOSAL-->
+
+                            <!--LISTED-->
+                            <aura:if isTrue="{!v.Listed != 'not'}">
+                                <aura:if isTrue="{!v.Listed != 'true'}">
+                                    <aura:if isTrue="{!v.Listed != 'false'}">
+                                        <aura:if isTrue="{!v.checkPath == 'Listed'}">
+                                            <li class="slds-path__item slds-is-active" role="presentation">
+                                                <a aria-selected="true" class="slds-path__link" href="javascript:void(0);" id="path-19" role="option" tabindex="0">
+                                                    <span class="slds-path__title">Listed</span>
+                                                </a>
+                                            </li>
+                                            <aura:set attribute="else">
+                                                <li class="slds-path__item slds-is-complete" role="presentation" onclick="{! c.Listed}">
+                                                    <a aria-selected="false" class="slds-path__link" href="javascript:void(0);" id="path-16" role="option" tabindex="-1">
+                                                        <span class="slds-path__stage">
+                                                            <span class="slds-assistive-text">Stage Complete</span>
+                                                        </span>
+                                                        <span class="slds-path__title">Listed</span>
+                                                    </a>
+                                                </li>
+                                            </aura:set>
+                                        </aura:if>
+                                    </aura:if>
+                                </aura:if>
+                            </aura:if>
+                            <aura:if isTrue="{!v.Listed == 'false'}">
+                                <li class="slds-path__item slds-is-active" role="presentation" onclick="{! c.falseListed}">
+                                    <a aria-selected="true" class="slds-path__link" href="javascript:void(0);" id="path-19" role="option" tabindex="0">
+                                        <span class="slds-path__title">Listed</span>
+                                    </a>
+                                </li>
+                            </aura:if>
+                            <aura:if isTrue="{!v.Listed == 'not'}">
+                                <li class="slds-path__item slds-is-incomplete" role="presentation" onclick="{! c.notListed}">
+                                    <a aria-selected="false" class="slds-path__link" href="javascript:void(0);" id="path-20" role="option" tabindex="-1">
+                                        <span class="slds-path__title">Listed</span>
+                                    </a>
+                                </li>
+                            </aura:if>
+                            <aura:if isTrue="{!v.Listed == 'true'}">
+                                <li class="slds-path__item slds-is-current" role="presentation" onclick="{! c.trueListed}">
+                                    <a aria-selected="false" class="slds-path__link" href="javascript:void(0);" id="path-18" role="option" tabindex="-1">
+                                        <span class="slds-path__stage">
+                                                <span class="slds-assistive-text">Current Stage:</span>
+                                        </span>
+                                        <span class="slds-path__title">Listed</span>
+                                    </a>
+                                </li>
+                            </aura:if>
+                            <!--LISTED-->
+
+                            <!--INESCROW-->
+                            <aura:if isTrue="{!v.InEscrow != 'not'}">
+                                <aura:if isTrue="{!v.InEscrow != 'true'}">
+                                    <aura:if isTrue="{!v.InEscrow != 'false'}">
+                                        <aura:if isTrue="{!v.checkPath == 'IN ESCROW'}">
+                                            <li class="slds-path__item slds-is-active" role="presentation">
+                                                <a aria-selected="true" class="slds-path__link" href="javascript:void(0);" id="path-19" role="option" tabindex="0">
+                                                    <span class="slds-path__title">IN ESCROW</span>
+                                                </a>
+                                            </li>
+                                            <aura:set attribute="else">
+                                                <li class="slds-path__item slds-is-complete" role="presentation" onclick="{! c.InEscrow}">
+                                                    <a aria-selected="false" class="slds-path__link" href="javascript:void(0);" id="path-16" role="option" tabindex="-1">
+                                                        <span class="slds-path__stage">
+                                                            <span class="slds-assistive-text">Stage Complete</span>
+                                                        </span>
+                                                        <span class="slds-path__title">IN ESCROW</span>
+                                                    </a>
+                                                </li>
+                                            </aura:set>
+                                        </aura:if>
+                                    </aura:if>
+                                </aura:if>
+                            </aura:if>
+                            <aura:if isTrue="{!v.InEscrow == 'false'}">
+                                <li class="slds-path__item slds-is-active" role="presentation" onclick="{! c.falseInEscrow}">
+                                    <a aria-selected="true" class="slds-path__link" href="javascript:void(0);" id="path-19" role="option" tabindex="0">
+                                        <span class="slds-path__title">IN ESCROW</span>
+                                    </a>
+                                </li>
+                            </aura:if>
+                            <aura:if isTrue="{!v.InEscrow == 'not'}">
+                                <li class="slds-path__item slds-is-incomplete" role="presentation" onclick="{! c.notInEscrow}">
+                                    <a aria-selected="false" class="slds-path__link" href="javascript:void(0);" id="path-20" role="option" tabindex="-1">
+                                        <span class="slds-path__title">IN ESCROW</span>
+                                    </a>
+                                </li>
+                            </aura:if>
+                            <aura:if isTrue="{!v.InEscrow == 'true'}">
+                                <li class="slds-path__item slds-is-current" role="presentation" onclick="{! c.trueInEscrow}">
+                                    <a aria-selected="false" class="slds-path__link" href="javascript:void(0);" id="path-18" role="option" tabindex="-1">
+                                        <span class="slds-path__stage">
+                                                <span class="slds-assistive-text">Current Stage:</span>
+                                        </span>
+                                        <span class="slds-path__title">IN ESCROW</span>
+                                    </a>
+                                </li>
+                            </aura:if>
+                            <!--INESCROW-->
+
+                            <!--CLOSED-->
+                            <aura:if isTrue="{!v.Closed != 'not'}">
+                                <aura:if isTrue="{!v.Closed != 'true'}">
+                                    <aura:if isTrue="{!v.Closed != 'false'}">
+                                        <aura:if isTrue="{!v.checkPath == 'Closed'}">
+                                            <li class="slds-path__item slds-is-active" role="presentation">
+                                                <a aria-selected="true" class="slds-path__link" href="javascript:void(0);" id="path-19" role="option" tabindex="0">
+                                                    <span class="slds-path__title">Closed</span>
+                                                </a>
+                                            </li>
+                                            <aura:set attribute="else">
+                                                <li class="slds-path__item slds-is-complete" role="presentation" onclick="{! c.Closed}">
+                                                    <a aria-selected="false" class="slds-path__link" href="javascript:void(0);" id="path-16" role="option" tabindex="-1">
+                                                        <span class="slds-path__stage">
+                                                            <span class="slds-assistive-text">Stage Complete</span>
+                                                        </span>
+                                                        <span class="slds-path__title">Closed</span>
+                                                    </a>
+                                                </li>
+                                            </aura:set>
+                                        </aura:if>
+                                    </aura:if>
+                                </aura:if>
+                            </aura:if>
+                            <aura:if isTrue="{!v.Closed == 'false'}">
+                                <li class="slds-path__item slds-is-active" role="presentation" onclick="{! c.falseClosed}">
+                                    <a aria-selected="true" class="slds-path__link" href="javascript:void(0);" id="path-19" role="option" tabindex="0">
+                                        <span class="slds-path__title">Closed</span>
+                                    </a>
+                                </li>
+                            </aura:if>
+                            <aura:if isTrue="{!v.Closed == 'not'}">
+                                <li class="slds-path__item slds-is-incomplete" role="presentation" onclick="{! c.notClosed}">
+                                    <a aria-selected="false" class="slds-path__link" href="javascript:void(0);" id="path-20" role="option" tabindex="-1">
+                                        <span class="slds-path__title">Closed</span>
+                                    </a>
+                                </li>
+                            </aura:if>
+                            <aura:if isTrue="{!v.Closed == 'true'}">
+                                <li class="slds-path__item slds-is-current" role="presentation" onclick="{! c.trueClosed}">
+                                    <a aria-selected="false" class="slds-path__link" href="javascript:void(0);" id="path-18" role="option" tabindex="-1">
+                                        <span class="slds-path__stage">
+                                                <span class="slds-assistive-text">Current Stage:</span>
+                                        </span>
+                                        <span class="slds-path__title">Closed</span>
+                                    </a>
+                                </li>
+                            </aura:if>
+                            <!--CLOSED-->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-grid slds-path__action">
+                <span class="slds-path__stage-name">Stage: Unqualified</span>
+                <button class="slds-button slds-button_brand slds-path__mark-complete" onclick="{! c.handlePathClick}">Mark as Current Stage</button>
+            </div>
+        </div>
+        <div class="slds-popover slds-popover_tooltip slds-nubbin_top" role="tooltip" style="left:0px;transform:translateX(-50%);top:0px;position:absolute">
+            <div class="slds-popover__body">3 Days in Unqualified</div>
+        </div>
+    </div>
+    <!--PATH-->
+
+    <!--PIPELINE MEETING-->
+    <aura:if isTrue="{!v.checkPath == 'First Meeting'}">
+        <c:PipelineMeeting recordId="{!v.recordId}">
+        </c:PipelineMeeting>
+    </aura:if>
+    <!--PIPELINE MEETING-->
+
+    <!--<div class="slds-col slds-size_12-of-12" style="padding-left: 12px;">
+        <div class="slds-grid slds-gutters">-->
+
+
+    <!--DEFAULT TAB-->
+    <div class="slds-tabs_default">
+        <ul class="slds-tabs_default__nav" role="tablist">
+            <li class="slds-tabs_default__item slds-is-active" title="Item One" role="presentation">
+                <a class="slds-tabs_default__link" href="javascript:void(0);" role="tab" tabindex="0" aria-selected="true" aria-controls="tab-default-1" id="tab-default-1__item">Details</a>
+            </li>
+        </ul>
+        <div style="padding: 10px;" id="tab-default-1" class="slds-tabs_default__content slds-show" role="tabpanel" aria-labelledby="tab-default-1__item">
+            <aura:if isTrue="{!v.edit == true}">
+                <div class="slds-col slds-size_12-of-12" style="padding-left: 12px;">
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_6-of-12">
+                            <lightning:input name="Pipeline Name" label="Pipeline Name" aura:id="Name" value="{!v.Name}" onchange="{! c.handleName}" />
+
+                            <lightning:input value="{!v.inputTxtAccount}" label="Owner Name" name="inputTxt" onchange="{!c.showAccountHints}" />
+                            <lightning:input type="hidden" value="{!v.AccountId}" class="accountRecordId" id="accountRecordId" />
+                            <aura:if isTrue="{!v.showAccountHints == true}">
+                                <div class="records">
+                                    <aura:iteration items="{!v.accountRecordsList}" var="record">
+                                        <div class="record" onclick="{!c.selectRecord}" data-value="{!record.Id}">{!record.Name}</div>
+                                    </aura:iteration>
+                                </div>
+                            </aura:if>
+                            <!--<lightning:input name="Owner Name" label="Owner Name" aura:id="AccountName" value="{!v.AccountName}" onchange="{! c.handleAccountName}" />-->
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="select-01">Type</label>
+                                <div class="slds-select_container">
+                                    <ui:inputSelect aura:id="typeIndustry" value="{!v.Type}" class="slds-select" change="{!c.onTypePicklistChange}" />
+                                </div>
+                            </div>
+                            <!--<lightning:input name="Type" label="Type" aura:id="Type" value="{!v.Type}" onchange="{! c.handleType}" />-->
+
+                            <lightning:input value="{!v.inputTxtPcs}" label="Primary Campaign Source" name="inputTxt" onchange="{!c.showPcsHints}" />
+                            <lightning:input type="hidden" value="{!v.CampaignId}" class="pcsRecordId" id="pcsRecordId" />
+                            <aura:if isTrue="{!v.showPcsHints == true}">
+                                <div class="records">
+                                    <aura:iteration items="{!v.pcsRecordsList}" var="record">
+                                        <div class="record" onclick="{!c.selectPcsRecord}" data-value="{!record.Id}">{!record.Name}</div>
+                                    </aura:iteration>
+                                </div>
+                            </aura:if>
+                            <!--<lightning:input name="Primary Campaign Source" label="Primary Campaign Source" aura:id="PrimaryCampaignSource" value="{!v.PrimaryCampaignSource}" onchange="{! c.handlePrimaryCampaignSource}" />-->
+                            <div style="padding-top: 5px;">
+                                <ui:inputCheckbox aura:id="BudgetConfirmed" label="Budget Confirmed" value="{!v.BudgetConfirmed}" change="{!c.onCheck}" />
+                            </div>
+                            <div style="padding-top: 5px;">
+                                <ui:inputCheckbox aura:id="DiscoveryCompleted" label="Discovery Completed" value="{!v.DiscoveryCompleted}" change="{!c.onCheck}" />
+                            </div>
+                            <div style="padding-top: 5px;">
+                                <ui:inputCheckbox aura:id="ROIAnalysisCompleted" label="ROI Analysis Completed" value="{!v.ROIAnalysisCompleted}" change="{!c.onCheck}" />
+                            </div>
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="select-01">Loss Reason</label>
+                                <div class="slds-select_container">
+                                    <ui:inputSelect aura:id="lossReasonIndustry" value="{!v.LossReason}" class="slds-select" change="{!c.onLossReasonPicklistChange}" />
+                                </div>
+                            </div>
+                            <!--<lightning:input name="Loss Reason" label="Loss Reason" aura:id="LossReason" value="{!v.LossReason}" onchange="{! c.handleLossReason}" />-->
+
+                            <lightning:input value="{!v.inputTxtProperty}" label="Property" name="inputTxt" onchange="{!c.showPropertyHints}" />
+                            <lightning:input type="hidden" value="{!v.PropertyId}" class="propertyRecordId" id="propertyRecordId" />
+                            <aura:if isTrue="{!v.showPropertyHints == true}">
+                                <div class="records">
+                                    <aura:iteration items="{!v.propertyRecordsList}" var="record">
+                                        <div class="record" onclick="{!c.selectPropertyRecord}" data-value="{!record.Id}">{!record.Name}</div>
+                                    </aura:iteration>
+                                </div>
+                            </aura:if>
+                            <!--<lightning:input name="Property" label="Property" aura:id="Property" value="{!v.Property}" onchange="{! c.handleProperty}" />-->
+                        </div>
+                        <div class="slds-col slds-size_6-of-12">
+                            <lightning:input name="Pipeline Owner" disabled="true" label="Pipeline Owner" aura:id="OwnerName" value="{!v.OwnerName}" onchange="{! c.handleOwnerName}" />
+                            <lightning:input type="date" name="Close Date" label="Close Date" aura:id="CloseDate" value="{!v.CloseDate}" onchange="{! c.handleCloseDate}" />
+
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="select-01">Stage</label>
+                                <div class="slds-select_container">
+                                    <ui:inputSelect aura:id="stageIndustry" value="{!v.StageName}" class="slds-select" change="{!c.onStagePicklistChange}" />
+                                </div>
+                            </div>
+                            <!--<lightning:input name="Stage" label="Stage" aura:id="StageName" value="{!v.StageName}" onchange="{! c.handleStageName}" />-->
+                            <lightning:input name="Probability (%)" label="Probability (%)" aura:id="Probability" value="{!v.Probability}" onchange="{! c.handleProbability}" />
+                            <lightning:input name="Amount" label="Amount" aura:id="Amount" value="{!v.Amount}" onchange="{! c.handleAmount}" />
+                        </div>
+                    </div>
+                </div>
+
+                <lightning:accordion allowMultipleSectionsOpen="true" onsectiontoggle="{! c.handleSectionToggle }" activeSectionName="{! v.activeSections }">
+                    <lightning:accordionSection name="B" label="Additional Information">
+                        <div class="slds-col slds-size_12-of-12">
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col slds-size_6-of-12">
+                                    <lightning:input name="Next Step" label="Next Step" aura:id="NextStep" value="{!v.NextStep}" onchange="{! c.handleNextStep}" />
+                                    <lightning:input name="Description" label="Description" aura:id="Description" value="{!v.Description}" onchange="{! c.handleDescription}" />
+                                </div>
+                                <div class="slds-col slds-size_6-of-12">
+                                    <div class="slds-form-element">
+                                        <label class="slds-form-element__label" for="select-01">Lead Source</label>
+                                        <div class="slds-select_container">
+                                            <ui:inputSelect aura:id="leadSourceIndustry" value="{!v.LeadSource}" class="slds-select" change="{!c.onLeadSourcePicklistChange}" />
+                                        </div>
+                                    </div>
+                                    <!--<lightning:input name="Lead Source" label="Lead Source" aura:id="LeadSource" value="{!v.LeadSource}" onchange="{! c.handleLeadSource}" />-->
+                                </div>
+                            </div>
+                        </div>
+                    </lightning:accordionSection>
+                    <lightning:accordionSection name="C" label="System Information">
+                        <div class="slds-col slds-size_12-of-12">
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col slds-size_6-of-12">
+                                    <lightning:input name="Created By" disabled="true" label="Created By" aura:id="CreatedByName" value="{!v.CreatedByName}" onchange="{! c.handleCreatedByName}" />
+                                </div>
+                                <div class="slds-col slds-size_6-of-12">
+                                    <lightning:input name="Last Modified By" disabled="true" label="Last Modified By" aura:id="LastModifiedByName" value="{!v.LastModifiedByName}" onchange="{! c.handleLastModifiedByName}" />
+                                </div>
+                            </div>
+                        </div>
+                    </lightning:accordionSection>
+                </lightning:accordion>
+            </aura:if>
+
+            <aura:if isTrue="{!v.edit == false}">
+                <div class="slds-col slds-size_12-of-12" style="padding-left: 12px;">
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_6-of-12">
+                            <lightning:input disabled="true" name="Pipeline Name" label="Pipeline Name" aura:id="Name" value="{!v.Name}" onchange="{! c.handleName}" />
+                            <lightning:input disabled="true" name="Owner Name" label="Owner Name" aura:id="AccountName" value="{!v.AccountName}" onchange="{! c.handleAccountName}" />
+                            <lightning:input disabled="true" name="Type" label="Type" aura:id="Type" value="{!v.Type}" onchange="{! c.handleType}" />
+                            <lightning:input disabled="true" name="Primary Campaign Source" label="Primary Campaign Source" aura:id="PrimaryCampaignSource" value="{!v.PrimaryCampaignSource}" onchange="{! c.handlePrimaryCampaignSource}" />
+                            <div style="padding-top: 5px;">
+                                <ui:inputCheckbox disabled="true" aura:id="BudgetConfirmed" label="Budget Confirmed" value="{!v.BudgetConfirmed}" change="{!c.onCheck}" />
+                            </div>
+                            <div style="padding-top: 5px;">
+                                <ui:inputCheckbox disabled="true" aura:id="DiscoveryCompleted" label="Discovery Completed" value="{!v.DiscoveryCompleted}" change="{!c.onCheck}" />
+                            </div>
+                            <div style="padding-top: 5px;">
+                                <ui:inputCheckbox disabled="true" aura:id="ROIAnalysisCompleted" label="ROI Analysis Completed" value="{!v.ROIAnalysisCompleted}" change="{!c.onCheck}" />
+                            </div>
+
+                            <lightning:input disabled="true" name="Loss Reason" label="Loss Reason" aura:id="LossReason" value="{!v.LossReason}" onchange="{! c.handleLossReason}" />
+                            <lightning:input disabled="true" name="Property" label="Property" aura:id="Property" value="{!v.Property}" onchange="{! c.handleProperty}" />
+                        </div>
+                        <div class="slds-col slds-size_6-of-12">
+                            <lightning:input disabled="true" name="Pipeline Owner" label="Pipeline Owner" aura:id="OwnerName" value="{!v.OwnerName}" onchange="{! c.handleOwnerName}" />
+                            <lightning:input disabled="true" name="Close Date" label="Close Date" aura:id="CloseDate" value="{!v.CloseDate}" onchange="{! c.handleCloseDate}" />
+                            <lightning:input disabled="true" name="Stage" label="Stage" aura:id="StageName" value="{!v.StageName}" onchange="{! c.handleStageName}" />
+                            <lightning:input disabled="true" name="Probability (%)" label="Probability (%)" aura:id="Probability" value="{!v.Probability}" onchange="{! c.handleProbability}" />
+                            <lightning:input disabled="true" name="Amount" label="Amount" aura:id="Amount" value="{!v.Amount}" onchange="{! c.handleAmount}" />
+                        </div>
+                    </div>
+                </div>
+
+                <lightning:accordion allowMultipleSectionsOpen="true" onsectiontoggle="{! c.handleSectionToggle }" activeSectionName="{! v.activeSections }">
+                    <lightning:accordionSection name="B" label="Additional Information">
+                        <div class="slds-col slds-size_12-of-12">
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col slds-size_6-of-12">
+                                    <lightning:input disabled="true" name="Next Step" label="Next Step" aura:id="NextStep" value="{!v.NextStep}" onchange="{! c.handleNextStep}" />
+                                    <lightning:input disabled="true" name="Description" label="Description" aura:id="Description" value="{!v.Description}" onchange="{! c.handleDescription}" />
+                                </div>
+                                <div class="slds-col slds-size_6-of-12">
+                                    <lightning:input disabled="true" name="Lead Source" label="Lead Source" aura:id="LeadSource" value="{!v.LeadSource}" onchange="{! c.handleLeadSource}" />
+                                </div>
+                            </div>
+                        </div>
+                    </lightning:accordionSection>
+                    <lightning:accordionSection name="C" label="System Information">
+                        <div class="slds-col slds-size_12-of-12">
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col slds-size_6-of-12">
+                                    <lightning:input disabled="true" name="Created By" label="Created By" aura:id="CreatedByName" value="{!v.CreatedByName}" onchange="{! c.handleCreatedByName}" />
+                                </div>
+                                <div class="slds-col slds-size_6-of-12">
+                                    <lightning:input disabled="true" name="Last Modified By" label="Last Modified By" aura:id="LastModifiedByName" value="{!v.LastModifiedByName}" onchange="{! c.handleLastModifiedByName}" />
+                                </div>
+                            </div>
+                        </div>
+                    </lightning:accordionSection>
+                </lightning:accordion>
+            </aura:if>
+
+            <aura:if isTrue="{!v.edit == true}">
+                <lightning:button variant="brand" label="Cancel" title="Brand action" onclick="{! c.handleCancel}" />
+                <lightning:button variant="brand" label="Save" title="Brand action" onclick="{! c.handleSave}" />
+            </aura:if>
+
+            <aura:if isTrue="{!v.edit == false}">
+                <lightning:button variant="brand" label="Back" title="Brand action" onclick="{! c.handleBack}" />
+            </aura:if>
+
+            <!--<lightning:button variant="brand" label="Update" title="Brand action" onclick="{! c.handleClick }" />-->
+        </div>
+    </div>
+    <!--DEFAULT TAB-->
+
+    <!--RELATED LIST-
+            <lightning:card iconName="{!v.iconName}">
+
+                <aura:set attribute="title">
+
+                    <aura:if isTrue="{!not(empty(v.listRecords))}">
+
+                        <lightning:button variant="base" label="{!v.title}" title="View All Action" onclick="{! c.viewRelatedList }" />
+
+                    </aura:if>
+
+                </aura:set>
+
+                <p class="slds-p-horizontal_small">
+
+                    <aura:iteration items="{!v.listRecords}" var="item">
+
+                        <lightning:button variant="base" label="{! 'View ' + v.ObjectName }" title="View" onclick="{! c.viewRecord }" value="{!item.Id}" />
+                        <lightning:recordViewForm recordId="{!item.Id}" objectApiName="{!v.sobjectName}">
+
+                            <div class="slds-grid">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning:outputField fieldName="{!v.field1}" />
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning:outputField fieldName="{!v.field2}" />
+                                </div>
+                            </div>
+                            <div class="slds-grid">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning:outputField fieldName="{!v.field3}" />
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning:outputField fieldName="{!v.field4}" />
+                                </div>
+                            </div>
+
+                        </lightning:recordViewForm><br/><br/>
+
+                    </aura:iteration>
+                </p>
+
+                <aura:set attribute="footer">
+
+                    <aura:if isTrue="{!not(empty(v.listRecords))}">
+
+                        <lightning:button variant="base" label="View All" title="View All Action" onclick="{! c.viewRelatedList }" />
+
+                    </aura:if>
+
+                </aura:set>
+
+            </lightning:card>
+            <!-RELATED LIST-->
+    <!--</div>
+    </div>-->
+
+</aura:component>

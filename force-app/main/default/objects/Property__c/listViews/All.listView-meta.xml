@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Title_Owner__c</columns>
+    <columns>FullAddressTitle__c</columns>
+    <columns>Phone__c</columns>
+    <columns>Title_Sale_Date__c</columns>
+    <columns>Title_Sales_Price__c</columns>
+    <columns>Title_Number_of_Units__c</columns>
+    <columns>Title_City__c</columns>
+    <columns>Likely_To_Sell__c</columns>
+    <columns>Title_Zip_Code__c</columns>
+    <columns>Reonomy_Zip4__c</columns>
+    <columns>Reonomy_Zip5__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Reonomy_Residential_units__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>15</value>
+    </filters>
+    <filters>
+        <field>Reonomy_Residential_units__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>50</value>
+    </filters>
+    <filters>
+        <field>Title_Zip_Code__c</field>
+        <operation>equals</operation>
+        <value>90813</value>
+    </filters>
+    <label>All Properties</label>
+</ListView>
